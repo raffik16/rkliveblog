@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Never Looked Better art</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&family=Inter:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* One template for every image. ?kind=cover|track|header|avatar&i=0..5
+   Sizes are in CSS px; the renderer scales them with deviceScaleFactor. */
+:root{--ink:#fff1ea;--deep:#1b0710}
+*{box-sizing:border-box}
+html,body{margin:0;background:#000}
+.c{position:relative;overflow:hidden}
+.grain{position:absolute;inset:0;opacity:.11;mix-blend-mode:overlay;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.6 -.3'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:150px 150px}
+.sun{position:absolute;border-radius:50%}
+.u{font-family:Unbounded,sans-serif;font-weight:700;margin:0;line-height:.92;letter-spacing:-.01em}
+.small{font-family:Inter,sans-serif;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const SONGS=[
+ {n:'Out of Office', d:'Fri', t:'5:59 pm', c:'#f3a65f', light:1, sun:{x:.74,e:.42}},
+ {n:'Golden Hour',   d:'Fri', t:'7:40 pm', c:'#ff8a5c', light:1, sun:{x:.90,e:.03}},
+ {n:'Plus One',      d:'Fri', t:'11:20 pm',c:'#5a1636', light:0, moon:{x:.76,e:.70}},
+ {n:'Can’t Hear You',d:'Sat', t:'12:40 am',c:'#2c0a1d', light:0, moon:{x:.82,e:.58}},
+ {n:'Don’t Let It End',d:'Sat',t:'4:30 am',c:'#3d1230', light:0, moon:{x:.80,e:.45}},
+ {n:'Say It Back',   d:'Sat', t:'6:10 am', c:'#ff9f7d', light:1, sun:{x:.90,e:.06}},
+];
+const SKY='#f3a65f 0%,#ff8a5c 17%,#5a1636 37%,#2c0a1d 50%,#3d1230 64%,#b8465a 84%,#ff9f7d 100%';
+const q=new URLSearchParams(location.search), kind=q.get('kind')||'cover', i=+(q.get('i')||0);
+const root=document.getElementById('root');
+const mix=(a,b,p)=>`color-mix(in oklab, ${a}, ${b} ${p}%)`;
+
+function sun(cx,cy,r,col,glow){
+  // the glow is a radial gradient: a big box-shadow blur renders in tiles
+  const g=r*3.4;
+  return `<div class="sun" style="left:${cx-g/2}px;top:${cy-g/2}px;width:${g}px;height:${g}px;background:radial-gradient(circle closest-side,${glow} 0%,${glow} 22%,transparent 100%)"></div>`+
+         `<div class="sun" style="left:${cx-r}px;top:${cy-r}px;width:${2*r}px;height:${2*r}px;background:${col}"></div>`;
+}
+
+if(kind==='cover'){
+  const W=1000;
+  root.innerHTML=`<div class="c" style="width:${W}px;height:${W}px;background:linear-gradient(180deg,${SKY})">
+    ${sun(500,1000,170,'#ffe1bd','rgba(255,190,140,.75)')}
+    <div style="position:absolute;left:0;right:0;top:300px;text-align:center">
+      <p class="small" style="margin:0 0 34px;font-size:22px;color:#ffc29a">Fri 5:59 pm → Sat 6:10 am</p>
+      <h1 class="u" style="font-size:132px;color:var(--ink)">NEVER<br>LOOKED<br>BETTER</h1>
+    </div>
+    <div class="grain"></div></div>`;
+}
+
+if(kind==='track'){
+  const s=SONGS[i], W=1000, H=1000, hz=760;              // horizon
+  const ink=s.light?'var(--deep)':'var(--ink)';
+  const top=s.light?mix(s.c,'#fff4e0',22):mix(s.c,'#000',28);
+  const low=s.light?mix(s.c,'#5a1636',18):mix(s.c,'#ff8fa3',14);
+  const band=s.light?mix(s.c,'#3a0f24',74):mix(s.c,'#000',55);
+  const o=s.sun||s.moon, r=s.sun?(o.e<.1?100:120):78;
+  const cx=o.x*W, cy=hz-o.e*(hz-150);
+  const disc=s.sun?sun(cx,cy,r,'#ffe1bd','rgba(255,214,170,.8)')
+                  :sun(cx,cy,r,'#f6e6ee','rgba(246,230,238,.28)');
+  root.innerHTML=`<div class="c" style="width:${W}px;height:${H}px;background:linear-gradient(180deg,${top} 0%,${low} ${hz/H*100}%)">
+    ${disc}
+    <div style="position:absolute;left:0;right:0;top:${hz}px;bottom:0;background:${band}"></div>
+    <div style="position:absolute;left:80px;top:86px;color:${ink}">
+      <p class="small" style="margin:0 0 18px;font-size:30px;opacity:.85">${s.d}</p>
+      <p class="u" style="font-size:150px;font-weight:800">${s.t.replace(' ','<br>')}</p>
+    </div>
+    <h2 class="u" style="position:absolute;left:80px;right:80px;bottom:${H-hz+44}px;font-size:${s.n.length>12?76:92}px;font-weight:700;color:${ink}">${s.n}</h2>
+    <div class="small" style="position:absolute;left:80px;right:80px;bottom:72px;display:flex;justify-content:space-between;font-size:22px;color:#fff1ea;opacity:.9">
+      <span>Never Looked Better</span><span>0${i+1}/06</span></div>
+    <div class="grain"></div></div>`;
+}
+
+if(kind==='header'){
+  const W=1240, H=260;
+  root.innerHTML=`<div class="c" style="width:${W}px;height:${H}px;background:linear-gradient(90deg,${SKY})">
+    ${sun(1110,262,70,'#ffe1bd','rgba(255,190,140,.75)')}
+    <div class="grain" style="background-size:100px 100px"></div></div>`;
+}
+
+if(kind==='avatar'){
+  const W=500;
+  root.innerHTML=`<div class="c" style="width:${W}px;height:${W}px;background:linear-gradient(180deg,#2c0a1d 0%,#3d1230 45%,#b8465a 80%,#ff9f7d 100%)">
+    ${sun(250,330,110,'#ffe1bd','rgba(255,190,140,.75)')}
+    <div class="grain" style="background-size:100px 100px"></div></div>`;
+}
+
+document.fonts.ready.then(()=>document.body.dataset.ready=1);
+</script>
+</body>
+</html>

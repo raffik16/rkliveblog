@@ -7,6 +7,8 @@ python3 -I demos.py            # all nine hook demos (or: demos.py 1 4 10)
 python3 -I reel.py bite.mp3    # the hook reel, in album order; the Bite Size excerpt is optional
 python3 -I songs.py            # the six full songs, mixed and mastered (or: songs.py 1 7)
 python3 -I export.py           # release files: 24-bit WAV masters, 320k MP3s, premasters, stems
+node soundcloud/render.cjs art # artwork PNGs: cover, six track images, profile picture and header
+python3 -I soundcloud/bundle.py "$NLB_SONGS/release" art bundle   # SoundCloud bundle: tagged FLACs and JPGs
 ```
 
 Demos go to `$NLB_OUT` and songs to `$NLB_SONGS` (defaults: folders in the system temp folder). Set `NLB_STEMS` to a folder to also get each song's processed buses, which `export.py` groups into five stems. Needs Python 3 with numpy and ffmpeg built with rubberband and soxr.
@@ -45,6 +47,7 @@ All masters: true peak -1 dBTP or lower (decoded MP3s too), L/R correlation 1.00
 - `tools/mixreport.py`: loudness, true peak, PLR, band balance against 500 Hz-2 kHz, stereo width and correlation per band, spectral slope
 - `tools/remix.py`: rebuilds a mix from its stems with new bus levels and EQ in seconds, so a mix can be tuned without re-rendering
 - `tools/clicks.py`, `tools/voxratio.py`: a click scan of the tonal stems, and the lead vocal's loudness against the rest
+- `soundcloud/`: the SoundCloud upload bundle. `art.html` is the artwork, `render.cjs` renders it with Playwright, `bundle.py` writes the JPGs and 24-bit FLACs (tagged, art embedded, checked bit-identical to the WAV masters), and `UPLOAD.md` is the step-by-step upload guide with every field to paste
 - `research/`: notes from the genre and mix/master research the settings come from
 
 Each demo and song renders the same every time (fixed random seed).
