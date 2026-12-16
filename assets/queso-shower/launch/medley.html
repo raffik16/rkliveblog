@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Queso Shower: Never Looked Better in 30 seconds</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Inter:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Every hook on the album, Friday 5:59 pm to Saturday 6:10 am, 1080 x 1920, one frame at a time:
+   the renderer calls frame(t). ?dir=<identity build dir>&art=<album art PNG dir>; window.GEO and
+   window.MEDLEY (medley.json) are passed in. Words stay inside TikTok's safe area: x 160-920, y 270-1420. */
+html,body{margin:0;background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Inter,sans-serif}
+#bg{position:absolute;inset:0}
+#drip{position:absolute;left:-200px;top:0;width:1400px}
+#head{position:absolute;left:0;right:0;top:282px;text-align:center;font:700 30px Inter;letter-spacing:.2em}
+#bar{position:absolute;left:160px;width:760px;top:338px;height:10px;display:flex;gap:10px}
+#bar div{flex:1;border-radius:5px;overflow:hidden}
+#bar i{display:block;height:100%;width:0}
+#art{position:absolute;left:160px;top:400px;width:760px;height:760px;border-radius:8px;box-shadow:0 40px 90px rgba(0,0,0,.45)}
+#line{position:absolute;left:170px;right:170px;top:1210px;text-align:center;font:700 46px/1.22 Unbounded;letter-spacing:-.01em;text-wrap:balance}
+#style{position:absolute;left:0;right:0;top:1362px;text-align:center;font:600 30px Inter;letter-spacing:.04em}
+#flood{position:absolute;left:0;right:0;top:0;height:0;background:#ffc53d}
+#end{position:absolute;inset:0;background:#ffc53d;opacity:0;color:#1b0d2a;text-align:center}
+#end .k{font:700 32px Inter;letter-spacing:.2em}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg"></div>
+  <img id="art">
+  <div id="line"></div><div id="style"></div>
+  <div id="flood"></div>
+  <img id="drip">
+  <div id="head">A WHOLE WEEKEND IN 30 SECONDS</div>
+  <div id="bar"></div>
+  <div id="end"></div>
+</div>
+<script>
+const q = new URLSearchParams(location.search), DIR = q.get('dir'), ART = q.get('art');
+const G = window.GEO, M = window.MEDLEY, SEG = M.segments;
+const QUESO = '#ffc53d', INK = '#1b0d2a';
+const $ = id => document.getElementById(id);
+const svg = n => `file://${DIR}/svg/${n}.svg`;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = x => 1 - (1 - clamp(x)) ** 3;
+const env = (name, t) => M[name][clamp(Math.round(t * M.fps), 0, M[name].length - 1)];
+
+// each song's sky, from the album art, and whether the words go dark on it
+const SKY = ['#f3a65f', '#ff8a5c', '#5a1636', '#2c0a1d', '#1f0714', '#3d1230', '#ff9f7d'];
+const LIGHT = [1, 1, 0, 0, 0, 0, 1];
+const arts = SEG.map((s, i) => { const im = new Image(); im.src = `file://${ART}/track-0${i + 1}.png`; return im; });
+$('drip').src = svg('drip-edge-colour');
+$('bar').innerHTML = SEG.map(() => '<div><i></i></div>').join('');
+
+// the end card: the last bar of Say It Back
+const S = G.symbol, k = 230 / S.R;
+$('end').innerHTML = `<img src="${svg('symbol-colour')}" style="position:absolute;width:${S.side * k}px;left:${540 - S.ball[0] * k}px;top:${640 - S.ball[1] * k}px">
+  <img src="${svg('wordmark-ink')}" style="position:absolute;width:760px;left:160px;top:960px">
+  <div class="k" style="position:absolute;left:0;right:0;top:1150px">NEVER LOOKED BETTER</div>
+  <div class="k" style="position:absolute;left:0;right:0;top:1206px;opacity:.75">FULL ALBUM · SOUNDCLOUD</div>`;
+const last = SEG[SEG.length - 1], END = last.end - 240 / 140;
+
+let shown = -1;
+window.frame = t => {
+  const i = Math.max(0, SEG.findIndex(s => t < s.end) < 0 ? SEG.length - 1 : SEG.findIndex(s => t < s.end));
+  const s = SEG[i], light = LIGHT[i], fg = light ? INK : '#ffffff';
+  if (i !== shown) {
+    shown = i;
+    $('bg').style.background = `radial-gradient(ellipse 100% 70% at 50% 40%, ${SKY[i]} 0%, ${light ? SKY[i] : SKY[i]} 30%, #0d0309 120%)`;
+    $('art').src = arts[i].src;
+    $('line').textContent = '“' + s.line + '”';
+    $('style').textContent = s.style;
+  }
+  for (const id of ['line', 'style', 'head']) $(id).style.color = id === 'line' && !light ? QUESO : fg;
+  $('style').style.opacity = 0.8;
+  // the cut: the new song punches in on its downbeat
+  const since = t - s.downbeat, punch = since < 0 ? 0 : Math.exp(-since / 0.09);
+  $('art').style.transform = `scale(${(1 + 0.06 * punch) * (1 + 0.018 * env('kick', t))})`;
+  $('line').style.opacity = clamp((t - s.start) / 0.12);
+  // progress through the weekend
+  [...$('bar').children].forEach((d, j) => {
+    d.style.background = light ? 'rgba(27,13,42,.22)' : 'rgba(255,255,255,.22)';
+    const f = j < i ? 1 : j > i ? 0 : clamp((t - s.start) / (s.end - s.start));
+    d.firstChild.style.width = f * 100 + '%'; d.firstChild.style.background = light ? INK : QUESO;
+  });
+  // Bite Size: her "with-" and then the drop answers, as in the reel: queso floods in and drains up
+  const drop = t - M.bite_drop;
+  const drain = clamp((drop - 0.07) / 0.34) ** 2, inBite = i === 4 && drop >= 0;
+  $('flood').style.height = inBite ? 1920 * (1 - drain) + 'px' : '0px';
+  if (i === 4) $('line').textContent = drop >= 0 ? '“…with YOU.”' : '“' + s.line + '”';
+  $('drip').style.transform = `translateY(${inBite ? Math.max(1920 * (1 - drain) - 20, 0) : 0}px)`;
+  // the end card
+  const e = clamp((t - END) / 0.25);
+  $('end').style.opacity = e;
+  $('end').style.transform = `translateY(${(1 - ease(e)) * 60}px)`;
+};
+
+Promise.all([document.fonts.ready, ...[...document.images, ...arts].map(i => i.complete ? 1 : new Promise(r => { i.onload = i.onerror = r; }))])
+  .then(() => { window.frame(0); document.body.dataset.ready = 1; });
+</script>
+</body>
+</html>
