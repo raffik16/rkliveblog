@@ -57,8 +57,8 @@ def main(path):
     out += ["## Producer tags\n", head] + [line_md(t, 'tags') for t in d['tags']] + [""]
     out += ["## The ad-lib bank\n", "Short, hard and ours, shared by every track. Stacked crew A + crew B, doubled, "
             "with an octave-down copy underneath for weight.\n", head] + [line_md(t, 'bank') for t in d.get('bank', [])] + [""]
-    for t in d['tracks']:
-        out.append(f"## {t['n']:02d} · {t['title']}\n")
+    for i, t in enumerate([t for t in d['tracks'] if not t.get('cut')], 1):
+        out.append(f"## {i:02d} · {t['title']}\n")
         out.append(f"*{t['time']} · {t['place']}* · {t['style']} · {t['bpm']} BPM · {t['key']}\n")
         hooks = [l for l in t['lines'] if l['part'] == 'hook' and l['voice'] == 'her']
         for h in hooks:

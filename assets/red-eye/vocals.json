@@ -154,78 +154,8 @@
       ]
     },
     {
-      "n": 2,
-      "title": "Map of Lights",
-      "time": "12:20 am PT",
-      "place": "climbing out over L.A.",
-      "style": "Late-90s West Coast: piano in octaves, strings, a dry hard snare",
-      "bpm": 92,
-      "key": "A minor",
-      "lines": [
-        {
-          "part": "hook",
-          "voice": "her",
-          "takes": 2,
-          "use": "Half-sung, low and cool, doubled an octave down underneath",
-          "text": "Window seat, the city's just a map of lights. A million little windows, every one a life. From up here I see it, every damn thing I chase. Getting smaller in the dark, still lighting up the place.",
-          "sing": 1,
-          "clean": "Window seat, the city's just a map of lights. A million little windows, every one a life. From up here I see it, everything I chase. Getting smaller in the dark, still lighting up the place."
-        },
-        {
-          "part": "build",
-          "voice": "her",
-          "takes": 2,
-          "use": "Build: piano alone, one word per bar",
-          "text": "[cold] Look. [cold] Look. [cold] Look down."
-        },
-        {
-          "part": "drop",
-          "voice": "crew_a",
-          "takes": 3,
-          "use": "Alone in the gap, then the snare lands",
-          "text": "[shouts] Look!"
-        },
-        {
-          "part": "adlib",
-          "voice": "crew_b",
-          "takes": 2,
-          "use": "Drop 2, end of each 4 bars",
-          "text": "[shouts] Lights!"
-        },
-        {
-          "part": "adlib",
-          "voice": "her",
-          "takes": 2,
-          "use": "Break, over strings",
-          "text": "[whispers] Every one a life..."
-        },
-        {
-          "part": "adlib",
-          "voice": "her",
-          "takes": 2,
-          "use": "Intro",
-          "text": "[cold] Still climbing."
-        },
-        {
-          "part": "adlib",
-          "voice": "crew_a",
-          "takes": 2,
-          "use": "Snare pickups",
-          "text": "[shouts] Higher!"
-        },
-        {
-          "part": "adlib",
-          "voice": "crew_a",
-          "text": "[shouting] Look at this shit!",
-          "takes": 2,
-          "use": "Drop, end of bar 8",
-          "clean": "[shouting] Look at this!"
-        }
-      ]
-    },
-    {
       "n": 3,
-      "title": "Altitude",
+      "title": "Lifted",
       "time": "1:05 am PT",
       "place": "thirty thousand feet",
       "style": "West Coast stadium anthem: talkbox, piano stabs, big claps",
@@ -244,15 +174,15 @@
           "part": "hook",
           "voice": "crew_a",
           "takes": 3,
-          "use": "The answer, stacked with crew B and doubled",
-          "text": "[shouts] ALTITUDE!"
+          "use": "The answer to \"How high?\", stacked with her",
+          "text": "[shouting] Lifted!"
         },
         {
           "part": "hook",
           "voice": "crew_b",
           "takes": 3,
-          "use": "The answer, second voice",
-          "text": "[shouts] ALTITUDE!"
+          "use": "The answer to \"How high?\", stacked with her",
+          "text": "[shouting] Lifted!"
         },
         {
           "part": "build",
@@ -290,29 +220,12 @@
           "use": "Drop, after 'living on the beat'",
           "clean": "[shouting] Too high!"
         }
-      ]
-    },
-    {
-      "n": 4,
-      "title": "Seatbelt Sign",
-      "time": "2:10 am MT",
-      "place": "over the Rockies",
-      "style": "Interlude: the captain, cabin hum, a seatbelt chime",
-      "bpm": 96,
-      "key": "D minor",
-      "lines": [
-        {
-          "part": "skit",
-          "voice": "captain",
-          "takes": 2,
-          "use": "The whole interlude, about 30 seconds, over cabin hum",
-          "text": "[calm] Good morning, or good night, depending where you're from. This is your captain. We're crossing the Rockies, so expect a little turbulence. Please return to your seats and fasten your seatbelts. [dry] And to the passenger in row twelve wearing sunglasses at two in the morning... nobody's asking. [warm] Enjoy the flight."
-        }
-      ]
+      ],
+      "was": "Altitude"
     },
     {
       "n": 5,
-      "title": "Turbulence",
+      "title": "Turb",
       "time": "2:40 am MT",
       "place": "over the Rockies",
       "style": "Beat switch: West Coast bounce for drop 1, East Coast boom bap for drop 2",
@@ -385,59 +298,12 @@
           "use": "The tape stop",
           "clean": "[shouting] Oh no!"
         }
-      ]
-    },
-    {
-      "n": 6,
-      "title": "Closest Thing",
-      "time": "3:30 am CT",
-      "place": "over the plains",
-      "style": "Soulful slow jam: Rhodes, strings, warm piano",
-      "bpm": 84,
-      "key": "A♭ major",
-      "lines": [
-        {
-          "part": "hook",
-          "voice": "her",
-          "takes": 2,
-          "use": "Sung, tender, tuned to the melody; doubled a third above in the last hook",
-          "text": "Long distance, but you're the closest thing I know. Two time zones, and I'm still not letting go. If the night is long, then I'll fly it slow. Long distance, but you're the closest damn thing I know.",
-          "sing": 1,
-          "clean": "Long distance, but you're the closest thing I know. Two time zones, and I'm still not letting go. If the night is long, then I'll fly it slow. Long distance, but you're the closest thing I know."
-        },
-        {
-          "part": "bars",
-          "voice": "her",
-          "takes": 2,
-          "use": "Spoken, close to the mic, in the break (placed word by word on the beat)",
-          "text": "[softly] I counted every light between your city and mine. Lost an hour in the middle, and I didn't mind. 'Cause somewhere over Kansas, with the cabin lights low, I swear I heard you whisper: take it slow."
-        },
-        {
-          "part": "build",
-          "voice": "her",
-          "takes": 2,
-          "use": "As the strings swell, before the drums come in",
-          "text": "[softly] Still here..."
-        },
-        {
-          "part": "adlib",
-          "voice": "her",
-          "takes": 2,
-          "use": "Between hook lines",
-          "text": "[whispers] Call me."
-        },
-        {
-          "part": "adlib",
-          "voice": "her",
-          "takes": 2,
-          "use": "Outro",
-          "text": "[softly] Closest thing."
-        }
-      ]
+      ],
+      "was": "Turbulence"
     },
     {
       "n": 7,
-      "title": "Red Eye",
+      "title": "Red Eye Lit",
       "time": "5:20 am ET",
       "place": "over Ohio",
       "style": "Chipmunk soul: her line pitched up and chopped as the loop, hard drums, horns",
@@ -496,7 +362,8 @@
           "use": "Drop, bar 6",
           "clean": "[shouting] Up all night!"
         }
-      ]
+      ],
+      "was": "Red Eye"
     },
     {
       "n": 8,
@@ -575,6 +442,145 @@
       ]
     },
     {
+      "n": 2,
+      "title": "Map of Lights",
+      "time": "12:20 am PT",
+      "place": "climbing out over L.A.",
+      "style": "Late-90s West Coast: piano in octaves, strings, a dry hard snare",
+      "bpm": 92,
+      "key": "A minor",
+      "lines": [
+        {
+          "part": "hook",
+          "voice": "her",
+          "takes": 2,
+          "use": "Half-sung, low and cool, doubled an octave down underneath",
+          "text": "Window seat, the city's just a map of lights. A million little windows, every one a life. From up here I see it, every damn thing I chase. Getting smaller in the dark, still lighting up the place.",
+          "sing": 1,
+          "clean": "Window seat, the city's just a map of lights. A million little windows, every one a life. From up here I see it, everything I chase. Getting smaller in the dark, still lighting up the place."
+        },
+        {
+          "part": "build",
+          "voice": "her",
+          "takes": 2,
+          "use": "Build: piano alone, one word per bar",
+          "text": "[cold] Look. [cold] Look. [cold] Look down."
+        },
+        {
+          "part": "drop",
+          "voice": "crew_a",
+          "takes": 3,
+          "use": "Alone in the gap, then the snare lands",
+          "text": "[shouts] Look!"
+        },
+        {
+          "part": "adlib",
+          "voice": "crew_b",
+          "takes": 2,
+          "use": "Drop 2, end of each 4 bars",
+          "text": "[shouts] Lights!"
+        },
+        {
+          "part": "adlib",
+          "voice": "her",
+          "takes": 2,
+          "use": "Break, over strings",
+          "text": "[whispers] Every one a life..."
+        },
+        {
+          "part": "adlib",
+          "voice": "her",
+          "takes": 2,
+          "use": "Intro",
+          "text": "[cold] Still climbing."
+        },
+        {
+          "part": "adlib",
+          "voice": "crew_a",
+          "takes": 2,
+          "use": "Snare pickups",
+          "text": "[shouts] Higher!"
+        },
+        {
+          "part": "adlib",
+          "voice": "crew_a",
+          "text": "[shouting] Look at this shit!",
+          "takes": 2,
+          "use": "Drop, end of bar 8",
+          "clean": "[shouting] Look at this!"
+        }
+      ],
+      "cut": true
+    },
+    {
+      "n": 4,
+      "title": "Seatbelt Sign",
+      "time": "2:10 am MT",
+      "place": "over the Rockies",
+      "style": "Interlude: the captain, cabin hum, a seatbelt chime",
+      "bpm": 96,
+      "key": "D minor",
+      "lines": [
+        {
+          "part": "skit",
+          "voice": "captain",
+          "takes": 2,
+          "use": "The whole interlude, about 30 seconds, over cabin hum",
+          "text": "[calm] Good morning, or good night, depending where you're from. This is your captain. We're crossing the Rockies, so expect a little turbulence. Please return to your seats and fasten your seatbelts. [dry] And to the passenger in row twelve wearing sunglasses at two in the morning... nobody's asking. [warm] Enjoy the flight."
+        }
+      ],
+      "cut": true
+    },
+    {
+      "n": 6,
+      "title": "Closest Thing",
+      "time": "3:30 am CT",
+      "place": "over the plains",
+      "style": "Soulful slow jam: Rhodes, strings, warm piano",
+      "bpm": 84,
+      "key": "A♭ major",
+      "lines": [
+        {
+          "part": "hook",
+          "voice": "her",
+          "takes": 2,
+          "use": "Sung, tender, tuned to the melody; doubled a third above in the last hook",
+          "text": "Long distance, but you're the closest thing I know. Two time zones, and I'm still not letting go. If the night is long, then I'll fly it slow. Long distance, but you're the closest damn thing I know.",
+          "sing": 1,
+          "clean": "Long distance, but you're the closest thing I know. Two time zones, and I'm still not letting go. If the night is long, then I'll fly it slow. Long distance, but you're the closest thing I know."
+        },
+        {
+          "part": "bars",
+          "voice": "her",
+          "takes": 2,
+          "use": "Spoken, close to the mic, in the break (placed word by word on the beat)",
+          "text": "[softly] I counted every light between your city and mine. Lost an hour in the middle, and I didn't mind. 'Cause somewhere over Kansas, with the cabin lights low, I swear I heard you whisper: take it slow."
+        },
+        {
+          "part": "build",
+          "voice": "her",
+          "takes": 2,
+          "use": "As the strings swell, before the drums come in",
+          "text": "[softly] Still here..."
+        },
+        {
+          "part": "adlib",
+          "voice": "her",
+          "takes": 2,
+          "use": "Between hook lines",
+          "text": "[whispers] Call me."
+        },
+        {
+          "part": "adlib",
+          "voice": "her",
+          "takes": 2,
+          "use": "Outro",
+          "text": "[softly] Closest thing."
+        }
+      ],
+      "cut": true
+    },
+    {
       "n": 9,
       "title": "Wheels Down",
       "time": "7:58 am ET",
@@ -649,7 +655,8 @@
           "use": "After 'play it for you'",
           "clean": "[shouting] That's right!"
         }
-      ]
+      ],
+      "cut": true
     },
     {
       "n": 10,
@@ -667,7 +674,8 @@
           "use": "Airport announcement over the loop",
           "text": "[calm] Welcome to New York. Local time is eight twenty. Baggage from the red eye from Los Angeles is now arriving at carousel five."
         }
-      ]
+      ],
+      "cut": true
     }
   ],
   "bank": [

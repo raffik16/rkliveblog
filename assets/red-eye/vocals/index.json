@@ -448,6 +448,210 @@
   ]
  },
  {
+  "id": "crew_a_x2.lifted.0",
+  "voice": "crew_a",
+  "file": "crew_a_x2.mp3",
+  "text": "Lifted!",
+  "delivery": "shouting",
+  "t0": 0.14,
+  "t1": 0.8,
+  "words": [
+   {
+    "w": "Lifted",
+    "t0": 0.14,
+    "t1": 0.64
+   }
+  ]
+ },
+ {
+  "id": "crew_a_x2.lifted.1",
+  "voice": "crew_a",
+  "file": "crew_a_x2.mp3",
+  "text": "Lifted!",
+  "delivery": "aggressive, shouting",
+  "t0": 1.507,
+  "t1": 2.16,
+  "words": [
+   {
+    "w": "Lifted",
+    "t0": 1.507,
+    "t1": 2.0
+   }
+  ]
+ },
+ {
+  "id": "crew_a_x2.lifted.2",
+  "voice": "crew_a",
+  "file": "crew_a_x2.mp3",
+  "text": "Lifted!",
+  "delivery": "hyped, shouting",
+  "t0": 2.7,
+  "t1": 3.36,
+  "words": [
+   {
+    "w": "Lifted",
+    "t0": 2.7,
+    "t1": 3.2
+   }
+  ]
+ },
+ {
+  "id": "crew_a_x2.red_eye_lit.0",
+  "voice": "crew_a",
+  "file": "crew_a_x2.mp3",
+  "text": "Red eye lit!",
+  "delivery": "shouting",
+  "t0": 4.0,
+  "t1": 5.04,
+  "words": [
+   {
+    "w": "Red",
+    "t0": 4.0,
+    "t1": 4.187
+   },
+   {
+    "w": "eye",
+    "t0": 4.24,
+    "t1": 4.427
+   },
+   {
+    "w": "lit",
+    "t0": 4.48,
+    "t1": 4.907
+   }
+  ]
+ },
+ {
+  "id": "crew_a_x2.red_eye_lit.1",
+  "voice": "crew_a",
+  "file": "crew_a_x2.mp3",
+  "text": "Red eye lit!",
+  "delivery": "aggressive, shouting",
+  "t0": 5.52,
+  "t1": 6.8,
+  "words": [
+   {
+    "w": "Red",
+    "t0": 5.52,
+    "t1": 5.76
+   },
+   {
+    "w": "eye",
+    "t0": 5.84,
+    "t1": 6.08
+   },
+   {
+    "w": "lit",
+    "t0": 6.24,
+    "t1": 6.56
+   }
+  ]
+ },
+ {
+  "id": "crew_a_x2.red_eye_lit.2",
+  "voice": "crew_a",
+  "file": "crew_a_x2.mp3",
+  "text": "Red eye lit!",
+  "delivery": "hyped, shouting",
+  "t0": 7.12,
+  "t1": 8.12,
+  "words": [
+   {
+    "w": "Red",
+    "t0": 7.12,
+    "t1": 7.28
+   },
+   {
+    "w": "eye",
+    "t0": 7.36,
+    "t1": 7.6
+   },
+   {
+    "w": "lit",
+    "t0": 7.76,
+    "t1": 8.08
+   }
+  ]
+ },
+ {
+  "id": "crew_a_x2.brace_for_impact.0",
+  "voice": "crew_a",
+  "file": "crew_a_x2.mp3",
+  "text": "Brace for impact!",
+  "delivery": "shouting",
+  "t0": 8.72,
+  "t1": 10.12,
+  "words": [
+   {
+    "w": "Brace",
+    "t0": 8.72,
+    "t1": 9.04
+   },
+   {
+    "w": "for",
+    "t0": 9.12,
+    "t1": 9.2
+   },
+   {
+    "w": "impact",
+    "t0": 9.36,
+    "t1": 9.92
+   }
+  ]
+ },
+ {
+  "id": "crew_a_x2.brace_for_impact.1",
+  "voice": "crew_a",
+  "file": "crew_a_x2.mp3",
+  "text": "Brace for impact!",
+  "delivery": "aggressive, shouting",
+  "t0": 10.464,
+  "t1": 11.72,
+  "words": [
+   {
+    "w": "Brace",
+    "t0": 10.464,
+    "t1": 10.64
+   },
+   {
+    "w": "for",
+    "t0": 10.72,
+    "t1": 10.8
+   },
+   {
+    "w": "impact",
+    "t0": 10.96,
+    "t1": 11.52
+   }
+  ]
+ },
+ {
+  "id": "crew_a_x2.brace_for_impact.2",
+  "voice": "crew_a",
+  "file": "crew_a_x2.mp3",
+  "text": "Brace for impact!",
+  "delivery": "hyped, shouting",
+  "t0": 12.062,
+  "t1": 13.44,
+  "words": [
+   {
+    "w": "Brace",
+    "t0": 12.062,
+    "t1": 12.24
+   },
+   {
+    "w": "for",
+    "t0": 12.32,
+    "t1": 12.4
+   },
+   {
+    "w": "impact",
+    "t0": 12.56,
+    "t1": 13.12
+   }
+  ]
+ },
+ {
   "id": "crew_b_x.say_cheese_motherfuckers.0",
   "voice": "crew_b",
   "file": "crew_b_x.mp3",
@@ -852,6 +1056,210 @@
     "w": "it",
     "t0": 24.48,
     "t1": 24.72
+   }
+  ]
+ },
+ {
+  "id": "crew_b_x2.lifted.0",
+  "voice": "crew_b",
+  "file": "crew_b_x2.mp3",
+  "text": "Lifted!",
+  "delivery": "shouting",
+  "t0": 0.2,
+  "t1": 0.88,
+  "words": [
+   {
+    "w": "Lifted",
+    "t0": 0.2,
+    "t1": 0.72
+   }
+  ]
+ },
+ {
+  "id": "crew_b_x2.lifted.1",
+  "voice": "crew_b",
+  "file": "crew_b_x2.mp3",
+  "text": "Lifted!",
+  "delivery": "aggressive, shouting",
+  "t0": 1.589,
+  "t1": 2.24,
+  "words": [
+   {
+    "w": "Lifted",
+    "t0": 1.589,
+    "t1": 2.08
+   }
+  ]
+ },
+ {
+  "id": "crew_b_x2.lifted.2",
+  "voice": "crew_b",
+  "file": "crew_b_x2.mp3",
+  "text": "Lifted!",
+  "delivery": "hyped, shouting",
+  "t0": 2.869,
+  "t1": 3.52,
+  "words": [
+   {
+    "w": "Lifted",
+    "t0": 2.869,
+    "t1": 3.36
+   }
+  ]
+ },
+ {
+  "id": "crew_b_x2.red_eye_lit.0",
+  "voice": "crew_b",
+  "file": "crew_b_x2.mp3",
+  "text": "Red eye lit!",
+  "delivery": "shouting",
+  "t0": 4.144,
+  "t1": 5.04,
+  "words": [
+   {
+    "w": "Red",
+    "t0": 4.144,
+    "t1": 4.267
+   },
+   {
+    "w": "eye",
+    "t0": 4.32,
+    "t1": 4.507
+   },
+   {
+    "w": "lit",
+    "t0": 4.56,
+    "t1": 4.933
+   }
+  ]
+ },
+ {
+  "id": "crew_b_x2.red_eye_lit.1",
+  "voice": "crew_b",
+  "file": "crew_b_x2.mp3",
+  "text": "Red eye lit!",
+  "delivery": "aggressive, shouting",
+  "t0": 5.72,
+  "t1": 6.88,
+  "words": [
+   {
+    "w": "Red",
+    "t0": 5.72,
+    "t1": 5.84
+   },
+   {
+    "w": "eye",
+    "t0": 5.92,
+    "t1": 6.08
+   },
+   {
+    "w": "lit",
+    "t0": 6.24,
+    "t1": 6.64
+   }
+  ]
+ },
+ {
+  "id": "crew_b_x2.red_eye_lit.2",
+  "voice": "crew_b",
+  "file": "crew_b_x2.mp3",
+  "text": "Red eye lit!",
+  "delivery": "hyped, shouting",
+  "t0": 7.2,
+  "t1": 8.44,
+  "words": [
+   {
+    "w": "Red",
+    "t0": 7.2,
+    "t1": 7.44
+   },
+   {
+    "w": "eye",
+    "t0": 7.56,
+    "t1": 7.68
+   },
+   {
+    "w": "lit",
+    "t0": 7.84,
+    "t1": 8.16
+   }
+  ]
+ },
+ {
+  "id": "crew_b_x2.brace_for_impact.0",
+  "voice": "crew_b",
+  "file": "crew_b_x2.mp3",
+  "text": "Brace for impact!",
+  "delivery": "shouting",
+  "t0": 8.853,
+  "t1": 10.04,
+  "words": [
+   {
+    "w": "Brace",
+    "t0": 8.853,
+    "t1": 9.04
+   },
+   {
+    "w": "for",
+    "t0": 9.12,
+    "t1": 9.2
+   },
+   {
+    "w": "impact",
+    "t0": 9.28,
+    "t1": 9.84
+   }
+  ]
+ },
+ {
+  "id": "crew_b_x2.brace_for_impact.1",
+  "voice": "crew_b",
+  "file": "crew_b_x2.mp3",
+  "text": "Brace for impact!",
+  "delivery": "aggressive, shouting",
+  "t0": 10.4,
+  "t1": 11.8,
+  "words": [
+   {
+    "w": "Brace",
+    "t0": 10.4,
+    "t1": 10.72
+   },
+   {
+    "w": "for",
+    "t0": 10.8,
+    "t1": 10.88
+   },
+   {
+    "w": "impact",
+    "t0": 11.04,
+    "t1": 11.6
+   }
+  ]
+ },
+ {
+  "id": "crew_b_x2.brace_for_impact.2",
+  "voice": "crew_b",
+  "file": "crew_b_x2.mp3",
+  "text": "Brace for impact!",
+  "delivery": "hyped, shouting",
+  "t0": 12.16,
+  "t1": 13.6,
+  "words": [
+   {
+    "w": "Brace",
+    "t0": 12.16,
+    "t1": 12.48
+   },
+   {
+    "w": "for",
+    "t0": 12.56,
+    "t1": 12.64
+   },
+   {
+    "w": "impact",
+    "t0": 12.72,
+    "t1": 13.28
    }
   ]
  },
@@ -4605,6 +5013,64 @@
     "w": "you",
     "t0": 14.24,
     "t1": 14.4
+   }
+  ]
+ },
+ {
+  "id": "her_x10_round2.0",
+  "voice": "her",
+  "file": "her_x10_round2.mp3",
+  "text": "Lifted!",
+  "delivery": "shouting",
+  "t0": 0.16,
+  "t1": 0.96,
+  "words": [
+   {
+    "w": "Lifted",
+    "t0": 0.16,
+    "t1": 0.8
+   }
+  ]
+ },
+ {
+  "id": "her_x10_round2.1",
+  "voice": "her",
+  "file": "her_x10_round2.mp3",
+  "text": "Lifted!",
+  "delivery": "excited",
+  "t0": 1.2,
+  "t1": 2.08,
+  "words": [
+   {
+    "w": "Lifted",
+    "t0": 1.2,
+    "t1": 1.92
+   }
+  ]
+ },
+ {
+  "id": "her_x10_round2.2",
+  "voice": "her",
+  "file": "her_x10_round2.mp3",
+  "text": "Red eye lit!",
+  "delivery": "shouting",
+  "t0": 2.32,
+  "t1": 3.36,
+  "words": [
+   {
+    "w": "Red",
+    "t0": 2.32,
+    "t1": 2.48
+   },
+   {
+    "w": "eye",
+    "t0": 2.6,
+    "t1": 2.72
+   },
+   {
+    "w": "lit",
+    "t0": 2.8,
+    "t1": 3.2
    }
   ]
  },

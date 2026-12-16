@@ -73,7 +73,7 @@ class Takes:
                 id_ = f'design_{w}_{k}.{line}'
                 if id_ in self.ix:
                     out.append(self.clip(id_, 0.02, 0.1))
-            for id_ in sorted(i for i in self.ix if i.startswith(f'{w}_x.{line}.')):
+            for id_ in sorted(i for i in self.ix if re.match(rf'^{w}_x\d*\.{line}\.\d+$', i)):
                 out.append(self.clip(id_, 0.02, 0.1))
         return out
 
@@ -364,3 +364,17 @@ class Teaser(Full):
                     seg = np.interp(pos, np.arange(len(x[c])), x[c])
                     x[c, i0:i1] = seg * (1 - u ** 3)
         return super().finish(studio_cfg, **mix)
+
+
+def choir(notes, dur, vowel='ah', attack=0.45, release=0.9):
+    """A synth choir: a saw ensemble through the formants of a sung vowel, swelling in slowly"""
+    F = {'ah': ((800, 80, 1.0), (1150, 90, 0.55), (2900, 120, 0.25), (3900, 130, 0.12)),
+         'oh': ((450, 70, 1.0), (800, 80, 0.5), (2830, 100, 0.15), (3800, 120, 0.08))}[vowel]
+    n = int((dur + release) * SR)
+    src = sum(gb.voice('saw', m, dur + release, 4, 0.005)[:n] for m in notes) / len(notes)
+    y = sum(g * studio.bp(src, f, f / bw) for f, bw, g in F)
+    t = gb.t_(n)
+    e = np.minimum(t / attack, 1)
+    g_ = int(dur * SR)
+    e[g_:] *= np.exp(-np.arange(n - g_) / (release / 3 * SR))
+    return gb.widen(gb.norm(y * e, 0.7), 18, 0.9)

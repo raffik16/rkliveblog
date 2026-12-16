@@ -54,27 +54,7 @@ Short, hard and ours, shared by every track. Stacked crew A + crew B, doubled, w
 | Ad-lib | crew_b | [shouts] Red eye! | Answers 'red eye' in the hook | 2 | 34 |
 | Ad-lib | crew_a | [shouting] Wheels the fuck up!<br>*clean: [shouting] Wheels up!* | Drop 2 downbeat | 2 | 60 |
 
-## 02 · Map of Lights
-
-*12:20 am PT · climbing out over L.A.* · Late-90s West Coast: piano in octaves, strings, a dry hard snare · 92 BPM · A minor
-
-> Window seat, the city's just a map of lights.  
-> A million little windows, every one a life.  
-> From up here I see it, every damn thing I chase.  
-> Getting smaller in the dark, still lighting up the place.
-
-| Part | Voice | Line | Where it goes | Takes | Credits |
-|---|---|---|---|---|---|
-| Hook | her | Window seat, the city's just a map of lights. A million little windows, every one a life. From up here I see it, every damn thing I chase. Getting smaller in the dark, still lighting up the place.<br>*clean: Window seat, the city's just a map of lights. A million little windows, every one a life. From up here I see it, everything I chase. Getting smaller in the dark, still lighting up the place.* | Half-sung, low and cool, doubled an octave down underneath | 2 + 1 sung | 596 |
-| Build | her | [cold] Look. [cold] Look. [cold] Look down. | Build: piano alone, one word per bar | 2 | 86 |
-| Drop | crew_a | [shouts] Look! | Alone in the gap, then the snare lands | 3 | 42 |
-| Ad-lib | crew_b | [shouts] Lights! | Drop 2, end of each 4 bars | 2 | 32 |
-| Ad-lib | her | [whispers] Every one a life... | Break, over strings | 2 | 60 |
-| Ad-lib | her | [cold] Still climbing. | Intro | 2 | 44 |
-| Ad-lib | crew_a | [shouts] Higher! | Snare pickups | 2 | 32 |
-| Ad-lib | crew_a | [shouting] Look at this shit!<br>*clean: [shouting] Look at this!* | Drop, end of bar 8 | 2 | 58 |
-
-## 03 · Altitude
+## 02 · Lifted
 
 *1:05 am PT · thirty thousand feet* · West Coast stadium anthem: talkbox, piano stabs, big claps · 100 BPM · C minor
 
@@ -86,23 +66,15 @@ Short, hard and ours, shared by every track. Stacked crew A + crew B, doubled, w
 | Part | Voice | Line | Where it goes | Takes | Credits |
 |---|---|---|---|---|---|
 | Hook | her | How high? How loud? Thirty thousand feet, can you feel that shit in your seat? Cloud nine was the ground floor, now we're high as fuck on the beat.<br>*clean: How high? How loud? Thirty thousand feet, can you feel it in your seat? Cloud nine was the ground floor, now we're living on the beat.* | The call; the crew answers ALTITUDE between her lines | 2 | 294 |
-| Hook | crew_a | [shouts] ALTITUDE! | The answer, stacked with crew B and doubled | 3 | 54 |
-| Hook | crew_b | [shouts] ALTITUDE! | The answer, second voice | 3 | 54 |
+| Hook | crew_a | [shouting] Lifted! | The answer to "How high?", stacked with her | 3 | 54 |
+| Hook | crew_b | [shouting] Lifted! | The answer to "How high?", stacked with her | 3 | 54 |
 | Build | crew_a | [shouts] Up! [shouts] Up! [shouts] Up! | Build: chopped and accelerated, quarters then eighths then sixteenths | 2 | 76 |
 | Ad-lib | crew_b | [shouts] Thirty thousand! | Drop 2 downbeat | 2 | 50 |
 | Ad-lib | crew_a | [shouts] Louder! | Gaps in the groove | 2 | 32 |
 | Ad-lib | her | [laughs] Clouds! | After the hook's last line | 2 | 32 |
 | Ad-lib | crew_b | [shouting] Too fucking high!<br>*clean: [shouting] Too high!* | Drop, after 'living on the beat' | 2 | 56 |
 
-## 04 · Seatbelt Sign
-
-*2:10 am MT · over the Rockies* · Interlude: the captain, cabin hum, a seatbelt chime · 96 BPM · D minor
-
-| Part | Voice | Line | Where it goes | Takes | Credits |
-|---|---|---|---|---|---|
-| Skit | captain | [calm] Good morning, or good night, depending where you're from. This is your captain. We're crossing the Rockies, so expect a little turbulence. Please return to your seats and fasten your seatbelts. [dry] And to the passenger in row twelve wearing sunglasses at two in the morning... nobody's asking. [warm] Enjoy the flight. | The whole interlude, about 30 seconds, over cabin hum | 2 | 654 |
-
-## 05 · Turbulence
+## 03 · Turb
 
 *2:40 am MT · over the Rockies* · Beat switch: West Coast bounce for drop 1, East Coast boom bap for drop 2 · 96 BPM · D minor
 
@@ -123,24 +95,7 @@ Short, hard and ours, shared by every track. Stacked crew A + crew B, doubled, w
 | Ad-lib | crew_a | [shouting] Hold the fuck on!<br>*clean: [shouting] Hold on!* | Into the drop | 2 | 56 |
 | Ad-lib | crew_b | [shouting] Oh shit!<br>*clean: [shouting] Oh no!* | The tape stop | 2 | 38 |
 
-## 06 · Closest Thing
-
-*3:30 am CT · over the plains* · Soulful slow jam: Rhodes, strings, warm piano · 84 BPM · A♭ major
-
-> Long distance, but you're the closest thing I know.  
-> Two time zones, and I'm still not letting go.  
-> If the night is long, then I'll fly it slow.  
-> Long distance, but you're the closest damn thing I know.
-
-| Part | Voice | Line | Where it goes | Takes | Credits |
-|---|---|---|---|---|---|
-| Hook | her | Long distance, but you're the closest thing I know. Two time zones, and I'm still not letting go. If the night is long, then I'll fly it slow. Long distance, but you're the closest damn thing I know.<br>*clean: Long distance, but you're the closest thing I know. Two time zones, and I'm still not letting go. If the night is long, then I'll fly it slow. Long distance, but you're the closest thing I know.* | Sung, tender, tuned to the melody; doubled a third above in the last hook | 2 + 1 sung | 605 |
-| Bars | her | [softly] I counted every light between your city and mine. Lost an hour in the middle, and I didn't mind. 'Cause somewhere over Kansas, with the cabin lights low, I swear I heard you whisper: take it slow. | Spoken, close to the mic, in the break (placed word by word on the beat) | 2 | 410 |
-| Build | her | [softly] Still here... | As the strings swell, before the drums come in | 2 | 44 |
-| Ad-lib | her | [whispers] Call me. | Between hook lines | 2 | 38 |
-| Ad-lib | her | [softly] Closest thing. | Outro | 2 | 46 |
-
-## 07 · Red Eye
+## 04 · Red Eye Lit
 
 *5:20 am ET · over Ohio* · Chipmunk soul: her line pitched up and chopped as the loop, hard drums, horns · 95 BPM · B♭ major
 
@@ -159,7 +114,7 @@ Short, hard and ours, shared by every track. Stacked crew A + crew B, doubled, w
 | Ad-lib | her | [confident] Still up. | Intro | 2 | 42 |
 | Ad-lib | crew_b | [shouting] Up all fucking night!<br>*clean: [shouting] Up all night!* | Drop, bar 6 | 2 | 64 |
 
-## 08 · Final Approach
+## 05 · Final Approach
 
 *6:50 am ET · descending over the river* · Triumphant horns, stadium drums, a crowd chant · 98 BPM · E♭ major
 
@@ -180,53 +135,20 @@ Short, hard and ours, shared by every track. Stacked crew A + crew B, doubled, w
 | Ad-lib | crew_a | [excited] Tray tables! | Groove gaps | 2 | 44 |
 | Ad-lib | crew_a | [shouting] Hot as fuck!<br>*clean: [shouting] Hot as hell!* | Drop, after the second HOT | 2 | 46 |
 
-## 09 · Wheels Down
-
-*7:58 am ET · JFK* · Landing anthem: boom bap with horns and claps, a crowd chant · 90 BPM · F minor
-
-> Touchdown!  
-> West coast night, east coast morning.  
-> Touchdown!  
-> Never slept a fucking minute, never gave a warning.  
-> Wheels on the ground, and the sun coming through.  
-> Flew the whole damn night just to play it for you.
-
-| Part | Voice | Line | Where it goes | Takes | Credits |
-|---|---|---|---|---|---|
-| Hook | her | Touchdown! West coast night, east coast morning. Touchdown! Never slept a fucking minute, never gave a warning. Wheels on the ground, and the sun coming through. Flew the whole damn night just to play it for you.<br>*clean: Touchdown! West coast night, east coast morning. Touchdown! Never slept a minute, never gave a warning. Wheels on the ground, and the sun coming through. Flew the whole night just to play it for you.* | Lead; the crew answers TOUCHDOWN | 2 | 424 |
-| Hook | crew_a | [shouts] TOUCHDOWN! | The answer, stacked | 3 | 57 |
-| Hook | crew_b | [shouts] TOUCHDOWN! | The answer, second voice | 3 | 57 |
-| Build | crew_a | [shouts] Wheels down! [shouts] Wheels down! | Build, over claps doubling | 2 | 86 |
-| Ad-lib | crew_b | [shouts] West! | Call and answer in drop 2 | 2 | 28 |
-| Ad-lib | crew_a | [shouts] East! | Call and answer in drop 2 | 2 | 28 |
-| Ad-lib | her | [excited] Good morning! | Intro | 2 | 46 |
-| Ad-lib | crew_a | [shouting] Touchdown, motherfucker!<br>*clean: [shouting] Touchdown, baby!* | Drop 2 | 2 | 70 |
-| Ad-lib | crew_b | [shouting] Damn right!<br>*clean: [shouting] That's right!* | After 'play it for you' | 2 | 44 |
-
-## 10 · Baggage Claim
-
-*8:20 am ET · carousel five* · Outro: a jazzy boom bap loop, the announcement, the tag · 88 BPM · F minor
-
-| Part | Voice | Line | Where it goes | Takes | Credits |
-|---|---|---|---|---|---|
-| Skit | captain | [calm] Welcome to New York. Local time is eight twenty. Baggage from the red eye from Los Angeles is now arriving at carousel five. | Airport announcement over the loop | 2 | 262 |
-
 ## Budget
 
 | Part | Credits |
 |---|---|
-| Hook | 4,055 |
-| Ad-lib | 1,960 |
-| Skit | 916 |
-| Build | 812 |
-| Bars | 410 |
-| Drop | 276 |
+| Hook | 2,316 |
+| Ad-lib | 1,434 |
+| Build | 596 |
+| Drop | 234 |
 | Producer tag | 188 |
 | Talkbox | 102 |
-| **All takes** | **8,719** |
+| **All takes** | **4,870** |
 
-With a 25% allowance for retakes: about **10,900** credits.
+With a 25% allowance for retakes: about **6,100** credits.
 
 ## Checks
 
-- No real artist or label names, no slurs, every voice defined. 21 explicit lines, each with its clean version.
+- No real artist or label names, no slurs, every voice defined. 15 explicit lines, each with its clean version.

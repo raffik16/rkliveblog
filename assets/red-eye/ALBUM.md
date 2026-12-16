@@ -9,19 +9,17 @@ Album one told one weekend, Friday 5:59 pm to Saturday 6:10 am. Album two is one
 
 | # | Title | When · where | Lane | BPM · key |
 |---|---|---|---|---|
-| 1 | Wheels Up | Thu 11:55 pm PT · LAX, gate 54 | G-funk | 94 · E♭ minor |
-| 2 | Map of Lights | 12:20 am PT · climbing out over L.A. | Late-90s West Coast: piano, strings, hard snare | 92 · A minor |
-| 3 | Altitude | 1:05 am PT · thirty thousand feet | West Coast stadium anthem: talkbox, piano stabs, claps | 100 · C minor |
-| 4 | Seatbelt Sign | 2:10 am MT · over the Rockies | Interlude: the captain | 96 · D minor |
-| 5 | Turbulence | 2:40 am MT · over the Rockies | Beat switch: West bounce → East boom bap | 96 · D minor |
-| 6 | Closest Thing | 3:30 am CT · over the plains | Soulful slow jam: Rhodes, strings | 84 · A♭ major |
-| 7 | Red Eye | 5:20 am ET · over Ohio | Chipmunk soul: her line sped up as the loop | 95 · B♭ major |
-| 8 | Final Approach | 6:50 am ET · descending over the river | Triumphant horns, stadium drums | 98 · E♭ major |
-| 9 | Wheels Down | 7:58 am ET · JFK | Landing anthem: boom bap, horns, a crowd chant | 90 · F minor |
-| 10 | Baggage Claim | 8:20 am ET · carousel five | Outro: a jazzy loop and the announcement | 88 · F minor |
+| 1 | Wheels Up | Thu 11:55 pm PT · LAX, gate 54 | G-funk: whine lead, talkbox, Rhodes | 94 · E♭ minor |
+| 2 | Lifted | 1:05 am PT · thirty thousand feet | Stadium anthem: piano stabs, claps; *How high? LIFTED!* | 100 · C minor |
+| 3 | Turb | 2:40 am MT · over the Rockies | Beat switch: West bounce, the masks drop, East boom bap | 96 · D minor |
+| 4 | Red Eye Lit | 5:20 am ET · over Ohio | Chipmunk soul: her line sped up as the loop, horns | 95 · B♭ major |
+| 5 | Final Approach | 6:50 am ET · descending over the river | The fire one: sliding 808, stadium drums, timpani, horn section, choir | 98 · E♭ major |
 
-Eight songs and two short interludes, about 2:15-2:40 each, around 23 minutes. The
-lyrics, the ad-lib bank and the cost of every line are in [LYRICS.md](LYRICS.md),
+Five songs, about 2:15 each, picked from eight teasers. Map of Lights, Closest Thing and Wheels Down
+were cut, along with the two interludes; their lines stay in vocals.json, marked cut. Explicit, with every
+explicit line's clean version kept for radio edits.
+
+The lyrics, the ad-lib bank and the cost of every line are in [LYRICS.md](LYRICS.md),
 printed from [vocals.json](vocals.json), which is also what the generator reads.
 
 ---
