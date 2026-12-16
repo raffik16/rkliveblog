@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--
+  Queso Shower · quesoshower.com
+  One file: the logo, album art and the 30-second preview are all inside it. Upload it as index.html,
+  with og.jpg next to it for link previews.
+  Links: search this file for soundcloud.com, instagram.com, tiktok.com and ig.me to change them.
+-->
+<title>Queso Shower · masked DJ</title>
+<meta name="description" content="Queso Shower is a masked DJ making dance music with AI tools. First album: Never Looked Better, one weekend in seven songs.">
+<link rel="canonical" href="https://quesoshower.com/">
+<meta name="theme-color" content="#2a0f4a">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://quesoshower.com/">
+<meta property="og:title" content="Queso Shower">
+<meta property="og:description" content="Masked DJ. Dance music made with AI tools. First album: Never Looked Better.">
+<meta property="og:image" content="https://quesoshower.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="{{FAVICON}}">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MusicGroup","name":"Queso Shower","url":"https://quesoshower.com/",
+ "description":"A masked DJ making dance music with AI tools.","genre":["Dance","Electronic"],
+ "sameAs":["https://soundcloud.com/quesoshower","https://www.instagram.com/quesoshower/","https://www.tiktok.com/@quesoshower"],
+ "album":{"@type":"MusicAlbum","name":"Never Looked Better","numTracks":7}}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1b0d2a;--queso:#ffc53d;--queso-lt:#ffe27a;--mirror:#cdc8ea;--glow:#ff5fa2;--night:#2a0f4a;
+  --dw:max(1100px,min(200vw,1800px))}
+*{box-sizing:border-box}
+html{background:#12051f;-webkit-text-size-adjust:100%}
+html,body{overflow-x:clip}
+body{margin:0;min-height:100svh;color:#fff;font:500 17px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--queso);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* the room: a sky that follows the music, a vignette, mirror-ball light on the walls */
+#sky{position:fixed;inset:0;z-index:-3;background-color:var(--night);transition:background-color .9s ease}
+#vig{position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:radial-gradient(ellipse 90% 60% at 50% 28%,rgba(120,60,190,.35) 0%,transparent 60%),
+             radial-gradient(ellipse 120% 90% at 50% 40%,transparent 40%,rgba(12,3,24,.72) 100%)}
+#flecks{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.f{position:absolute;left:0;top:0;border-radius:22%;will-change:transform}
+
+/* the drip edge along the top, and the ball hanging from it */
+.top{position:relative;height:clamp(300px,64vw,420px);overflow:hidden}
+.drip{position:absolute;top:0;left:calc(25vw - .482 * var(--dw));width:var(--dw);z-index:2;pointer-events:none}
+.drip svg{display:block;width:100%;height:auto}
+.hang{position:absolute;left:50%;top:0;width:clamp(210px,56vw,300px);margin-left:calc(clamp(210px,56vw,300px) / -2);
+  transform-origin:50% 0;animation:swing 4.2s ease-in-out infinite alternate;z-index:3}
+.hang .string{width:9px;height:clamp(60px,12vw,90px);margin:0 auto -2px;background:#12061f;border-radius:0 0 4px 4px}
+.hang svg{display:block;width:100%;height:auto;margin-top:-9%;transition:transform .08s linear}
+@keyframes swing{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+
+main{position:relative;max-width:560px;margin:0 auto;padding:0 20px 48px}
+h1{margin:0 auto;width:min(100%,500px)}
+h1 svg{display:block;width:100%;height:auto}
+.tag{margin:10px 0 0;text-align:center;text-wrap:balance;font:600 clamp(12px,3.4vw,15px) Inter;letter-spacing:.12em;text-transform:uppercase;color:#fff;opacity:.85}
+
+/* the 30-second preview */
+.player{margin:30px 0 0;display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:22px;
+  background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.14);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.play{flex:none;width:62px;height:62px;border-radius:50%;border:0;background:var(--queso);color:var(--ink);cursor:pointer;
+  display:grid;place-items:center;box-shadow:0 0 0 4px var(--ink),0 8px 24px rgba(0,0,0,.35)}
+.play svg{width:24px;height:24px}
+.play .pause{display:none}
+.playing .play .go{display:none}.playing .play .pause{display:block}
+.now{min-width:0;flex:1}
+.now b{display:block;font:900 17px/1.2 Unbounded;letter-spacing:-.01em;text-transform:uppercase;color:var(--queso)}
+.now span{display:block;margin-top:3px;font-size:14px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{display:flex;gap:4px;margin-top:9px}
+.bar i{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.2);overflow:hidden}
+.bar i::after{content:'';display:block;height:100%;width:var(--p,0%);background:var(--queso)}
+
+/* links */
+nav{margin-top:18px;display:grid;gap:12px}
+.link{display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:18px;text-decoration:none;
+  background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.16);transition:transform .15s,background .15s}
+.link:hover{transform:translateY(-2px);background:rgba(255,255,255,.14)}
+.link:active{transform:translateY(0)}
+.link svg{flex:none;width:28px;height:28px}
+.link b{display:block;font:900 17px/1.2 Unbounded;letter-spacing:-.01em}
+.link span{display:block;font-size:14px;opacity:.75;margin-top:2px}
+.link .go{margin-left:auto;opacity:.6;font-size:20px}
+.link.main{background:var(--queso);color:var(--ink);border-color:var(--queso);box-shadow:0 0 0 3px var(--ink),0 10px 30px rgba(255,197,61,.25)}
+.link.main:hover{background:var(--queso-lt)}
+
+/* the album */
+.album{margin-top:56px;text-align:center}
+.kick{font:700 13px Inter;letter-spacing:.24em;text-transform:uppercase;color:var(--queso)}
+.album img{display:block;width:min(100%,420px);height:auto;margin:16px auto 0;border-radius:8px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.album h2{margin:26px 0 0;font:900 30px/1.05 Unbounded;letter-spacing:-.01em;text-transform:uppercase;color:var(--queso)}
+.album p{margin:10px 0 0;opacity:.85;text-wrap:balance}
+ol{list-style:none;margin:24px 0 0;padding:0;text-align:left}
+li{display:grid;grid-template-columns:112px 1fr auto;align-items:baseline;gap:12px;padding:13px 4px;border-top:1px solid rgba(255,255,255,.12);border-radius:8px}
+li:first-child{border-top:0}
+li .t{font:700 12px Inter;letter-spacing:.08em;white-space:nowrap;text-transform:uppercase;color:var(--queso)}
+li .n{font:700 16px/1.25 Unbounded;letter-spacing:-.01em}
+li .g{font-size:13px;opacity:.65;white-space:nowrap}
+li.on{background:rgba(255,197,61,.14)}
+.album .link{margin-top:22px;justify-content:center}
+
+footer{margin-top:56px;text-align:center;font-size:13px;opacity:.6;line-height:1.7}
+
+@media (min-width:760px){.top{height:440px}}
+@media (max-width:480px){li{grid-template-columns:104px 1fr;row-gap:2px}li .g{grid-column:2}}
+@media (prefers-reduced-motion:reduce){.hang{animation:none}.link{transition:none}#sky{transition:none}}
+</style>
+</head>
+<body>
+<div id="sky"></div><div id="vig"></div><div id="flecks" aria-hidden="true"></div>
+
+<div class="top" aria-hidden="true">
+  <div class="drip">{{DRIP}}</div>
+  <div class="hang" id="hang"><div class="string"></div>{{SYMBOL}}</div>
+</div>
+
+<main>
+  <h1>{{WORDMARK}}<span class="sr">Queso Shower</span></h1>
+  <p class="tag">Masked DJ · dance music made with AI tools</p>
+
+  <section class="player" id="player" aria-label="Album preview">
+    <button class="play" id="play" aria-label="Play the album in 30 seconds">
+      <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z" fill="currentColor"/></svg>
+      <svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.5" fill="currentColor"/><rect x="14" y="4" width="5" height="16" rx="1.5" fill="currentColor"/></svg>
+    </button>
+    <div class="now" aria-live="polite">
+      <b id="nowT">The album in 30 seconds</b>
+      <span id="nowS">Every hook, Friday night to sunrise</span>
+      <div class="bar" id="bar">{{BAR}}</div>
+    </div>
+  </section>
+
+  <nav aria-label="Queso Shower online">
+    <a class="link main" href="https://soundcloud.com/quesoshower" rel="me noopener">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M3 15.5h1.6v8H3zm3-2h1.6v10H6zm3-1.5h1.6v11.5H9zm3-2.2h1.6v13.7H12zm3-.8c.9-.6 2-.9 3.2-.9 3.4 0 6.2 2.5 6.6 5.8.4-.1.8-.2 1.2-.2 2.3 0 4.1 1.8 4.1 4.1s-1.8 4.1-4.1 4.1H15Z"/></svg>
+      <div><b>Listen on SoundCloud</b><span>soundcloud.com/quesoshower</span></div><span class="go" aria-hidden="true">→</span>
+    </a>
+    <a class="link" href="https://www.instagram.com/quesoshower/" rel="me noopener">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="4" width="24" height="24" rx="7" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="16" cy="16" r="5.6" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="23" cy="9" r="1.7" fill="currentColor"/></svg>
+      <div><b>Instagram</b><span>@quesoshower</span></div><span class="go" aria-hidden="true">→</span>
+    </a>
+    <a class="link" href="https://www.tiktok.com/@quesoshower" rel="me noopener">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M18.5 3h4.2c.3 2.9 2.4 5.1 5.3 5.4v4.3c-2-.1-3.8-.7-5.3-1.8v9.4a7.3 7.3 0 1 1-7.3-7.3c.4 0 .8 0 1.2.1v4.4a3 3 0 1 0 1.9 2.8Z"/></svg>
+      <div><b>TikTok</b><span>@quesoshower</span></div><span class="go" aria-hidden="true">→</span>
+    </a>
+    <a class="link" href="https://ig.me/m/quesoshower" rel="noopener">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" d="M5 7.5h22v14H13l-6 5v-5H5z"/><path fill="currentColor" d="M10 13h12v2.4H10zm0 4h8v2.4h-8z"/></svg>
+      <div><b>Bookings</b><span>Send a DM on Instagram</span></div><span class="go" aria-hidden="true">→</span>
+    </a>
+  </nav>
+
+  <section class="album" aria-labelledby="album">
+    <div class="kick">First album</div>
+    <img src="{{COVER}}" width="720" height="720" alt="Never Looked Better: the title over a sunset, from Friday 5:59 pm to Saturday 6:10 am">
+    <h2 id="album">Never Looked Better</h2>
+    <p>One weekend in seven songs, from Friday 5:59 pm to Saturday 6:10 am.</p>
+    <ol id="tracks">{{TRACKS}}</ol>
+    <a class="link main" href="https://soundcloud.com/quesoshower" rel="noopener"><div><b>Play the album</b></div></a>
+  </section>
+
+  <footer>
+    © 2026 Queso Shower<br>
+    Made with AI tools. Every voice is AI-generated with ElevenLabs (elevenlabs.io).
+  </footer>
+</main>
+
+<script>
+// the 30-second preview: every hook on the album. While it plays, the sky follows the weekend.
+const SEG = {{SEGMENTS}};
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = id => document.getElementById(id);
+const audio = new Audio(), player = $('player'), bars = [...$('bar').children], rows = [...$('tracks').children];
+let ctx, analyser, freq, raf, src;
+
+// mirror-ball light on the walls
+const cols = ['#ffffff', '#ffffff', '#ffffff', '#cdc8ea', '#cdc8ea', '#ffe27a', '#ff5fa2'];
+const flecks = Array.from({ length: 46 }, (_, i) => {
+  const el = document.createElement('div'), s = 3 + Math.random() ** 2 * 9, c = cols[i % cols.length];
+  el.className = 'f';
+  Object.assign(el.style, { width: s + 'px', height: s + 'px', background: c, boxShadow: `0 0 ${s * 1.8}px ${c}` });
+  $('flecks').appendChild(el);
+  return { el, x: Math.random(), y: Math.random(), o: 0.25 + Math.random() * 0.55, d: 0.5 + Math.random(), r: Math.random() * 40 - 20 };
+});
+let speed = 0.012, last = performance.now(), drift = 0;
+function lights(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now; drift += dt * speed;
+  const w = innerWidth + 40, h = innerHeight;
+  for (const f of flecks) {
+    const x = ((f.x + drift * f.d) % 1) * w - 20;
+    f.el.style.transform = `translate(${x}px,${f.y * h}px) rotate(${f.r + drift * 60}deg)`;
+    f.el.style.opacity = f.o;
+  }
+  if (!reduce) requestAnimationFrame(lights);
+}
+requestAnimationFrame(lights);
+
+function show(i) {
+  const s = SEG[i];
+  $('nowT').textContent = s.when;
+  $('nowS').textContent = s.title + ' · ' + s.style;
+  $('sky').style.backgroundColor = s.sky;
+  rows.forEach((r, j) => r.classList.toggle('on', j === i));
+}
+let shown = -1;
+function tick() {
+  const t = audio.currentTime, i = Math.max(0, SEG.findIndex(s => t < s.end));
+  if (i !== shown) { shown = i; show(i); }
+  bars.forEach((b, j) => b.style.setProperty('--p', (j < i ? 100 : j > i ? 0 : 100 * (t - SEG[j].start) / (SEG[j].end - SEG[j].start)) + '%'));
+  // the ball feels the kick
+  if (analyser && !reduce) {
+    analyser.getByteFrequencyData(freq);
+    const lo = (freq[1] + freq[2] + freq[3]) / 765;
+    $('hang').querySelector('svg').style.transform = `scale(${1 + 0.07 * lo ** 2})`;
+  }
+  raf = requestAnimationFrame(tick);
+}
+function reset() {
+  cancelAnimationFrame(raf); shown = -1; player.classList.remove('playing'); speed = 0.012;
+  $('sky').style.backgroundColor = ''; $('nowT').textContent = 'The album in 30 seconds';
+  $('nowS').textContent = 'Every hook, Friday night to sunrise';
+  rows.forEach(r => r.classList.remove('on')); $('hang').querySelector('svg').style.transform = '';
+}
+$('play').addEventListener('click', async () => {
+  if (!audio.src) audio.src = document.getElementById('preview').textContent.trim();
+  if (!audio.paused) { audio.pause(); return; }
+  try {
+    if (!ctx && window.AudioContext) {
+      ctx = new AudioContext(); src = ctx.createMediaElementSource(audio); analyser = ctx.createAnalyser();
+      analyser.fftSize = 256; freq = new Uint8Array(analyser.frequencyBinCount); src.connect(analyser).connect(ctx.destination);
+    }
+    if (ctx && ctx.state === 'suspended') await ctx.resume();
+  } catch (e) { analyser = null; }
+  await audio.play();
+});
+audio.addEventListener('play', () => { player.classList.add('playing'); speed = 0.05; $('play').setAttribute('aria-label', 'Pause'); tick(); });
+audio.addEventListener('pause', () => { player.classList.remove('playing'); speed = 0.012; cancelAnimationFrame(raf); $('play').setAttribute('aria-label', 'Play the album in 30 seconds'); });
+audio.addEventListener('ended', () => { reset(); audio.currentTime = 0; });
+</script>
+<script id="preview" type="text/plain">{{PREVIEW}}</script>
+</body>
+</html>
