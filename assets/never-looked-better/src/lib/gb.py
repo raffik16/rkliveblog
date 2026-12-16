@@ -95,13 +95,21 @@ def svf(x, cutoff, res=0.2, mode='lp', sr=SR):
 
 
 def onepole_lp(x, fc, sr=SR):
+    """One-pole lowpass, y = (1-a)x + a*y[-1], worked out 64 samples at a time"""
     a = np.exp(-2 * np.pi * fc / sr)
-    y = np.empty_like(x)
+    x = np.asarray(x, float)
+    n, B = len(x), 64
+    xb = np.concatenate([x, np.zeros((-n) % B)]).reshape(-1, B)
+    k = np.arange(B)
+    d = k[:, None] - k[None, :]
+    zs = xb @ np.where(d >= 0, (1 - a) * a ** np.maximum(d, 0), 0.0).T
+    aB, last = a ** B, zs[:, -1]
+    carry = np.empty(len(xb))
     s = 0.0
-    for i in range(len(x)):
-        s = (1 - a) * x[i] + a * s
-        y[i] = s
-    return y
+    for b in range(len(xb)):
+        carry[b] = s
+        s = last[b] + aB * s
+    return (zs + carry[:, None] * a ** (k + 1)[None, :]).reshape(-1)[:n]
 
 
 # ------------------------------------------------------------------ drums
