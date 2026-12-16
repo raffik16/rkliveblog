@@ -9,15 +9,17 @@ Album one told one weekend, Friday 5:59 pm to Saturday 6:10 am. Album two is one
 
 | # | Title | When · where | Lane | BPM · key |
 |---|---|---|---|---|
-| 1 | Wheels Up | Thu 11:55 pm PT · LAX, gate 54 | G-funk: whine lead, talkbox, Rhodes | 94 · E♭ minor |
-| 2 | Lifted | 1:05 am PT · thirty thousand feet | Stadium anthem: piano stabs, claps; *How high? LIFTED!* | 100 · C minor |
-| 3 | Turb | 2:40 am MT · over the Rockies | Beat switch: West bounce, the masks drop, East boom bap | 96 · D minor |
-| 4 | Red Eye Lit | 5:20 am ET · over Ohio | Chipmunk soul: her line sped up as the loop, horns | 95 · B♭ major |
-| 5 | Final Approach | 6:50 am ET · descending over the river | The fire one: sliding 808, stadium drums, timpani, horn section, choir | 98 · E♭ major |
+| 1 | Wheels Up | Thu 11:55 pm PT · LAX, gate 54 | G-funk on fire: whine lead, talkbox, Rhodes over the stadium kit and 808 | 98 · E♭ minor |
+| 2 | Lifted | 1:05 am PT · thirty thousand feet | Stadium anthem: piano stabs, *How high? LIFTED!*, the vocoder singing it | 98 · C minor |
+| 3 | Turb | 2:40 am MT · over the Rockies | Beat switch: West bounce, the masks drop, East boom bap, both on fire | 98 · D minor |
+| 4 | Red Eye Lit | 5:20 am ET · over Ohio | Chipmunk soul: her line sped up as the loop, horns | 98 · B♭ major |
+| 5 | Final Approach | 6:50 am ET · descending over the river | The fire one the others are built on: sliding 808, stadium drums, timpani, horns, choir | 98 · E♭ major |
 
-Five songs, about 2:15 each, picked from eight teasers. Map of Lights, Closest Thing and Wheels Down
-were cut, along with the two interludes; their lines stay in vocals.json, marked cut. Explicit, with every
-explicit line's clean version kept for radio edits.
+Five songs, 1:41 each, picked from eight teasers. All five run at Final Approach's 98 BPM on its sound
+(a layered stadium kit, a sliding 808, timpani into the drops, horn stabs, strings, a choir under the second
+drop, stadium claps at the end), each with its own signature on top. Map of Lights, Closest Thing and Wheels
+Down were cut, along with the two interludes; their lines stay in vocals.json, marked cut. Explicit, with
+every explicit line's clean version kept for radio edits.
 
 The lyrics, the ad-lib bank and the cost of every line are in [LYRICS.md](LYRICS.md),
 printed from [vocals.json](vocals.json), which is also what the generator reads.
@@ -53,11 +55,11 @@ No samples, no interpolations, no famous riffs re-played, no real voices, no nam
 
 | Lineage | What we take | Where |
 |---|---|---|
-| Early-90s West Coast (G-funk) | 85-100 BPM bounce; a high, whining mono synth lead with portamento slides and late vibrato; round sliding synth bass; Rhodes; claps layered on the snare; a talkbox carrying the hook; stacked female backing vocals; lush, polished, bass-heavy mixes for a car | Wheels Up, Altitude, Turbulence (drop 1) |
-| Late-90s West Coast | Sparse and hard: a dry, cracking snare; a stark piano figure doubled in octaves (our own, minor key); staccato strings; very deep low end; crisp hats; drops made by pulling everything out | Map of Lights, Altitude |
-| Mid-90s West Coast anthems and slow jams | Stadium-size hooks with crowd answers; and the tender side: Rhodes, strings, a sung hook about someone far away | Altitude, Closest Thing |
-| Early-2000s East Coast ("chipmunk soul") | A vocal line sped up so it sounds like a soul record pitched up, chopped and looped, half-bar loops to extend phrases; hard, swung drums; horn stabs; triumphant horn intros | Red Eye, Final Approach, Wheels Down |
-| 90s East Coast boom bap | Dusty swung drums (kick "boom", snare "bap" on 2 and 4), a jazzy loop, vinyl texture, a scratched hook | Turbulence (drop 2), Wheels Down, Baggage Claim |
+| Early-90s West Coast (G-funk) | 85-100 BPM bounce; a high, whining mono synth lead with portamento slides and late vibrato; round sliding synth bass; Rhodes; claps layered on the snare; a talkbox carrying the hook; stacked female backing vocals; lush, polished, bass-heavy mixes for a car | Wheels Up, Turb (West half) |
+| Late-90s West Coast | Sparse and hard: a dry, cracking snare; a stark piano figure doubled in octaves (our own, minor key); staccato strings; very deep low end; crisp hats; drops made by pulling everything out | Lifted (piano stabs), Final Approach (the riff), the stadium kit under all five |
+| Mid-90s West Coast anthems and slow jams | Stadium-size hooks with crowd answers; and the tender side: Rhodes, strings, a sung hook about someone far away | Lifted |
+| Early-2000s East Coast ("chipmunk soul") | A vocal line sped up so it sounds like a soul record pitched up, chopped and looped, half-bar loops to extend phrases; hard, swung drums; horn stabs; triumphant horn intros | Red Eye Lit, Final Approach (horns) |
+| 90s East Coast boom bap | Dusty swung drums (kick "boom", snare "bap" on 2 and 4), a jazzy loop, vinyl texture, a scratched hook | Turb (East half) |
 
 ## Making the vocals hit
 
@@ -85,27 +87,26 @@ frame, and each picks its own devices:
 
 | Bars | Section | What happens |
 |---|---|---|
-| 1-4 | Tag and intro | The producer tag; the loop filtered; an intro line |
-| 5-8 | Build 1 | Snare roll in eighths, then sixteenths, then thirty-seconds; a riser; the chant or countdown; the last half bar empty except one shout |
-| 9-16 | Drop 1 | Everything at once: drums, bass, the signature instrument, the hook with its answers |
-| 17-24 | Groove | The signature instrument's moment (whine lead, talkbox, horns, chops); ad-libs in the gaps |
-| 25-32 | Break | Drums out: chords, talkbox or chop alone; a whisper or the bars |
-| 33-36 | Build 2 | Bigger: a stuttered chant, a tape stop or rewind, the filter closing |
-| 37-52 | Drop 2 | The hook twice, with a new layer or a beat switch; an ad-lib every fourth bar |
-| 53-56 | Outro | Stripped back, the tag scratched, ends on a hit |
+| 0 | Tag | The producer tag |
+| 1-4 | Build 1 | The song's build: a countdown, a stutter, the captain; timpani rolling in; the last beat empty except one shout |
+| 5-12 | Drop 1 | Everything at once: the stadium kit, the 808, the signature, the hook with its answers |
+| 13-16 | Groove | The signature's moment; ad-libs in the gaps; KAY-SO! |
+| 17-20 | Break | Drums out: the down. Chords, strings or choir, her voice in a big room |
+| 21-24 | Build 2 | Bigger: the build again, the roll, the riser, the gap |
+| 25-32 | Drop 2 | The hook with the choir and strings under it |
+| 33-36 | Escalation | Double-time hats, offbeat horn stabs, the chants stacked, stadium claps |
+| 37-38 | Outro | No kick: the signature alone |
+| 39 | Sign-off | The last hit, "Say cheese, motherfuckers!", then the crowd's "KAY-SO!" |
 
-56 bars is 2:23 at 94 BPM. The devices, per song:
+40 bars is 1:38 at 98 BPM, 1:41 with the tail; nothing plays twice that doesn't have to. The devices, per song:
 
-| Song | Drop 1 | Drop 2 |
+| Song | Build 1 into drop 1 | Build 2 into drop 2 |
 |---|---|---|
-| Wheels Up | Captain, countdown, half bar of silence, *Wheels up!* | Rewind into *Lift off!*, talkbox doubles the hook |
-| Map of Lights | Piano alone, *Look. Look. Look down.*, then the snare | Strings and octave bass join |
-| Altitude | *Up! Up! Up!* accelerating, *How high?*, silence, *ALTITUDE!* | Claps double, the talkbox answers the chant |
-| Turbulence | Alarm tone, *Brace.* ×3, *Hold on!*, West bounce | **Beat switch:** *Masks down!*, tape stop, East boom bap |
-| Closest Thing | Strings swell, *Still here...*, the drums come in soft | Her harmony a third above, the bars in the break |
-| Red Eye | The chop stutters *red, red, red*, *Still up!* | Horns join the chop |
-| Final Approach | Captain, *Final approach* ×2, *Coming in—*, silence, *HOT!* | Full horn section |
-| Wheels Down | *Wheels down!* ×2 over doubling claps, *TOUCHDOWN!* | West/East call and answer |
+| Wheels Up | Captain, countdown over timpani, a beat of nothing, *Wheels up!* | The countdown again, faster, *Lift off!*; the choir under the hook |
+| Lifted | *Up! Up! Up!* accelerating, *How high?*, the gap, *LIFTED!* | The same, bigger; the vocoder sings the chant |
+| Turb | Alarm, *Brace.* ×3, timpani, West bounce on the stadium kit | **Beat switch:** *Masks down!*, tape stop, East boom bap over the stadium kick |
+| Red Eye Lit | The chop stutters *red, red, red*, *Red eye lit!* | Horns join the chop, the chants stack |
+| Final Approach | Captain, horns rising, *HOT* stuttering, *Coming in—*, silence, *HOT!* | *Brace for impact!*, timpani, the gap, everything with the choir |
 
 ## Voices
 
