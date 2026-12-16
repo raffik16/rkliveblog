@@ -8,6 +8,7 @@ paths with no strokes, masks, effects or live text:
   symbol-sm   the same mark redrawn for 48 px and below (fewer, heavier parts)
   wordmark    QUESO SHOWER in Unbounded Black, outlined, with a queso drip for the Q's tail
   lockups     horizontal and stacked
+  drip edge   the queso shower as a border, for the SoundCloud header, flyers and stories
 
 Each mark is described once, as layers painted in order. The one-colour
 versions are worked out from those layers, so they can't drift from the
@@ -293,6 +294,40 @@ def wordmark(font_path):
 
     return {'cap': cap_h, 'one': line('QUESO SHOWER'), 'queso': line('QUESO'), 'shower': line('SHOWER')}
 
+# ---------------------------------------------------------------- the drip edge
+def drip_edge(W=2480.0):
+    """The queso shower as a border: a band poured along the top of a strip W wide, with
+    drips from the symbol's recipe. Mixed lengths, nothing evenly spaced, two drops falling.
+    Sized for the SoundCloud header (2480 x 520); it scales with W."""
+    s = W / 2480
+    w = 46 * s                                   # the symbol's drip width at R = 400
+    L = 15 * s                                   # ink outline under the queso
+    edge = lambda x: s * (60 + 18 * math.sin(x / W * 2 * math.pi * 1.7 + 0.9) + 6 * math.sin(x / W * 2 * math.pi * 4.3))
+    pts = [(x, edge(x)) for x in [-120 * s + i * 40 * s for i in range(int((W + 240 * s) / (40 * s)) + 1)]]
+    band = smooth(pts)
+    band.lineTo(pts[-1][0], -200 * s); band.lineTo(pts[0][0], -200 * s); band.close()
+    # (centre as a fraction of W, end of the drip in px at W = 2480, falling drop centre or None)
+    spec = [(0.045, 142, None), (0.135, 248, None), (0.212, 106, None), (0.305, 192, None),
+            (0.392, 116, None), (0.482, 346, 446), (0.566, 150, None), (0.652, 268, None),
+            (0.722, 100, None), (0.806, 212, 298), (0.889, 128, None), (0.958, 230, None)]
+    parts, beads, drops = [band], [], []
+    for fx, y, d in spec:
+        x, y = fx * W, y * s
+        f = w * (0.32 if y - edge(x) < 1.6 * w else 0.55)
+        parts.append(drip(x, y, w, edge, f=f))
+        beads.append((x, y))
+        if d:
+            drops.append(teardrop(x, d * s, 0.62 * w))
+    queso = U(*parts)
+    rb = 0.62 * w
+    glints = [circle(x - 0.34 * rb, y - 0.34 * rb, 0.28 * rb) for x, y in beads]
+    layers = [(U(grow(queso, L), *[grow(d, L) for d in drops]), INK), (queso, QUESO)]
+    layers += [(d, QUESO) for d in drops] + [(g, QUESO_LT) for g in glints]
+    H = max(y for _, y in beads) + rb + 60 * s
+    H = max(H, max(d * s for _, _, d in spec if d) + 0.62 * w + L + 24 * s)
+    return layers, U(queso, *drops), W, math.ceil(H)
+
+
 # ---------------------------------------------------------------- output
 def place(p, sx, dx, dy):
     q = Path(); p.draw(TransformPen(q.getPen(), (sx, 0, 0, sx, dx, dy))); return q
@@ -394,6 +429,12 @@ def main(font_path, out):
         geo[name] = dict(w=W, h=H)
     lockup('lockup-horizontal', wm['one'], True)
     lockup('lockup-stacked', stack, False)
+
+    # the drip edge: a border for headers, flyers and story frames
+    layers, flat, W, H = drip_edge()
+    write('drip-edge-colour', W, H, paths(layers))
+    write('drip-edge-queso', W, H, paths([(flat, QUESO)]))
+    geo['drip-edge'] = dict(w=W, h=H)
 
     geo['cap'] = cap
     geo['construction'] = CONSTRUCTION

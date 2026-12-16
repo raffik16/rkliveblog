@@ -6,7 +6,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* The brand sheet, the profile picture and the app icons, from the SVGs build.py writes.
-   ?dir=<build out dir>&mode=sheet|avatar|icon  (render.cjs passes window.GEO) */
+   ?dir=<build out dir>&mode=sheet|avatar|icon|header  (render.cjs passes window.GEO) */
 :root{--ink:#1b0d2a;--queso:#ffc53d;--queso-lt:#ffe27a;--mirror:#cdc8ea;--glow:#ff5fa2;--night:#2a0f4a;--paper:#f6f1e7;--line:#d9d2c3}
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -62,6 +62,23 @@ if (MODE === 'icon') {   // app icons: full bleed, the platform rounds the corne
   const n = +(q.get('size') || 512);
   root.innerHTML = `<div id="out" style="width:${n}px">${avatar(n)}</div>`;
 }
+
+// the SoundCloud header, 2480 x 520 at 2x: no text (SoundCloud crops it on phones), the drip
+// edge across the top and mirror-ball light on the walls, so any crop still reads
+function header(W = 1240, H = 260) {
+  let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const cols = ['#ffffff', '#ffffff', '#ffffff', P.MIRROR, P.MIRROR, P.QUESO_LT, P.GLOW];
+  const flecks = Array.from({ length: 64 }, () => {
+    const x = rnd() * W, y = 56 + rnd() * (H - 64), s = 2 + rnd() ** 2 * 6, c = cols[Math.floor(rnd() * cols.length)];
+    return `<div style="position:absolute;left:${x}px;top:${y}px;width:${s}px;height:${s}px;border-radius:${s * 0.22}px;background:${c};
+      opacity:${(0.3 + rnd() * 0.6).toFixed(2)};transform:rotate(${(rnd() * 40 - 20).toFixed(1)}deg);box-shadow:0 0 ${s * 1.6}px ${c}"></div>`;
+  }).join('');
+  const e = G['drip-edge'];
+  return `<div style="position:relative;width:${W}px;height:${H}px;overflow:hidden;
+      background:radial-gradient(ellipse 60% 130% at 50% 10%, #4a1a78 0%, ${P.NIGHT} 55%, #160726 100%)">${flecks}
+    <img src="${svg('drip-edge-colour')}" style="position:absolute;left:0;top:0;width:${W}px;height:${W * e.h / e.w}px"></div>`;
+}
+if (MODE === 'header') root.innerHTML = `<div id="out" style="width:1240px">${header()}</div>`;
 
 if (MODE === 'sheet') {
   const sym = G.symbol, c = G.construction, R = sym.R, [bx, by] = sym.ball;
@@ -236,7 +253,7 @@ if (MODE === 'sheet') {
       <div style="flex:1;background:#fff;border:2px solid var(--line);border-radius:18px;padding:32px;display:flex;gap:26px;align-items:center">
         <div style="border-radius:50%;overflow:hidden;width:170px;height:170px;flex:none;box-shadow:0 0 0 4px #fff,0 0 0 7px ${P.GLOW}">${avatar(170)}</div>
         <div><div style="font:700 22px Inter">quesoshower</div><div style="font:600 16px Inter;margin-top:6px">Queso Shower</div>
-          <div class="note" style="margin-top:8px">Masked DJ 🧀 dance music, made with AI tools<br>New album: Never Looked Better<br><span style="color:#2a6fdb">quesoshower.com</span></div></div></div>
+          <div class="note" style="margin-top:8px">Masked DJ 🧀 dance music made with AI tools<br>Album: Never Looked Better ↓<br>Bookings: DM<br><span style="color:#2a6fdb">soundcloud.com/quesoshower</span></div></div></div>
       <div style="flex:1;background:${P.NIGHT};border-radius:18px;padding:36px;color:#fff;position:relative;overflow:hidden">
         <div class="kicker" style="color:${P.QUESO};opacity:1">Saturday · rooftop day party</div>
         <div style="margin-top:26px">${img('wordmark-queso', `width:440px;margin-left:${-440 * G.cap * 0.5 / G.wordmark.w}px`)}</div>
@@ -246,6 +263,8 @@ if (MODE === 'sheet') {
         <div style="filter:drop-shadow(0 0 0 #fff) drop-shadow(0 6px 10px rgba(0,0,0,.25))">
           <img src="${svg('symbol-colour')}" style="width:230px;display:block;filter:drop-shadow(5px 0 0 #fff) drop-shadow(-5px 0 0 #fff) drop-shadow(0 5px 0 #fff) drop-shadow(0 -5px 0 #fff)"></div></div>
     </div>
+    <div style="margin-top:28px;border-radius:18px;overflow:hidden">${header(1408, 1408 * 260 / 1240)}</div>
+    <div class="cap" style="margin-top:14px">SoundCloud header: the drip edge, the symbol's queso as a border. Use it on flyers and story frames too.</div>
   </section>
   </div>`;
 }

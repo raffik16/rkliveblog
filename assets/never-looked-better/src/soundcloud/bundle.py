@@ -56,8 +56,6 @@ def jpg(png, out, width=None, max_bytes=2_000_000):
 def artwork(pngs, art):
     os.makedirs(art, exist_ok=True)
     jpg(os.path.join(pngs, 'cover.png'), os.path.join(art, 'Cover.jpg'))
-    jpg(os.path.join(pngs, 'header.png'), os.path.join(art, 'Profile header.jpg'), 2480)
-    jpg(os.path.join(pngs, 'avatar.png'), os.path.join(art, 'Profile picture.jpg'), 1000)
     for n, _, title, _ in TRACKS:
         jpg(os.path.join(pngs, f'track-{n:02d}.png'), os.path.join(art, f'Track {n:02d} {title}.jpg'))
 

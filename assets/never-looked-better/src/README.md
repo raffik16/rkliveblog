@@ -9,7 +9,7 @@ python3 -I songs.py            # the six full songs, mixed and mastered (or: son
 node bite/render.cjs "$NLB_SONGS/bite-size.instrumental.wav"   # Bite Size from the /drop engine, offline
 python3 -I bite.py             # Bite Size (track 5): her hook, the mix and the master, like the other six
 python3 -I export.py           # release files: 24-bit WAV masters, 320k MP3s, premasters, stems
-node soundcloud/render.cjs art # artwork PNGs: cover, six track images, profile picture and header
+node soundcloud/render.cjs art # artwork PNGs: cover and track images
 python3 -I soundcloud/bundle.py "$NLB_SONGS/release" art bundle   # SoundCloud bundle: seven tagged FLACs and JPGs
 ```
 

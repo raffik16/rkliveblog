@@ -1,6 +1,6 @@
 // Render the Queso Shower identity from the SVGs build.py wrote.
 // usage: node render.cjs <build_dir> <deliver_dir>
-// Writes PNGs of every logo file, the profile picture, app icons and favicons,
+// Writes PNGs of every logo file, the profile picture, the SoundCloud header, app icons and favicons,
 // and the identity guide (brand.html) as a PDF and a PNG.
 const { chromium } = require('playwright');
 const fs = require('fs');
@@ -48,6 +48,16 @@ const dir = (...p) => { const d = path.join(out, ...p); fs.mkdirSync(d, { recurs
     await (await page.$('#out')).screenshot({ path: path.join(out, 'Profile picture.jpg'), type: 'jpeg', quality: 92 });
     await ctx.close();
   }
+  // SoundCloud header, 2480 x 520 (SoundCloud and Instagram both cap images at 2 MB)
+  {
+    const { ctx, page } = await open(1240, 260, 2);
+    await page.goto(`${page_url}?dir=${encodeURIComponent(build)}&mode=header`);
+    await page.waitForSelector('body[data-ready]');
+    await (await page.$('#out')).screenshot({ path: path.join(out, 'SoundCloud header.jpg'), type: 'jpeg', quality: 92 });
+    await ctx.close();
+  }
+  for (const f of ['Profile picture.jpg', 'SoundCloud header.jpg'])
+    if (fs.statSync(path.join(out, f)).size > 2e6) throw new Error(`${f} is over 2 MB`);
   const icons = dir('Icons');
   for (const [n, file] of [[180, 'apple-touch-icon.png'], [192, 'icon-192.png'], [512, 'icon-512.png']]) {
     const { ctx, page } = await open(n, n, 1);

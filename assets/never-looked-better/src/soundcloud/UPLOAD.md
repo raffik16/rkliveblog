@@ -9,10 +9,8 @@ Seven songs, 18:29, set over one weekend from Friday 5:59 pm to Saturday 6:10 am
 | `Audio/` | Seven FLAC files, 24-bit / 44.1 kHz, lossless, tagged, with track art embedded | The upload. FLAC is one of SoundCloud's recommended formats |
 | `Artwork/Cover.jpg` | 3000 × 3000 | The album image |
 | `Artwork/Track 01–07 ….jpg` | 3000 × 3000, one per song | Each track's image |
-| `Artwork/Profile picture.jpg` | 1000 × 1000 | Your profile image |
-| `Artwork/Profile header.jpg` | 2480 × 520, no text | Your profile header |
 
-Every image is a JPG under 2 MB and at least 800 px, which is what SoundCloud asks for.
+Every image is a JPG under 2 MB and at least 800 px, which is what SoundCloud asks for. Your profile picture and header come from the Queso Shower identity kit (`Profile picture.jpg` and `SoundCloud header.jpg`), not this folder: they belong to the act, not the album.
 
 ## Two rules this release has to follow
 
@@ -26,15 +24,15 @@ Every image is a JPG under 2 MB and at least 800 px, which is what SoundCloud as
 
 ## Part 1: Create your account (about 5 minutes)
 
-1. On a computer, go to **soundcloud.com** and click **Create account**. Sign up with email, Google or Apple, then confirm the email SoundCloud sends you.
+1. Done: the account is **soundcloud.com/quesoshower**.
 2. Set your **display name** to **Queso Shower**. It shows as the artist on every track, and the files are tagged `Queso Shower` to match.
 3. Stay on the **free plan**. It allows about 2 hours of uploads and this album is 18:29. If you're offered an Artist trial, you can skip it. Its extras are scheduling (Artist Pro only, and not for albums) and monetization, which this release can't use.
 4. Open your profile and click **Edit**:
-   - Profile image: `Artwork/Profile picture.jpg`
-   - Bio: one line, for example `Party music made with AI tools. Voices: elevenlabs.io.` Keep the AI part: SoundCloud doesn't allow an AI-made act to pass as an ordinary human artist.
-   - Custom URL: **soundcloud.com/quesoshower**. Claim the same handle on Instagram, TikTok and YouTube the same day.
-   - Links: add **quesoshower.com** once the domain points to a page.
-5. Back on your profile page, click **Upload header image** and choose `Artwork/Profile header.jpg`.
+   - Profile image: `Profile picture.jpg` from the identity kit. Do this on a computer.
+   - Bio: `Masked DJ. Dance music made with AI tools. Voices: elevenlabs.io` Keep the AI part: SoundCloud doesn't allow an AI-made act to pass as an ordinary human artist.
+   - City: where you'd play first. Local listeners and promoters search by city.
+   - Links: **instagram.com/quesoshower**. Add **quesoshower.com** once the domain points somewhere.
+5. Back on your profile page, click **Upload header image** and choose `SoundCloud header.jpg` from the identity kit. It has no text on purpose: SoundCloud crops headers on phones.
 
 ## Part 2: Upload the seven songs (about 10 minutes)
 

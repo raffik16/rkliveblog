@@ -5,7 +5,7 @@
 <title>Never Looked Better art</title>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&family=Inter:wght@600;700&display=swap" rel="stylesheet">
 <style>
-/* One template for every image. ?kind=cover|track|header|avatar&i=0..6
+/* One template for every image. ?kind=cover|track&i=0..6
    Sizes are in CSS px; the renderer scales them with deviceScaleFactor. */
 :root{--ink:#fff1ea;--deep:#1b0710}
 *{box-sizing:border-box}
@@ -75,20 +75,6 @@ if(kind==='track'){
     <div class="small" style="position:absolute;left:80px;right:80px;bottom:72px;display:flex;justify-content:space-between;font-size:22px;color:#fff1ea;opacity:.9">
       <span>Never Looked Better</span><span>0${i+1}/0${SONGS.length}</span></div>
     <div class="grain"></div></div>`;
-}
-
-if(kind==='header'){
-  const W=1240, H=260;
-  root.innerHTML=`<div class="c" style="width:${W}px;height:${H}px;background:linear-gradient(90deg,${SKY})">
-    ${sun(1110,262,70,'#ffe1bd','rgba(255,190,140,.75)')}
-    <div class="grain" style="background-size:100px 100px"></div></div>`;
-}
-
-if(kind==='avatar'){
-  const W=500;
-  root.innerHTML=`<div class="c" style="width:${W}px;height:${W}px;background:linear-gradient(180deg,#2c0a1d 0%,#3d1230 45%,#b8465a 80%,#ff9f7d 100%)">
-    ${sun(250,330,110,'#ffe1bd','rgba(255,190,140,.75)')}
-    <div class="grain" style="background-size:100px 100px"></div></div>`;
 }
 
 document.fonts.ready.then(()=>document.body.dataset.ready=1);
