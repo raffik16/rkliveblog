@@ -383,6 +383,7 @@ def stereo(x, width=0.0):
 def widen(x, ms=12, amount=0.5):
     """Haas widening of a mono signal into stereo"""
     d = int(ms / 1000 * SR)
+    x = np.concatenate([x, np.zeros(d)])          # keep the delayed copy's tail: cutting it left a step at the end
     r = np.concatenate([np.zeros(d), x[:-d]])
     return np.stack([x, (1 - amount) * x + amount * r])
 
