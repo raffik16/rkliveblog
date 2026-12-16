@@ -30,7 +30,9 @@ def slug(text):
     return re.sub(r'[^a-z0-9]+', '_', re.sub(r'\[[^\]]*\]', '', text).lower()).strip('_')[:40]
 
 
-def her(path, name):
+def her(path, name, voice='her', named=False):
+    """Cut a text-to-speech file at its blank lines. named: id each paragraph by its words (crew files say
+    every shout twice, so a repeat gets .1)"""
     d = json.load(open(path))
     a = d['alignment']
     chars, t0s, t1s = a['characters'], a['character_start_times_seconds'], a['character_end_times_seconds']
@@ -50,7 +52,12 @@ def her(path, name):
             elif cur:
                 words.append(dict(w=''.join(chars[j] for j in cur), t0=round(t0s[cur[0]], 3), t1=round(t1s[cur[-1]], 3)))
                 cur = []
-        out.append(dict(id=f'{name}.{k}', voice='her', file=name + '.mp3', text=re.sub(r'\[[^\]]*\]\s*', '', para).strip(),
+        pid = f'{name}.{k}'
+        if named:
+            base = f'{name}.{slug(para)}'
+            seen = sum(1 for o in out if o['id'].rsplit('.', 1)[0] == base)
+            pid = f'{base}.{seen}'
+        out.append(dict(id=pid, voice=voice, file=name + '.mp3', text=re.sub(r'\[[^\]]*\]\s*', '', para).strip(),
                         delivery=' '.join(re.findall(r'\[([^\]]*)\]', para)), t0=round(t0s[tagless[0]], 3),
                         t1=round(t1s[tagless[-1]], 3), words=words))
     return out
@@ -101,8 +108,12 @@ def design(path, name, lines):
 def main(vdir):
     index, problems = [], []
     for f in sorted(os.listdir(vdir)):
-        if f.startswith('her_') and f.endswith('.timing.json'):
-            index += her(os.path.join(vdir, f), f[:-len('.timing.json')])
+        if f.endswith('.timing.json'):
+            name = f[:-len('.timing.json')]
+            if name.startswith('her_'):
+                index += her(os.path.join(vdir, f), name)
+            else:                                       # a saved crew voice: crew_a_x -> crew_a
+                index += her(os.path.join(vdir, f), name, name.rsplit('_x', 1)[0], named=True)
     for who, lines in (('crew_a', CREW_A), ('crew_b', CREW_B), ('captain', CAPTAIN)):
         for k in range(3):
             name = f'design_{who}_{k}'

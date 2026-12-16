@@ -2,7 +2,8 @@
 
 usage: python3 sheet.py [vocals.json] > LYRICS.md
 
-Checks (from the pre-generation gate): no real artist or label names anywhere, no explicit words, every
+Checks (from the pre-generation gate): no real artist or label names anywhere, no slurs ever, profanity only
+on an album marked explicit (each such line keeps its clean version for radio edits), every
 voice used is defined, every line has a take count. Credits are estimated at one per character per take
 (eleven_v3), tags included, since ElevenLabs bills the text it is sent.
 """
@@ -10,7 +11,8 @@ import json, re, sys
 
 BLOCKED = ['dre', 'tupac', '2pac', 'pac', 'jay-z', 'jay z', 'hov', 'jigga', 'snoop', 'nate dogg', 'death row',
            'roc-a-fella', 'aftermath', 'makaveli', 'thug life', 'westside', 'brooklyn', 'compton', 'marcy']
-EXPLICIT = ['fuck', 'shit', 'bitch', 'nigga', 'damn', 'hell', 'ass']
+PROFANITY = ['fuck', 'fucking', 'motherfucker', 'motherfuckers', 'shit', 'damn', 'hell', 'ass']
+SLURS = ['nigga', 'nigger', 'bitch', 'bitches', 'hoe', 'hoes', 'whore', 'slut', 'faggot', 'fag', 'retard']
 PARTS = {'tag': 'Producer tag', 'hook': 'Hook', 'talkbox': 'Talkbox', 'build': 'Build', 'drop': 'Drop',
          'adlib': 'Ad-lib', 'bars': 'Bars', 'skit': 'Skit'}
 
@@ -21,7 +23,7 @@ def words(text):
 
 def main(path):
     d = json.load(open(path))
-    problems, total, by_part = [], 0, {}
+    problems, total, by_part, counts = [], 0, {}, {'explicit': 0}
     out = [f"# {d['album']}: lyric sheet\n",
            "Everything ElevenLabs will voice, by track. Tags in [brackets] set the delivery; "
            "they are not sung. Credits: one per character per take.\n"]
@@ -38,11 +40,18 @@ def main(path):
         for b in BLOCKED:
             if re.search(r'(?<![a-z])' + re.escape(b) + r'(?![a-z])', ' '.join(w)):
                 problems.append(f"{n}: names '{b}'")
-        for e in EXPLICIT:
+        for e in SLURS:
             if e in w:
-                problems.append(f"{n}: explicit '{e}'")
+                problems.append(f"{n}: slur '{e}'")
+        swears = [e for e in PROFANITY if e in w]
+        if swears and not d.get('explicit'):
+            problems.append(f"{n}: explicit {swears} on a clean album")
+        if swears and not ln.get('clean'):
+            problems.append(f"{n}: explicit line without a clean version")
+        counts['explicit'] += bool(swears)
         takes = f"{ln['takes']} + {ln['sing']} sung" if ln.get('sing') else ln['takes']
-        return f"| {PARTS[ln['part']]} | {ln['voice']} | {ln['text']} | {ln.get('use', '')} | {takes} | {cost} |"
+        clean = f"<br>*clean: {ln['clean']}*" if ln.get('clean') else ''
+        return f"| {PARTS[ln['part']]} | {ln['voice']} | {ln['text']}{clean} | {ln.get('use', '')} | {takes} | {cost} |"
 
     head = "| Part | Voice | Line | Where it goes | Takes | Credits |\n|---|---|---|---|---|---|"
     out += ["## Producer tags\n", head] + [line_md(t, 'tags') for t in d['tags']] + [""]
@@ -65,7 +74,8 @@ def main(path):
     out.append(f"With a 25% allowance for retakes: about **{round(total * 1.25, -2):,.0f}** credits.\n")
     out.append("## Checks\n")
     out.append("- " + ("\n- ".join(problems) if problems else
-                       "No real artist or label names, no explicit words, every voice defined."))
+                       f"No real artist or label names, no slurs, every voice defined. {counts['explicit']} explicit "
+                       "lines, each with its clean version."))
     print('\n'.join(out))
     print(f"credits {total}, with retakes {round(total * 1.25)}; problems {len(problems)}", file=sys.stderr)
 

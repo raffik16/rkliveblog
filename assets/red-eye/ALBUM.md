@@ -118,9 +118,9 @@ frame, and each picks its own devices:
 | Crew B | A bright, sharp female voice | Doubles and answers, so a stack sounds like a crowd |
 | The Captain | A calm, dry female pilot voice | The skits and announcements |
 
-All-female, like the first album, so the act keeps one sound across lanes. Crew A, crew B
-and the captain are chosen from ElevenLabs' library with a short audition first (about 200
-credits) so you pick by ear.
+All-female, like the first album, so the act keeps one sound across lanes. The crews and the
+captain were designed (three women per design), and the rasp-iest LA voice, the brightest New
+York voice and the steadiest captain are saved to the account, so new lines keep the same women.
 
 ## Credits
 
@@ -141,7 +141,7 @@ In this order, so nothing is wasted:
 | Lyrics written and reviewed (rhyme, stress, point of view, section length, echo) | Done; see LYRICS.md |
 | Plagiarism search of the distinctive lines and titles | Done. Five titles that clashed with well-known songs were renamed, and one image close to an existing title was rewritten; the hooks matched nothing |
 | Pronunciation | *Queso* spelled *Kay-so* for the voice; times spelled out; *L.A.* with stops |
-| Explicit | Clean: nothing to bleep, good for playlists and bookings |
+| Explicit | **Explicit**: profanity where it hits, never slurs. Every explicit line keeps its clean version in vocals.json, so radio, TikTok and booking edits come from the same sessions |
 | No real artists, labels or places tied to them | Checked by `sheet.py` on every line |
 | Voices picked | Waiting for the audition |
 | Rights | Depends on your ElevenLabs plan (below) |

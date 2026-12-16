@@ -11,6 +11,9 @@ real person's voice. `index.json` (written by `../src/cut.py`) says where each l
 | `design_crew_a_{0,1,2}.mp3` | Crew A: three raspy Los Angeles hype women, every shout in the teasers | Voice design (eleven_ttv_v3): the three previews are three voices |
 | `design_crew_b_{0,1,2}.mp3` | Crew B: three bright, sharp New York hype women | Voice design (eleven_ttv_v3) |
 | `design_captain_{0,1,2}.mp3` | The captain: a calm, dry American pilot | Voice design (eleven_ttv_v3) |
+| `her_x*.mp3` | Her: the explicit hook lines | eleven_v4, by `../src/burn_explicit.py` |
+| `crew_a_x.mp3`, `crew_b_x.mp3` | The crew's explicit shouts, each twice | eleven_v4 with the saved crew voices (`voices.json`) |
 
-`*.timing.json` holds the character times of each text-to-speech file. `design_*.json` holds each design's
+`voices.json` holds the three voices saved from the designs (crew A preview 0, crew B preview 0, captain
+preview 0). `*.timing.json` holds the character times of each text-to-speech file. `design_*.json` holds each design's
 description, text and generated voice ids, so a preview can be saved as a voice for the full songs.

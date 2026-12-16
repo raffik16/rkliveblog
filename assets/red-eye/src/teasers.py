@@ -3,7 +3,9 @@
 usage: python3 -I teasers.py <out dir> [track numbers...]
 
 Every teaser: bar 0 the producer tag, bars 1-4 the song's build, bars 5-12 the drop with the hook and its
-answers, bar 13 a last hit. The builds, drops and lines follow ../ALBUM.md; the vocals are ../vocals.
+answers, bar 13 a last hit and the album's sign-off: "Say cheese, motherfuckers!", then the crowd's "KAY-SO!".
+Explicit: the hooks are the explicit versions in ../vocals.json (each keeps its clean version for radio edits).
+The builds, drops and lines follow ../ALBUM.md; the vocals are ../vocals.
 """
 import os
 import sys
@@ -20,13 +22,13 @@ T = h.Takes()
 ALL = ('crew_a', 'crew_b')
 
 HIPHOP = dict(
-    levels=dict(kick=-13.0, drums=-17.5, tops=-27.0, sub=-15.5, bass=-18.5, music=-21.0, lead=-21.5, vox=-12.5,
+    levels=dict(kick=-13.0, drums=-17.5, tops=-27.0, sub=-15.5, bass=-18.5, music=-21.0, lead=-21.5, vox=-12.0,
                 fx=-24.0, amb=-27.0),
     drums_comp=(-22, 4, 6, 80, 0.45),
     sc=dict(depth=2.5, release=0.12, buses=dict(sub=1.0, bass=0.7, music=0.3, mverb=0.4, vverb=0.3)),
     duck=dict(depth=2.5, lo=900, hi=5000),
     verb=dict(seconds=1.8, pre=0.03, rel=-13, eq=(('hp', 250), ('lp', 6000))),
-    master=dict(lufs=-9.0, clip_db=2.0))
+    master=dict(lufs=-8.5, clip_db=2.5))
 
 
 # ------------------------------------------------------------------ helpers
@@ -89,8 +91,8 @@ def strings(s, beat, notes, beats, gain=0.5):
     s.add('music', beat, s._memo(('str', tuple(notes), round(beats, 3)), lambda: h.strings(notes, beats * s.beat)), gain)
 
 
-def ending(s, k, bar, chord=None, chord_fn=None, line='say_cheese', who=('crew_a',)):
-    """The last bar: a hit, the tag shouted, everything rings out"""
+def ending(s, k, bar, chord=None, chord_fn=None):
+    """The last bar: a hit, then the album's sign-off from both crews, and the crowd answers with the name"""
     b = bar * 4
     s.add('kick', b, k['kick'], 1.1)
     s.kicks.append(s.time(b))
@@ -98,7 +100,28 @@ def ending(s, k, bar, chord=None, chord_fn=None, line='say_cheese', who=('crew_a
     s.add('fx', b, s._memo('impact', studio.impact), 0.7)
     if chord_fn:
         chord_fn(b)
-    crew(s, b + 0.5, line, who)
+    crew(s, b + 0.5, 'say_cheese_motherfuckers', ALL, 1.1)
+    crew(s, b + 3.5, 'kay_so', ALL, 1.1, verb=0.25, dly=0.3)
+
+
+def drop_hit(s, beat, root, impact=True):
+    """Everything lands at once: a reversed cymbal sucking into the downbeat, an impact, a long 808 on the root"""
+    s.rev_crash(beat, 2.0, 0.55)
+    if impact:
+        s.add('fx', beat, s._memo('impact', studio.impact), 0.6)
+    s.add('sub', beat, s._memo(('boom', root), lambda: gb.k808(root, 2.6 * s.beat, 0.07, 2.4, 1.2 * s.beat)), 0.8)
+
+
+def hat_roll(s, k, beat, beats=1.0, per_beat=8, gain=0.4):
+    """Hats speeding up to the next phrase"""
+    n = int(beats * per_beat)
+    for j in range(n):
+        s.add('tops', beat + j / per_beat, k['hat'], gain * (0.5 + 0.5 * j / n), 0.25)
+
+
+def fills(s, k, bars=(8, 12), gain=0.5):
+    for bar in bars:
+        s.fill(bar, k['snare'], gain)
 
 
 def up_chop(who='crew_a', k=0):
@@ -150,17 +173,26 @@ def t1_wheels_up():
             (32, 'Bb5', 1.5), (38.5, 'Bb5', .5), (39, 'Db6', .5), (39.5, 'F6', .5), (40, 'Eb6', 2.0)]
     s.add('lead', 0, h.studio.glide_line([(b, N(n), d) for b, n, d in lead], s.beat, s.n, glide=0.09, vib=0.3, vib_hz=5.8,
                                           voices=((0, 0, 0.0), (1, 5, 0.0)), cutoff=3800, drive=1.4), 0.8)
-    sung = T.ix['her_01_wheels_up.1']
+    # the hook: sung, the talkbox answering "wheels up" in the gaps, the last two lines the explicit ones
     for i, bar in enumerate((5, 7)):
         her(s, bar * 4, h.sung(T.sentence('her_01_wheels_up.1', i), 3, 'minor', 0.7), 1.0, verb=0.15, dbl=0.45)
-    her(s, 36, T.sentence('her_01_wheels_up.0', 2), 1.0, verb=0.15, dbl=0.35)
-    tb = h.talkbox(T, 'her_01_wheels_up.2', [N(n) for n in ('Bb4', 'Db5', 'Bb4', 'Eb5', 'Db5', 'Bb4', 'Ab4', 'Ab4', 'Bb4')], s.beat)
-    s.add('lead', 44, h.fit(tb, 8 * s.beat * 0.95) if len(tb) / SR > 8 * s.beat else tb, 0.9)
-    crew(s, 22.5, 'top_down', ('crew_b',))
-    crew(s, 30.5, 'red_eye', ('crew_b',))
+    for i, bar in enumerate((9, 11)):
+        her(s, bar * 4, h.sung(T.sentence('her_x01_wheels_up.1', i), 3, 'minor', 0.7), 1.0, verb=0.15, dbl=0.45)
+    e = T.ix['her_01_wheels_up.2']
+    tb = s._memo('tb', lambda: h.talkbox(T, 'her_01_wheels_up.2', [N(n) for n in ('Bb4', 'Db5', 'Bb4', 'Eb5', 'Db5', 'Bb4', 'Ab4', 'Ab4', 'Bb4')], s.beat))
+    w = e['words']
+    a, b_ = 0.0, w[1]['t1'] - e['t0'] + 0.35          # "Wheels... up."
+    piece = tb[int(a * SR):int(b_ * SR)].copy()
+    piece[-int(0.05 * SR):] *= np.linspace(1, 0, int(0.05 * SR))
+    for beat in (26, 34):
+        s.add('lead', beat, piece, 0.95)
+    crew(s, 32.5, 'red_eye', ('crew_b',))
+    crew(s, 41.5, 'top_down', ('crew_b',))
+    crew(s, 49.5, 'wheels_the_fuck_up', ('crew_a',), 1.1)
+    drop_hit(s, 20, N('Eb1'))
+    fills(s, k)
     ending(s, k, 13, chord_fn=lambda b: (keys(s, b, Ebm9, 4, 0.8), sub(s, b, N('Eb1'), 3)))
-    del sung
-    return s, dict(levels=dict(lead=-22.0), master=dict(lufs=-9.0))
+    return s, dict(levels=dict(lead=-22.0))
 
 
 # ------------------------------------------------------------------ 2 · Map of Lights: late-90s West Coast, 92 BPM, A minor
@@ -181,14 +213,20 @@ def t2_map_of_lights():
     tag(s, 0.0)
     for bar, i in ((1, 2), (2, 3), (3, 4)):
         her(s, bar * 4, T.clip(f'her_02_map_of_lights.{i}'), 1.0, verb=0.3, dly=0.25)
+    her(s, 16, T.clip('her_x02_map_of_lights.1'), 1.0, verb=0.25, dly=0.3)
     s.mutes.append((('music', 'mrev', 'sub', 'drums', 'tops', 'fx'), 19, 20))
     crew(s, 19, 'look', ('crew_a',), 1.1)
     drums(s, k, 5, 8, 'x.........x.x...', '....x.......x...', 'x.x.x.x.x.x.x.x.', ohat='......x.........')
-    for i, bar in enumerate((5, 7, 9, 11)):
+    for i, bar in enumerate((5, 7)):
         her(s, bar * 4, T.sentence('her_02_map_of_lights.0', i), 1.0, verb=0.15, octave=0.28)
+    for i, bar in enumerate((9, 11)):
+        her(s, bar * 4, T.sentence('her_x02_map_of_lights.0', i), 1.0, verb=0.15, octave=0.28)
     crew(s, 34.5, 'lights', ('crew_b',))
     crew(s, 42.5, 'higher', ('crew_a',))
-    her(s, 50, T.clip('her_02_map_of_lights.5', 0.02, 0.4), 0.8, verb=0.3, dly=0.5)
+    crew(s, 49.5, 'look_at_this_shit', ('crew_a',), 1.05)
+    drop_hit(s, 20, N('A1'))
+    fills(s, k)
+    hat_roll(s, k, 35)
     ending(s, k, 13, chord_fn=lambda b: (pno(s, b, N('A2'), 4, 0.9), sub(s, b, N('A1'), 3)))
     return s, dict(levels=dict(drums=-16.5, music=-20.0, sub=-18.0), drums_eq=(('hp', 110), ('peak', 4000, 1.0, 2.0)))
 
@@ -215,7 +253,7 @@ def t3_altitude():
     beats = [4, 5, 6, 7, 8, 9, 10, 11] + [12 + j * 0.5 for j in range(8)] + [16 + j * 0.25 for j in range(8)]
     for j, b in enumerate(beats):
         s.vocal(b, upst, 0.55 + 0.45 * j / len(beats), processed=True)
-    her(s, 18, T.clip('her_03_altitude.3'), 1.0, verb=0.2)
+    her(s, 18, T.clip('her_x03_altitude.1'), 1.0, verb=0.2)
     s.build(3, 2, k['snare'], gap=1.0, hp=900)
     crew(s, 19, 'altitude', ALL, 1.15)
     clap = studio.clap(5, tail=0.26, f=1100, body=0.3)
@@ -225,13 +263,17 @@ def t3_altitude():
                 s.add('drums', None, clap, g, pan=(d * 30 - 0.3), sec=s.time(bar * 4 + b) + d)
             s.add('mrev', bar * 4 + b, clap, 0.35)
     drums(s, k, 5, 8, 'x.....x.x.......', '....x.......x...', 'x.x.x.x.x.x.x.x.', ohat='..x...x...x...x.')
-    lines = [(20, T.clip('her_03_altitude.0')), (24, T.clip('her_03_altitude.1')), (28, T.sentence('her_03_altitude.2', 0)),
-             (36, T.sentence('her_03_altitude.2', 1)), (44, T.clip('her_03_altitude.3')), (48, T.clip('her_03_altitude.4'))]
+    lines = [(20, T.clip('her_03_altitude.0')), (24, T.clip('her_03_altitude.1')), (28, T.sentence('her_x03_altitude.0', 0)),
+             (36, T.sentence('her_x03_altitude.0', 1)), (44, T.clip('her_x03_altitude.1')), (48, T.clip('her_03_altitude.4'))]
     for b, y in lines:
         her(s, b, y, 1.0, verb=0.15, dbl=0.4)
     for b in (22, 26, 34, 46, 50):
         crew(s, b, 'altitude', ALL, 1.1)
-    crew(s, 42, 'thirty_thousand', ('crew_b',))
+    crew(s, 42, 'too_fucking_high', ('crew_b',), 1.05)
+    drop_hit(s, 20, N('C2'))
+    fills(s, k)
+    hat_roll(s, k, 35)
+    hat_roll(s, k, 43)
     ending(s, k, 13, chord_fn=lambda b: (pno(s, b, N('C3'), 4, 0.9), sub(s, b, N('C2'), 3)))
     return s, dict(levels=dict(music=-20.0))
 
@@ -246,7 +288,7 @@ def t5_turbulence():
     for bar in (1, 2, 3):
         her(s, bar * 4, T.clip(f'her_05_turbulence.{bar}'), 1.0, verb=0.25, dly=0.2)
     s.build(3, 2, kg['snare'], gap=1.0, hp=900)
-    crew(s, 19, 'hold_on', ('crew_a',), 1.1)
+    crew(s, 19, 'hold_the_fuck_on', ('crew_a',), 1.1)
     # drop 1: the West Coast bounce
     prog = [('D', [N('D3'), N('F3'), N('A3'), N('C4')]), ('Bb', [N('Bb2'), N('D3'), N('F3'), N('A3')]),
             ('G', [N('G2'), N('Bb2'), N('D3'), N('F3')]), ('A', [N('A2'), N('C#3'), N('E3'), N('G3')])]
@@ -274,12 +316,15 @@ def t5_turbulence():
     s.add('amb', 36, gb.crackle(int(18 * 4 * s.beat * SR)), 1.0)
     drums(s, kb, 9, 4, 'x.......xx......', '....x.......x...', 'x.x.x.x.x.x.x.x.', ohat='.......x........')
     for i, b in enumerate((20, 28, 36, 44)):
-        her(s, b, T.sentence('her_05_turbulence.0', i), 1.0, verb=0.12, dbl=0.4)
+        her(s, b, T.sentence('her_x05_turbulence.0', i), 1.0, verb=0.12, dbl=0.4)
     crew(s, 26, 'shake', ('crew_a',))
     crew(s, 42, 'shake', ('crew_a',))
-    crew(s, 50.5, 'whoa', ('crew_b',))
+    crew(s, 50, 'oh_shit', ALL, 1.05)
+    drop_hit(s, 20, N('D2'))
+    drop_hit(s, 36, N('D2'))
+    hat_roll(s, kg, 31)
+    fills(s, kb, bars=(12,))
     ending(s, kb, 13, chord_fn=lambda b: (pno(s, b, N('D3'), 4, 0.9), sub(s, b, N('D2'), 3)))
-    her(s, 54, T.clip('her_05_turbulence.4', 0.02, 0.4), 0.8, verb=0.4, dly=0.4)
     return s, dict(levels=dict(amb=-30.0))
 
 
@@ -306,8 +351,10 @@ def t6_closest_thing():
     drums(s, k, 5, 8, 'x.......x.x.....', '....x.......x...', 'xoxoxoxoxoxoxoxo', rim='....x.......x...', shaker='o.o.o.o.o.o.o.o.', g=0.8)
     for i, bar in enumerate((5, 7)):
         her(s, bar * 4, h.sung(T.sentence('her_06_closest_thing.1', i), 8, 'major', 0.7), 1.0, verb=0.25, dbl=0.45)
-    for i, bar in ((2, 9), (3, 11)):
-        her(s, bar * 4, h.sung(T.sentence('her_06_closest_thing.0', i), 8, 'major', 0.5), 1.0, verb=0.25, dbl=0.35)
+    for i, bar in ((0, 9), (1, 11)):
+        her(s, bar * 4, h.sung(T.sentence('her_x06_closest_thing.0', i), 8, 'major', 0.7), 1.0, verb=0.25, dbl=0.45)
+    drop_hit(s, 20, N('Ab1'), impact=False)
+    fills(s, k, bars=(8,), gain=0.3)
     her(s, 35, T.clip('her_06_closest_thing.3', 0.02, 0.3), 0.8, verb=0.3, dly=0.6)
     s.add('music', 52, s._memo('endchord', lambda: h.rhodes([N(n) for n in prog[0][1]], 6 * s.beat)), 0.9)
     tag(s, 53, 'her_00_tag.2')
@@ -328,9 +375,9 @@ def t7_red_eye():
             sub(s, bar * 4, N(r + '1') if r in ('Bb', 'G', 'A') else N(r + '2'), 1.5)
             sub(s, bar * 4 + 2.5, N(r + '1') if r in ('Bb', 'G', 'A') else N(r + '2'), 1.0)
     s.add('amb', 0, gb.crackle(int(15 * 4 * s.beat * SR)), 1.0)
-    chops = [s._memo(('chop', i), lambda i=i: h.chipmunk(h.sung(T.sentence('her_07_red_eye.1', i), 10, 'major', 0.8)))
+    chops = [s._memo(('chop', i), lambda i=i: h.chipmunk(h.sung(T.sentence('her_x07_red_eye.0', i), 10, 'major', 0.8)))
              for i in range(2)]
-    red = s._memo('red', lambda: h.chipmunk(h.sung(T.word('her_07_red_eye.1', 0), 10, 'major', 0.8)))
+    red = s._memo('red', lambda: h.chipmunk(h.sung(T.word('her_x07_red_eye.0', 0), 10, 'major', 0.8)))
     tag(s, 0.0)
     her(s, 4, T.clip('her_07_red_eye.2'), 1.0, verb=0.2)
     for b in [8, 9, 10, 11] + [12 + j * 0.5 for j in range(8)] + [16 + j * 0.25 for j in range(12)]:
@@ -346,10 +393,12 @@ def t7_red_eye():
         horn(s, bar * 4 + 2.5, [N('Bb3'), N('D4'), N('F4')], 0.25, 0.6)
         horn(s, bar * 4 + 7.5, [N('A3'), N('C4'), N('F4')], 0.5, 0.7)
     drums(s, k, 5, 8, 'x......x.x......', '....x.......x...', 'x.x.x.x.x.x.x.x.', ohat='..............x.')
-    crew(s, 26.5, 'up_all_night', ('crew_b',))
+    crew(s, 26.5, 'up_all_fucking_night', ('crew_b',), 1.05)
     crew(s, 42.5, 'morning', ('crew_a',))
-    her(s, 44, T.sentence('her_07_red_eye.0', 3), 1.0, verb=0.18, dbl=0.4)
-    her(s, 51, T.clip('her_07_red_eye.3'), 0.8, verb=0.2)
+    her(s, 44, T.clip('her_x07_red_eye.1'), 1.0, verb=0.18, dbl=0.4)
+    crew(s, 50.5, 'damn', ('crew_b',))
+    drop_hit(s, 20, N('Bb1'))
+    fills(s, k)
     ending(s, k, 13, chord_fn=lambda b: (horn(s, b, [N('Bb3'), N('D4'), N('F4')], 2.0, 1.0), sub(s, b, N('Bb1'), 3)))
     return s, dict(levels=dict(lead=-20.0, amb=-29.0, sub=-17.5))
 
@@ -381,12 +430,16 @@ def t8_final_approach():
             s.bass(bar * 4 + j * 0.5, N(r + '1') + (12 if j % 2 else 0), 0.45 * s.beat, kind='saw', cutoff=(1400, 300), drive=1.6, sub=0.8)
         strings(s, bar * 4, [N(n) - 12 for n in triads[r]], 4, 0.35)
     drums(s, k, 5, 8, 'x.......x.....x.', '....x.......x...', 'x.x.x.x.x.x.x.x.', clap='....x.......x...', ohat='..x...x...x...x.')
-    sents = [T.sentence('her_08_final_approach.0', i) for i in range(4)]
+    sents = [T.sentence('her_x08_final_approach.0', i) for i in range(4)]
     for b, y in zip((20, 24, 32, 40), sents):
         her(s, b, y, 1.0, verb=0.15, dbl=0.4)
     for b in (22, 30, 44):
         crew(s, b, 'hot', ALL, 1.1)
+    crew(s, 37, 'hot_as_fuck', ALL, 1.05)
     crew(s, 50, 'melt_it', ('crew_b',))
+    drop_hit(s, 20, N('Eb1'))
+    fills(s, k)
+    hat_roll(s, k, 35)
     ending(s, k, 13, chord_fn=lambda b: (horn(s, b, [N('Eb4'), N('G4'), N('Bb4')], 2.0, 1.0), sub(s, b, N('Eb1'), 3)))
     return s, dict(levels=dict(lead=-20.0))
 
@@ -416,9 +469,13 @@ def t9_wheels_down():
         keys(s, bar * 4, [N(n) - 12 for n in c], 3.5, 0.4)
     drums(s, k, 5, 8, 'x.......xx......', '....x.......x...', 'x.x.x.x.x.x.x.x.', ohat='......x.........')
     for b, i in ((20, 0), (24, 1), (28, 2), (32, 3), (36, 4), (44, 5)):
-        her(s, b, T.sentence('her_09_wheels_down.0', i), 1.0, verb=0.15, dbl=0.4)
-    for b in (22, 30, 50):
+        her(s, b, T.sentence('her_x09_wheels_down.0', i), 1.0, verb=0.15, dbl=0.4)
+    for b in (22, 30):
         crew(s, b, 'touchdown', ALL, 1.1)
+    crew(s, 48, 'damn_right', ('crew_b',))
+    crew(s, 50, 'touchdown_motherfucker', ('crew_a',), 1.1)
+    drop_hit(s, 20, N('F1'))
+    fills(s, k)
     crew(s, 42, 'west', ('crew_b',))
     crew(s, 43, 'east', ('crew_a',))
     ending(s, k, 13, chord_fn=lambda b: (horn(s, b, [N('F4'), N('Ab4'), N('C5')], 2.0, 1.0), sub(s, b, N('F1'), 3)))

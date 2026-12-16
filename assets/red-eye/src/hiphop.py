@@ -66,13 +66,15 @@ class Takes:
         return vox.cut(self._wav(e['file']), max(0, w['t0'] - pre), w['t1'] + post, 0.003, 0.015)
 
     def crew(self, line, who=('crew_a', 'crew_b'), previews=(0, 1, 2)):
-        """Every designed take of one shout, e.g. 'wheels_up', across both crew designs"""
+        """Every take of one shout, e.g. 'wheels_up': the designs' previews and the saved crew voices' deliveries"""
         out = []
         for w in who:
             for k in previews:
                 id_ = f'design_{w}_{k}.{line}'
                 if id_ in self.ix:
                     out.append(self.clip(id_, 0.02, 0.1))
+            for id_ in sorted(i for i in self.ix if i.startswith(f'{w}_x.{line}.')):
+                out.append(self.clip(id_, 0.02, 0.1))
         return out
 
 
@@ -344,6 +346,7 @@ class Teaser(Full):
     def __init__(self, bpm, bars, swing=0.0):
         super().__init__(bpm, bars, swing)
         self.stops = []
+        self.jit = 0.8            # dB of variation on every drum hit but the kick: played, not pasted
 
     def tape_stop(self, beat, beats):
         self.stops.append((beat, beats))

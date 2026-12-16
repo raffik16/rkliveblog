@@ -9,15 +9,15 @@
       "who": "Her: the act's hook singer, the same voice as Bite Size. Hooks, whispers, the producer tag."
     },
     "crew_a": {
-      "voice_id": null,
+      "voice_id": "YJDcHRxECpzDeBML3S0l",
       "who": "Crew A: a raspy, loud female hype voice, picked from the voice library before generating. Shouts and chants."
     },
     "crew_b": {
-      "voice_id": null,
+      "voice_id": "ovs4ZBmFJbTZcEeRvRHn",
       "who": "Crew B: a bright, sharp female voice for doubles and answers, so a stack sounds like a crowd, not one person."
     },
     "captain": {
-      "voice_id": null,
+      "voice_id": "y7hOUkSyAdC4Gsz5Qkj5",
       "who": "The Captain: a calm, dry female pilot voice for the skits and announcements."
     }
   },
@@ -76,8 +76,9 @@
           "voice": "her",
           "takes": 2,
           "use": "Sung hook, tuned to the melody; the talkbox doubles 'wheels up'",
-          "text": "Top down to the runway, palm trees waving bye. Wheels up at midnight, we're leaving on the red eye. L.A. in the rear view, burning like a flare. Wheels up, wheels up, catch me in the air.",
-          "sing": 1
+          "text": "Top down to the runway, palm trees waving bye. Wheels up at midnight, we're leaving on the red eye. L.A. in the rear view, burning like a flare. Wheels up, wheels up, fuck it, catch me in the air.",
+          "sing": 1,
+          "clean": "Top down to the runway, palm trees waving bye. Wheels up at midnight, we're leaving on the red eye. L.A. in the rear view, burning like a flare. Wheels up, wheels up, catch me in the air."
         },
         {
           "part": "talkbox",
@@ -141,6 +142,14 @@
           "takes": 2,
           "use": "Answers 'red eye' in the hook",
           "text": "[shouts] Red eye!"
+        },
+        {
+          "part": "adlib",
+          "voice": "crew_a",
+          "text": "[shouting] Wheels the fuck up!",
+          "takes": 2,
+          "use": "Drop 2 downbeat",
+          "clean": "[shouting] Wheels up!"
         }
       ]
     },
@@ -158,8 +167,9 @@
           "voice": "her",
           "takes": 2,
           "use": "Half-sung, low and cool, doubled an octave down underneath",
-          "text": "Window seat, the city's just a map of lights. A million little windows, every one a life. From up here I see it, everything I chase. Getting smaller in the dark, still lighting up the place.",
-          "sing": 1
+          "text": "Window seat, the city's just a map of lights. A million little windows, every one a life. From up here I see it, every damn thing I chase. Getting smaller in the dark, still lighting up the place.",
+          "sing": 1,
+          "clean": "Window seat, the city's just a map of lights. A million little windows, every one a life. From up here I see it, everything I chase. Getting smaller in the dark, still lighting up the place."
         },
         {
           "part": "build",
@@ -202,6 +212,14 @@
           "takes": 2,
           "use": "Snare pickups",
           "text": "[shouts] Higher!"
+        },
+        {
+          "part": "adlib",
+          "voice": "crew_a",
+          "text": "[shouting] Look at this shit!",
+          "takes": 2,
+          "use": "Drop, end of bar 8",
+          "clean": "[shouting] Look at this!"
         }
       ]
     },
@@ -219,7 +237,8 @@
           "voice": "her",
           "takes": 2,
           "use": "The call; the crew answers ALTITUDE between her lines",
-          "text": "How high? How loud? Thirty thousand feet, can you feel it in your seat? Cloud nine was the ground floor, now we're living on the beat."
+          "text": "How high? How loud? Thirty thousand feet, can you feel that shit in your seat? Cloud nine was the ground floor, now we're high as fuck on the beat.",
+          "clean": "How high? How loud? Thirty thousand feet, can you feel it in your seat? Cloud nine was the ground floor, now we're living on the beat."
         },
         {
           "part": "hook",
@@ -262,6 +281,14 @@
           "takes": 2,
           "use": "After the hook's last line",
           "text": "[laughs] Clouds!"
+        },
+        {
+          "part": "adlib",
+          "voice": "crew_b",
+          "text": "[shouting] Too fucking high!",
+          "takes": 2,
+          "use": "Drop, after 'living on the beat'",
+          "clean": "[shouting] Too high!"
         }
       ]
     },
@@ -297,7 +324,8 @@
           "voice": "her",
           "takes": 2,
           "use": "Tense and clipped, every word on the grid",
-          "text": "Shake, shake, the whole plane rocking. Hold tight, ain't nobody stopping. Lights flicker, the masks come down. Turbulence, we don't touch the ground."
+          "text": "Shake, shake, the whole damn plane rocking. Hold tight, ain't nobody stopping. Lights flicker, the masks come down. Turbulence, we don't fucking touch the ground.",
+          "clean": "Shake, shake, the whole plane rocking. Hold tight, ain't nobody stopping. Lights flicker, the masks come down. Turbulence, we don't touch the ground."
         },
         {
           "part": "build",
@@ -340,6 +368,22 @@
           "takes": 2,
           "use": "Gap before drop 2's second half",
           "text": "[gasps] Whoa!"
+        },
+        {
+          "part": "adlib",
+          "voice": "crew_a",
+          "text": "[shouting] Hold the fuck on!",
+          "takes": 2,
+          "use": "Into the drop",
+          "clean": "[shouting] Hold on!"
+        },
+        {
+          "part": "adlib",
+          "voice": "crew_b",
+          "text": "[shouting] Oh shit!",
+          "takes": 2,
+          "use": "The tape stop",
+          "clean": "[shouting] Oh no!"
         }
       ]
     },
@@ -357,8 +401,9 @@
           "voice": "her",
           "takes": 2,
           "use": "Sung, tender, tuned to the melody; doubled a third above in the last hook",
-          "text": "Long distance, but you're the closest thing I know. Two time zones, and I'm still not letting go. If the night is long, then I'll fly it slow. Long distance, but you're the closest thing I know.",
-          "sing": 1
+          "text": "Long distance, but you're the closest thing I know. Two time zones, and I'm still not letting go. If the night is long, then I'll fly it slow. Long distance, but you're the closest damn thing I know.",
+          "sing": 1,
+          "clean": "Long distance, but you're the closest thing I know. Two time zones, and I'm still not letting go. If the night is long, then I'll fly it slow. Long distance, but you're the closest thing I know."
         },
         {
           "part": "bars",
@@ -404,8 +449,9 @@
           "voice": "her",
           "takes": 2,
           "use": "Sung straight, then pitched up five semitones and chopped into the loop, like a soul record sped up",
-          "text": "Red eye, red eye, I been up all night. Chasing down the sunrise, holding on tight. Red eye, red eye, don't you close your eyes. We land in the morning, and the morning's mine.",
-          "sing": 1
+          "text": "Red eye, red eye, I been up all fucking night. Chasing down the sunrise, holding on tight. Red eye, red eye, don't you close your eyes. We land in the morning, and the whole damn morning's mine.",
+          "sing": 1,
+          "clean": "Red eye, red eye, I been up all night. Chasing down the sunrise, holding on tight. Red eye, red eye, don't you close your eyes. We land in the morning, and the morning's mine."
         },
         {
           "part": "build",
@@ -441,6 +487,14 @@
           "takes": 2,
           "use": "Intro",
           "text": "[confident] Still up."
+        },
+        {
+          "part": "adlib",
+          "voice": "crew_b",
+          "text": "[shouting] Up all fucking night!",
+          "takes": 2,
+          "use": "Drop, bar 6",
+          "clean": "[shouting] Up all night!"
         }
       ]
     },
@@ -458,7 +512,8 @@
           "voice": "her",
           "takes": 2,
           "use": "Lead, with the crew shouting HOT after each line",
-          "text": "Coming in hot! Tray tables up, seatbacks up, coming in hot! Sun on the river, give it everything you got. Hello, New York, we're coming in hot!"
+          "text": "Coming in hot! Tray tables up, seatbacks up, coming in hot! Sun on the river, give it every damn thing you got. Hello, New York, motherfucker, we're coming in hot!",
+          "clean": "Coming in hot! Tray tables up, seatbacks up, coming in hot! Sun on the river, give it everything you got. Hello, New York, we're coming in hot!"
         },
         {
           "part": "hook",
@@ -508,6 +563,14 @@
           "takes": 2,
           "use": "Groove gaps",
           "text": "[excited] Tray tables!"
+        },
+        {
+          "part": "adlib",
+          "voice": "crew_a",
+          "text": "[shouting] Hot as fuck!",
+          "takes": 2,
+          "use": "Drop, after the second HOT",
+          "clean": "[shouting] Hot as hell!"
         }
       ]
     },
@@ -525,7 +588,8 @@
           "voice": "her",
           "takes": 2,
           "use": "Lead; the crew answers TOUCHDOWN",
-          "text": "Touchdown! West coast night, east coast morning. Touchdown! Never slept a minute, never gave a warning. Wheels on the ground, and the sun coming through. Flew the whole night just to play it for you."
+          "text": "Touchdown! West coast night, east coast morning. Touchdown! Never slept a fucking minute, never gave a warning. Wheels on the ground, and the sun coming through. Flew the whole damn night just to play it for you.",
+          "clean": "Touchdown! West coast night, east coast morning. Touchdown! Never slept a minute, never gave a warning. Wheels on the ground, and the sun coming through. Flew the whole night just to play it for you."
         },
         {
           "part": "hook",
@@ -568,6 +632,22 @@
           "takes": 2,
           "use": "Intro",
           "text": "[excited] Good morning!"
+        },
+        {
+          "part": "adlib",
+          "voice": "crew_a",
+          "text": "[shouting] Touchdown, motherfucker!",
+          "takes": 2,
+          "use": "Drop 2",
+          "clean": "[shouting] Touchdown, baby!"
+        },
+        {
+          "part": "adlib",
+          "voice": "crew_b",
+          "text": "[shouting] Damn right!",
+          "takes": 2,
+          "use": "After 'play it for you'",
+          "clean": "[shouting] That's right!"
         }
       ]
     },
@@ -660,6 +740,39 @@
       "text": "[excited] Woo!",
       "takes": 2,
       "use": "End of a hook"
+    },
+    {
+      "part": "adlib",
+      "voice": "crew_a",
+      "text": "[shouting] Say cheese, motherfuckers!",
+      "takes": 2,
+      "use": "Closes every track: the album sign-off",
+      "clean": "[shouting] Say cheese, everybody!"
+    },
+    {
+      "part": "adlib",
+      "voice": "crew_b",
+      "text": "[shouting] Say cheese, motherfuckers!",
+      "takes": 2,
+      "use": "Second voice for the sign-off stack",
+      "clean": "[shouting] Say cheese, everybody!"
+    },
+    {
+      "part": "adlib",
+      "voice": "crew_a",
+      "text": "[shouting] Fuck it!",
+      "takes": 2,
+      "use": "Before a drop",
+      "clean": "[shouting] Forget it!"
+    },
+    {
+      "part": "adlib",
+      "voice": "crew_b",
+      "text": "[shouting] Damn!",
+      "takes": 2,
+      "use": "After a punchline",
+      "clean": "[shouting] Dang!"
     }
-  ]
+  ],
+  "explicit": true
 }
