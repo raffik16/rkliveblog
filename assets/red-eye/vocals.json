@@ -1,0 +1,665 @@
+{
+  "album": "Red Eye",
+  "artist": "Queso Shower",
+  "model": "eleven_v3",
+  "note": "Every line ElevenLabs will voice, in order. Audio tags in [brackets] set the delivery (eleven_v3). Spelling is phonetic where the voice needs it (see pronunciation). Nothing here is generated until the plan is approved.",
+  "voices": {
+    "her": {
+      "voice_id": "P5ZLj1i7V9rAqWyeTKpj",
+      "who": "Her: the act's hook singer, the same voice as Bite Size. Hooks, whispers, the producer tag."
+    },
+    "crew_a": {
+      "voice_id": null,
+      "who": "Crew A: a raspy, loud female hype voice, picked from the voice library before generating. Shouts and chants."
+    },
+    "crew_b": {
+      "voice_id": null,
+      "who": "Crew B: a bright, sharp female voice for doubles and answers, so a stack sounds like a crowd, not one person."
+    },
+    "captain": {
+      "voice_id": null,
+      "who": "The Captain: a calm, dry female pilot voice for the skits and announcements."
+    }
+  },
+  "pronunciation": [
+    [
+      "Queso",
+      "Kay-so",
+      "Spelled phonetically in every line the voice speaks"
+    ],
+    [
+      "L.A.",
+      "L.A.",
+      "Letters, with the stops in the text"
+    ],
+    [
+      "4:30 and other times",
+      "spelled out",
+      "Times are written as words: two in the morning, eight twenty"
+    ]
+  ],
+  "tags": [
+    {
+      "id": "tag-whisper",
+      "voice": "her",
+      "text": "[whispers] Kay-so... Shower.",
+      "takes": 3,
+      "use": "Producer tag: opens every track, close and dry, a drip on the last word"
+    },
+    {
+      "id": "tag-cheese",
+      "voice": "crew_a",
+      "text": "[shouts] Say cheese!",
+      "takes": 3,
+      "use": "Producer tag, loud version; scratched on the drops"
+    },
+    {
+      "id": "tag-extra",
+      "voice": "crew_b",
+      "text": "[shouts] Extra cheese!",
+      "takes": 2,
+      "use": "Second answer to the tag"
+    }
+  ],
+  "tracks": [
+    {
+      "n": 1,
+      "title": "Wheels Up",
+      "time": "Thu 11:55 pm PT",
+      "place": "LAX, gate 54",
+      "style": "G-funk",
+      "bpm": 94,
+      "key": "E♭ minor",
+      "lines": [
+        {
+          "part": "hook",
+          "voice": "her",
+          "takes": 2,
+          "use": "Sung hook, tuned to the melody; the talkbox doubles 'wheels up'",
+          "text": "Top down to the runway, palm trees waving bye. Wheels up at midnight, we're leaving on the red eye. L.A. in the rear view, burning like a flare. Wheels up, wheels up, catch me in the air.",
+          "sing": 1
+        },
+        {
+          "part": "talkbox",
+          "voice": "her",
+          "takes": 2,
+          "use": "Spoken slowly, as the voice of the talkbox: a synth plays the notes, her words shape them",
+          "text": "Wheels... up. Wheels... up. Catch me... in the air."
+        },
+        {
+          "part": "build",
+          "voice": "captain",
+          "takes": 2,
+          "use": "Build 1, bar 1",
+          "text": "[calm] Flight attendants, prepare for takeoff."
+        },
+        {
+          "part": "build",
+          "voice": "crew_a",
+          "takes": 2,
+          "use": "Countdown over the snare roll, one per bar, stacked with crew B",
+          "text": "[shouts] Three! [shouts] Two! [shouts] One!"
+        },
+        {
+          "part": "drop",
+          "voice": "crew_a",
+          "takes": 3,
+          "use": "Alone in the half-bar of silence, then the drop. Also on drop 2",
+          "text": "[shouts] Wheels up!"
+        },
+        {
+          "part": "adlib",
+          "voice": "crew_b",
+          "takes": 2,
+          "use": "Gap at the end of hook line 1",
+          "text": "[excited] Top down!"
+        },
+        {
+          "part": "adlib",
+          "voice": "crew_a",
+          "takes": 2,
+          "use": "Drop 2 downbeat",
+          "text": "[shouts] Lift off!"
+        },
+        {
+          "part": "adlib",
+          "voice": "her",
+          "takes": 2,
+          "use": "Intro, over the filtered beat",
+          "text": "[confident] Gate fifty-four."
+        },
+        {
+          "part": "adlib",
+          "voice": "her",
+          "takes": 2,
+          "use": "Break, with a long echo",
+          "text": "[whispers] Midnight..."
+        },
+        {
+          "part": "adlib",
+          "voice": "crew_b",
+          "takes": 2,
+          "use": "Answers 'red eye' in the hook",
+          "text": "[shouts] Red eye!"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "title": "Map of Lights",
+      "time": "12:20 am PT",
+      "place": "climbing out over L.A.",
+      "style": "Late-90s West Coast: piano in octaves, strings, a dry hard snare",
+      "bpm": 92,
+      "key": "A minor",
+      "lines": [
+        {
+          "part": "hook",
+          "voice": "her",
+          "takes": 2,
+          "use": "Half-sung, low and cool, doubled an octave down underneath",
+          "text": "Window seat, the city's just a map of lights. A million little windows, every one a life. From up here I see it, everything I chase. Getting smaller in the dark, still lighting up the place.",
+          "sing": 1
+        },
+        {
+          "part": "build",
+          "voice": "her",
+          "takes": 2,
+          "use": "Build: piano alone, one word per bar",
+          "text": "[cold] Look. [cold] Look. [cold] Look down."
+        },
+        {
+          "part": "drop",
+          "voice": "crew_a",
+          "takes": 3,
+          "use": "Alone in the gap, then the snare lands",
+          "text": "[shouts] Look!"
+        },
+        {
+          "part": "adlib",
+          "voice": "crew_b",
+          "takes": 2,
+          "use": "Drop 2, end of each 4 bars",
+          "text": "[shouts] Lights!"
+        },
+        {
+          "part": "adlib",
+          "voice": "her",
+          "takes": 2,
+          "use": "Break, over strings",
+          "text": "[whispers] Every one a life..."
+        },
+        {
+          "part": "adlib",
+          "voice": "her",
+          "takes": 2,
+          "use": "Intro",
+          "text": "[cold] Still climbing."
+        },
+        {
+          "part": "adlib",
+          "voice": "crew_a",
+          "takes": 2,
+          "use": "Snare pickups",
+          "text": "[shouts] Higher!"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "title": "Altitude",
+      "time": "1:05 am PT",
+      "place": "thirty thousand feet",
+      "style": "West Coast stadium anthem: talkbox, piano stabs, big claps",
+      "bpm": 100,
+      "key": "C minor",
+      "lines": [
+        {
+          "part": "hook",
+          "voice": "her",
+          "takes": 2,
+          "use": "The call; the crew answers ALTITUDE between her lines",
+          "text": "How high? How loud? Thirty thousand feet, can you feel it in your seat? Cloud nine was the ground floor, now we're living on the beat."
+        },
+        {
+          "part": "hook",
+          "voice": "crew_a",
+          "takes": 3,
+          "use": "The answer, stacked with crew B and doubled",
+          "text": "[shouts] ALTITUDE!"
+        },
+        {
+          "part": "hook",
+          "voice": "crew_b",
+          "takes": 3,
+          "use": "The answer, second voice",
+          "text": "[shouts] ALTITUDE!"
+        },
+        {
+          "part": "build",
+          "voice": "crew_a",
+          "takes": 2,
+          "use": "Build: chopped and accelerated, quarters then eighths then sixteenths",
+          "text": "[shouts] Up! [shouts] Up! [shouts] Up!"
+        },
+        {
+          "part": "adlib",
+          "voice": "crew_b",
+          "takes": 2,
+          "use": "Drop 2 downbeat",
+          "text": "[shouts] Thirty thousand!"
+        },
+        {
+          "part": "adlib",
+          "voice": "crew_a",
+          "takes": 2,
+          "use": "Gaps in the groove",
+          "text": "[shouts] Louder!"
+        },
+        {
+          "part": "adlib",
+          "voice": "her",
+          "takes": 2,
+          "use": "After the hook's last line",
+          "text": "[laughs] Clouds!"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "title": "Seatbelt Sign",
+      "time": "2:10 am MT",
+      "place": "over the Rockies",
+      "style": "Interlude: the captain, cabin hum, a seatbelt chime",
+      "bpm": 96,
+      "key": "D minor",
+      "lines": [
+        {
+          "part": "skit",
+          "voice": "captain",
+          "takes": 2,
+          "use": "The whole interlude, about 30 seconds, over cabin hum",
+          "text": "[calm] Good morning, or good night, depending where you're from. This is your captain. We're crossing the Rockies, so expect a little turbulence. Please return to your seats and fasten your seatbelts. [dry] And to the passenger in row twelve wearing sunglasses at two in the morning... nobody's asking. [warm] Enjoy the flight."
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "title": "Turbulence",
+      "time": "2:40 am MT",
+      "place": "over the Rockies",
+      "style": "Beat switch: West Coast bounce for drop 1, East Coast boom bap for drop 2",
+      "bpm": 96,
+      "key": "D minor",
+      "lines": [
+        {
+          "part": "hook",
+          "voice": "her",
+          "takes": 2,
+          "use": "Tense and clipped, every word on the grid",
+          "text": "Shake, shake, the whole plane rocking. Hold tight, ain't nobody stopping. Lights flicker, the masks come down. Turbulence, we don't touch the ground."
+        },
+        {
+          "part": "build",
+          "voice": "her",
+          "takes": 2,
+          "use": "Build 1, one per bar over an alarm tone",
+          "text": "[tense] Brace. [tense] Brace. [tense] Brace."
+        },
+        {
+          "part": "drop",
+          "voice": "crew_a",
+          "takes": 3,
+          "use": "Into drop 1",
+          "text": "[shouts] Hold on!"
+        },
+        {
+          "part": "drop",
+          "voice": "crew_b",
+          "takes": 3,
+          "use": "The beat switch: shout, tape stop, then the boom bap drop",
+          "text": "[shouts] Masks down!"
+        },
+        {
+          "part": "adlib",
+          "voice": "crew_a",
+          "takes": 2,
+          "use": "Snare hits in drop 2",
+          "text": "[shouts] Shake!"
+        },
+        {
+          "part": "adlib",
+          "voice": "her",
+          "takes": 2,
+          "use": "Break",
+          "text": "[whispers] Breathe..."
+        },
+        {
+          "part": "adlib",
+          "voice": "crew_b",
+          "takes": 2,
+          "use": "Gap before drop 2's second half",
+          "text": "[gasps] Whoa!"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "title": "Closest Thing",
+      "time": "3:30 am CT",
+      "place": "over the plains",
+      "style": "Soulful slow jam: Rhodes, strings, warm piano",
+      "bpm": 84,
+      "key": "A♭ major",
+      "lines": [
+        {
+          "part": "hook",
+          "voice": "her",
+          "takes": 2,
+          "use": "Sung, tender, tuned to the melody; doubled a third above in the last hook",
+          "text": "Long distance, but you're the closest thing I know. Two time zones, and I'm still not letting go. If the night is long, then I'll fly it slow. Long distance, but you're the closest thing I know.",
+          "sing": 1
+        },
+        {
+          "part": "bars",
+          "voice": "her",
+          "takes": 2,
+          "use": "Spoken, close to the mic, in the break (placed word by word on the beat)",
+          "text": "[softly] I counted every light between your city and mine. Lost an hour in the middle, and I didn't mind. 'Cause somewhere over Kansas, with the cabin lights low, I swear I heard you whisper: take it slow."
+        },
+        {
+          "part": "build",
+          "voice": "her",
+          "takes": 2,
+          "use": "As the strings swell, before the drums come in",
+          "text": "[softly] Still here..."
+        },
+        {
+          "part": "adlib",
+          "voice": "her",
+          "takes": 2,
+          "use": "Between hook lines",
+          "text": "[whispers] Call me."
+        },
+        {
+          "part": "adlib",
+          "voice": "her",
+          "takes": 2,
+          "use": "Outro",
+          "text": "[softly] Closest thing."
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "title": "Red Eye",
+      "time": "5:20 am ET",
+      "place": "over Ohio",
+      "style": "Chipmunk soul: her line pitched up and chopped as the loop, hard drums, horns",
+      "bpm": 95,
+      "key": "B♭ major",
+      "lines": [
+        {
+          "part": "hook",
+          "voice": "her",
+          "takes": 2,
+          "use": "Sung straight, then pitched up five semitones and chopped into the loop, like a soul record sped up",
+          "text": "Red eye, red eye, I been up all night. Chasing down the sunrise, holding on tight. Red eye, red eye, don't you close your eyes. We land in the morning, and the morning's mine.",
+          "sing": 1
+        },
+        {
+          "part": "build",
+          "voice": "crew_a",
+          "takes": 3,
+          "use": "Over the chop stuttering 'red, red, red'",
+          "text": "[shouts] Still up!"
+        },
+        {
+          "part": "drop",
+          "voice": "crew_b",
+          "takes": 3,
+          "use": "Into the drop",
+          "text": "[shouts] Up all night!"
+        },
+        {
+          "part": "adlib",
+          "voice": "crew_a",
+          "takes": 2,
+          "use": "Drop 2 downbeat",
+          "text": "[shouts] Morning!"
+        },
+        {
+          "part": "adlib",
+          "voice": "her",
+          "takes": 2,
+          "use": "After the hook",
+          "text": "[laughs] Ha!"
+        },
+        {
+          "part": "adlib",
+          "voice": "her",
+          "takes": 2,
+          "use": "Intro",
+          "text": "[confident] Still up."
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "title": "Final Approach",
+      "time": "6:50 am ET",
+      "place": "descending over the river",
+      "style": "Triumphant horns, stadium drums, a crowd chant",
+      "bpm": 98,
+      "key": "E♭ major",
+      "lines": [
+        {
+          "part": "hook",
+          "voice": "her",
+          "takes": 2,
+          "use": "Lead, with the crew shouting HOT after each line",
+          "text": "Coming in hot! Tray tables up, seatbacks up, coming in hot! Sun on the river, give it everything you got. Hello, New York, we're coming in hot!"
+        },
+        {
+          "part": "hook",
+          "voice": "crew_a",
+          "takes": 3,
+          "use": "The answer, stacked",
+          "text": "[shouts] HOT!"
+        },
+        {
+          "part": "hook",
+          "voice": "crew_b",
+          "takes": 3,
+          "use": "The answer, second voice",
+          "text": "[shouts] HOT!"
+        },
+        {
+          "part": "build",
+          "voice": "captain",
+          "takes": 2,
+          "use": "Build bar 1",
+          "text": "[calm] We've begun our final approach."
+        },
+        {
+          "part": "build",
+          "voice": "crew_a",
+          "takes": 2,
+          "use": "Build bars 2-3, rising with the horns",
+          "text": "[intense] Final approach. Final approach."
+        },
+        {
+          "part": "build",
+          "voice": "her",
+          "takes": 2,
+          "use": "Cut off by the silence, then the crew's HOT is the drop",
+          "text": "[shouts] Coming in..."
+        },
+        {
+          "part": "adlib",
+          "voice": "crew_b",
+          "takes": 2,
+          "use": "Drop 2",
+          "text": "[shouts] Melt it!"
+        },
+        {
+          "part": "adlib",
+          "voice": "crew_a",
+          "takes": 2,
+          "use": "Groove gaps",
+          "text": "[excited] Tray tables!"
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "title": "Wheels Down",
+      "time": "7:58 am ET",
+      "place": "JFK",
+      "style": "Landing anthem: boom bap with horns and claps, a crowd chant",
+      "bpm": 90,
+      "key": "F minor",
+      "lines": [
+        {
+          "part": "hook",
+          "voice": "her",
+          "takes": 2,
+          "use": "Lead; the crew answers TOUCHDOWN",
+          "text": "Touchdown! West coast night, east coast morning. Touchdown! Never slept a minute, never gave a warning. Wheels on the ground, and the sun coming through. Flew the whole night just to play it for you."
+        },
+        {
+          "part": "hook",
+          "voice": "crew_a",
+          "takes": 3,
+          "use": "The answer, stacked",
+          "text": "[shouts] TOUCHDOWN!"
+        },
+        {
+          "part": "hook",
+          "voice": "crew_b",
+          "takes": 3,
+          "use": "The answer, second voice",
+          "text": "[shouts] TOUCHDOWN!"
+        },
+        {
+          "part": "build",
+          "voice": "crew_a",
+          "takes": 2,
+          "use": "Build, over claps doubling",
+          "text": "[shouts] Wheels down! [shouts] Wheels down!"
+        },
+        {
+          "part": "adlib",
+          "voice": "crew_b",
+          "takes": 2,
+          "use": "Call and answer in drop 2",
+          "text": "[shouts] West!"
+        },
+        {
+          "part": "adlib",
+          "voice": "crew_a",
+          "takes": 2,
+          "use": "Call and answer in drop 2",
+          "text": "[shouts] East!"
+        },
+        {
+          "part": "adlib",
+          "voice": "her",
+          "takes": 2,
+          "use": "Intro",
+          "text": "[excited] Good morning!"
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "title": "Baggage Claim",
+      "time": "8:20 am ET",
+      "place": "carousel five",
+      "style": "Outro: a jazzy boom bap loop, the announcement, the tag",
+      "bpm": 88,
+      "key": "F minor",
+      "lines": [
+        {
+          "part": "skit",
+          "voice": "captain",
+          "takes": 2,
+          "use": "Airport announcement over the loop",
+          "text": "[calm] Welcome to New York. Local time is eight twenty. Baggage from the red eye from Los Angeles is now arriving at carousel five."
+        }
+      ]
+    }
+  ],
+  "bank": [
+    {
+      "part": "adlib",
+      "voice": "crew_a",
+      "text": "[shouts] Kay-so!",
+      "takes": 2,
+      "use": "The name as an ad-lib, on downbeats"
+    },
+    {
+      "part": "adlib",
+      "voice": "crew_b",
+      "text": "[shouts] Kay-so!",
+      "takes": 2,
+      "use": "Second voice for the stack"
+    },
+    {
+      "part": "adlib",
+      "voice": "crew_a",
+      "text": "[shouts] Melt it!",
+      "takes": 2,
+      "use": "Before a drop or a beat switch"
+    },
+    {
+      "part": "adlib",
+      "voice": "crew_b",
+      "text": "[shouts] Drip!",
+      "takes": 2,
+      "use": "Short hit, on the snare"
+    },
+    {
+      "part": "adlib",
+      "voice": "crew_a",
+      "text": "[shouts] Hot!",
+      "takes": 2,
+      "use": "Short hit, on the snare"
+    },
+    {
+      "part": "adlib",
+      "voice": "crew_b",
+      "text": "[shouts] Come on!",
+      "takes": 2,
+      "use": "Pickup into a hook"
+    },
+    {
+      "part": "adlib",
+      "voice": "crew_a",
+      "text": "[shouts] Uh!",
+      "takes": 2,
+      "use": "Pickups and gaps"
+    },
+    {
+      "part": "adlib",
+      "voice": "crew_b",
+      "text": "[laughs] Ha!",
+      "takes": 2,
+      "use": "After a punchline"
+    },
+    {
+      "part": "adlib",
+      "voice": "her",
+      "text": "[whispers] Drip...",
+      "takes": 2,
+      "use": "Breaks, with a long echo"
+    },
+    {
+      "part": "adlib",
+      "voice": "her",
+      "text": "[excited] Woo!",
+      "takes": 2,
+      "use": "End of a hook"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+"""Print the Red Eye lyric sheet and its ElevenLabs budget from vocals.json, and check the lyrics.
+
+usage: python3 sheet.py [vocals.json] > LYRICS.md
+
+Checks (from the pre-generation gate): no real artist or label names anywhere, no explicit words, every
+voice used is defined, every line has a take count. Credits are estimated at one per character per take
+(eleven_v3), tags included, since ElevenLabs bills the text it is sent.
+"""
+import json, re, sys
+
+BLOCKED = ['dre', 'tupac', '2pac', 'pac', 'jay-z', 'jay z', 'hov', 'jigga', 'snoop', 'nate dogg', 'death row',
+           'roc-a-fella', 'aftermath', 'makaveli', 'thug life', 'westside', 'brooklyn', 'compton', 'marcy']
+EXPLICIT = ['fuck', 'shit', 'bitch', 'nigga', 'damn', 'hell', 'ass']
+PARTS = {'tag': 'Producer tag', 'hook': 'Hook', 'talkbox': 'Talkbox', 'build': 'Build', 'drop': 'Drop',
+         'adlib': 'Ad-lib', 'bars': 'Bars', 'skit': 'Skit'}
+
+
+def words(text):
+    return re.findall(r"[a-z0-9'\-]+", re.sub(r'\[[^\]]*\]', ' ', text.lower()))
+
+
+def main(path):
+    d = json.load(open(path))
+    problems, total, by_part = [], 0, {}
+    out = [f"# {d['album']}: lyric sheet\n",
+           "Everything ElevenLabs will voice, by track. Tags in [brackets] set the delivery; "
+           "they are not sung. Credits: one per character per take.\n"]
+
+    def line_md(ln, n=None):
+        nonlocal total
+        ln = {'part': 'tag', **ln}
+        if ln['voice'] not in d['voices']:
+            problems.append(f"{n}: unknown voice {ln['voice']}")
+        cost = len(ln['text']) * ln['takes'] + len('[sings] ' + ln['text']) * ln.get('sing', 0)
+        total += cost
+        by_part[ln['part']] = by_part.get(ln['part'], 0) + cost
+        w = words(ln['text'])
+        for b in BLOCKED:
+            if re.search(r'(?<![a-z])' + re.escape(b) + r'(?![a-z])', ' '.join(w)):
+                problems.append(f"{n}: names '{b}'")
+        for e in EXPLICIT:
+            if e in w:
+                problems.append(f"{n}: explicit '{e}'")
+        takes = f"{ln['takes']} + {ln['sing']} sung" if ln.get('sing') else ln['takes']
+        return f"| {PARTS[ln['part']]} | {ln['voice']} | {ln['text']} | {ln.get('use', '')} | {takes} | {cost} |"
+
+    head = "| Part | Voice | Line | Where it goes | Takes | Credits |\n|---|---|---|---|---|---|"
+    out += ["## Producer tags\n", head] + [line_md(t, 'tags') for t in d['tags']] + [""]
+    out += ["## The ad-lib bank\n", "Short, hard and ours, shared by every track. Stacked crew A + crew B, doubled, "
+            "with an octave-down copy underneath for weight.\n", head] + [line_md(t, 'bank') for t in d.get('bank', [])] + [""]
+    for t in d['tracks']:
+        out.append(f"## {t['n']:02d} · {t['title']}\n")
+        out.append(f"*{t['time']} · {t['place']}* · {t['style']} · {t['bpm']} BPM · {t['key']}\n")
+        hooks = [l for l in t['lines'] if l['part'] == 'hook' and l['voice'] == 'her']
+        for h in hooks:
+            body = re.sub(r'\[[^\]]*\]\s*', '', h['text'])
+            sentences = [s.strip() for s in re.split(r'(?<=[.!?])\s+(?=[A-Z\'"])', body) if s.strip()]
+            out.append('> ' + '  \n> '.join(sentences) + '\n')
+        out += [head] + [line_md(l, t['title']) for l in t['lines']] + [""]
+    out.append("## Budget\n")
+    out.append("| Part | Credits |\n|---|---|")
+    for p, c in sorted(by_part.items(), key=lambda kv: -kv[1]):
+        out.append(f"| {PARTS[p]} | {c:,} |")
+    out.append(f"| **All takes** | **{total:,}** |\n")
+    out.append(f"With a 25% allowance for retakes: about **{round(total * 1.25, -2):,.0f}** credits.\n")
+    out.append("## Checks\n")
+    out.append("- " + ("\n- ".join(problems) if problems else
+                       "No real artist or label names, no explicit words, every voice defined."))
+    print('\n'.join(out))
+    print(f"credits {total}, with retakes {round(total * 1.25)}; problems {len(problems)}", file=sys.stderr)
+
+
+if __name__ == '__main__':
+    main(sys.argv[1] if len(sys.argv) > 1 else 'vocals.json')
