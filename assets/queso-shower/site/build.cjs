@@ -47,9 +47,13 @@ function truePeak(file) {
   const segs = medley.segments.map((s, i) => ({ start: s.start, end: s.end, when: TRACKS[i][0], title: TRACKS[i][1], style: TRACKS[i][2], sky: TRACKS[i][3] }));
 
   let html = fs.readFileSync(path.join(__dirname, 'template.html'), 'utf8');
+  const dripBox = svgFile('drip-edge-colour').match(/viewBox="([^"]+)"/)[1];
   const fill = {
     FAVICON: 'data:image/svg+xml;base64,' + Buffer.from(svgFile('symbol-sm-colour')).toString('base64'),
-    DRIP: inline('drip-edge-colour', 'aria-hidden="true" focusable="false"'),
+    // the drip edge is drawn once and used three times
+    DRIP_DEF: svgFile('drip-edge-colour').replace(/^<svg[^>]*viewBox="([^"]+)"[^>]*>/, '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="drip" viewBox="$1">').replace(/<\/svg>$/, '</symbol></svg>'),
+    DRIP_USE: `<svg viewBox="${dripBox}" aria-hidden="true" focusable="false"><use href="#drip"/></svg>`,
+    DRIP_USE_M: `<svg class="m" viewBox="${dripBox}" aria-hidden="true" focusable="false"><use href="#drip"/></svg>`,
     SYMBOL: inline('symbol-colour', 'aria-hidden="true" focusable="false"'),
     WORDMARK: inline('wordmark-queso', 'aria-hidden="true" focusable="false"'),
     BAR: TRACKS.map(() => '<i></i>').join(''),

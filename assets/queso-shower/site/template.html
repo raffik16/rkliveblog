@@ -52,8 +52,11 @@ a{color:inherit}
 
 /* the drip edge along the top, and the ball hanging from it */
 .top{position:relative;height:clamp(300px,64vw,420px);overflow:hidden}
-.drip{position:absolute;top:0;left:calc(25vw - .482 * var(--dw));width:var(--dw);z-index:2;pointer-events:none}
-.drip svg{display:block;width:100%;height:auto}
+/* one copy at a fixed scale, its long drip a quarter of the way across; mirrored copies either side carry the
+   band to any screen width without a seam (a mirrored copy meets the original at the same height) */
+.drip{position:absolute;top:0;left:calc(25vw - 1.482 * var(--dw));display:flex;z-index:2;pointer-events:none}
+.drip svg{display:block;flex:none;width:var(--dw);height:auto}
+.drip svg.m{transform:scaleX(-1)}
 .hang{position:absolute;left:50%;top:0;width:clamp(210px,56vw,300px);margin-left:calc(clamp(210px,56vw,300px) / -2);
   transform-origin:50% 0;animation:swing 4.2s ease-in-out infinite alternate;z-index:3}
 .hang .string{width:9px;height:clamp(60px,12vw,90px);margin:0 auto -2px;background:#12061f;border-radius:0 0 4px 4px}
@@ -119,7 +122,7 @@ footer{margin-top:56px;text-align:center;font-size:13px;opacity:.6;line-height:1
 <div id="sky"></div><div id="vig"></div><div id="flecks" aria-hidden="true"></div>
 
 <div class="top" aria-hidden="true">
-  <div class="drip">{{DRIP}}</div>
+  {{DRIP_DEF}}<div class="drip">{{DRIP_USE_M}}{{DRIP_USE}}{{DRIP_USE_M}}</div>
   <div class="hang" id="hang"><div class="string"></div>{{SYMBOL}}</div>
 </div>
 
