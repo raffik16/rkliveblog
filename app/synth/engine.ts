@@ -99,7 +99,7 @@ const TICK_MS = 25
 const MAX_SCHEDULED = 20
 // The soft clipper is drawn for inputs up to this many times full scale, and is a straight
 // line (it changes nothing) below CLIP_KNEE
-const CLIP_RANGE = 4
+export const CLIP_RANGE = 4
 const CLIP_KNEE = 0.8
 // A finger moving on a held pad (see express). How much of the note goes to the reverb at
 // full stretch, how fast the pitch follows the finger, and how the send opens and closes: fast
@@ -725,8 +725,9 @@ export class SynthEngine {
 }
 
 // An impulse response made of noise that fades out: the cheapest believable room. Left and
-// right get different noise, which is what makes the reverb sound wide.
-function roomImpulse(ctx: AudioContext, seconds: number) {
+// right get different noise, which is what makes the reverb sound wide. The song at /drop
+// uses the same room.
+export function roomImpulse(ctx: BaseAudioContext, seconds: number) {
   const length = Math.floor(ctx.sampleRate * seconds)
   const buffer = ctx.createBuffer(2, length, ctx.sampleRate)
   for (let channel = 0; channel < 2; channel++) {
@@ -741,7 +742,7 @@ function roomImpulse(ctx: AudioContext, seconds: number) {
 // The curve a WaveShaperNode maps its input through, here over -CLIP_RANGE..CLIP_RANGE.
 // Below the knee the output is the input; above it the output bends over and creeps towards
 // full scale without ever reaching it.
-function softClipCurve() {
+export function softClipCurve() {
   const points = 4097
   const curve = new Float32Array(points)
   const room = 1 - CLIP_KNEE

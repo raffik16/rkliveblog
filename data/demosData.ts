@@ -15,6 +15,16 @@ export interface Demo {
 // this list, and demos from the same day keep the order they're written in.
 const demos: Demo[] = [
   {
+    slug: 'drop',
+    title: 'Bite Size',
+    href: '/drop',
+    postHref: '/blog/bite-size-dubstep-web-audio',
+    date: '2026-12-16',
+    description:
+      'A heavy dubstep track played live by code on the Pocket Synth body, with no audio file: a wobble bass, a growl that says "yoi", a screaming lead, half-time drums and a drop. Eight pads light up as each part plays and mute it when pressed, the bass dials turn themselves with the sound, and the mix knobs are yours: a DJ filter, a bit crusher, a gate, echo and tempo. Jump to any part of the song and loop it.',
+    tech: ['Web Audio', 'OfflineAudioContext', 'Canvas 2D', 'React'],
+  },
+  {
     slug: 'backspin',
     title: 'BACKSPIN',
     href: '/backspin',

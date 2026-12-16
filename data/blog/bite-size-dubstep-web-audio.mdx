@@ -1,0 +1,183 @@
+---
+title: 'Bite Size: Writing a Heavy Dubstep Track in Code With the Web Audio API'
+date: '2026-12-16'
+lastmod: '2026-12-16'
+tags: ['web-audio', 'javascript', 'interactive', 'react', 'web-platform', 'music']
+draft: false
+summary: 'Heavy dubstep played live in a browser tab by the Pocket Synth engine: wobble, growl and screech basses, half-time drums, and a mix set by measurement.'
+images: ['/static/images/og/bite-size-dubstep-web-audio.jpg']
+authors: ['default']
+layout: PostLayout
+---
+
+[**Play Bite Size**](/drop)
+
+Press **Play** on that page and wait for the drop at 0:27. There is no audio file anywhere: the track is written out as notes in a TypeScript file, and the browser plays it the way the [Pocket Synth](/blog/pocket-synth-web-audio) plays its sixteen-step pattern, with oscillators, filters and noise, scheduled a few milliseconds ahead on the audio clock.
+
+The brief was heavy dubstep in the spirit of early-2010s Skrillex: 140 BPM, half-time drums, a long build with a snare roll that speeds up, two beats of near silence, and then a drop where the bass talks. Not a cover of anything. It is an original track in F minor, called Bite Size, and every sound in it is made in code as it plays.
+
+This post is about how those sounds are made, how the song is written down, and how it was mixed when the only way to hear the whole thing was to have a browser render it.
+
+## Same Engine, Bigger Job
+
+The Pocket Synth already had most of what a song needs. Its scheduler wakes every 25 ms, looks 120 ms ahead on the audio clock, and hands every note that starts in that window to the audio thread with an exact start time. Bite Size uses the same loop. It just has more to schedule: 1,024 sixteenth-note steps instead of 16, and up to ten events on some of them.
+
+Other parts came across unchanged:
+
+- **The intro's chords and hook are the Pocket Synth itself.** The `keys` voice builds the synth's two detuned oscillators, its filter with its own envelope and LFO, and its amplitude envelope, from the synth's own `Pad` and `Pluck` presets. The intro is the synth you can play, with a low-pass filter opening over eight bars.
+- **The reverb** is the synth's generated room impulse, fed by a convolver.
+- **The last stage of the master** is the synth's soft clipper, a `WaveShaperNode` that bends over before full scale instead of clipping.
+- **The iPhone fix**: setting `navigator.audioSession.type` to `'playback'`, or on older versions looping a silent audio file, so the mute switch does not silence the page.
+
+The new parts are the voices that make it dubstep. There are four of them, and they answer each other.
+
+## The Wobble Is a Filter on a Leash
+
+The wobble, the "wub" everyone knows, is the oldest trick in the genre. Take a buzzy sound with plenty of harmonics, put it through a low-pass filter with some resonance, and move the filter's cutoff up and down in time with the music. Open, it is bright and loud. Closed, it is a muffled thud. Moving between the two at an eighth note or a triplet is the wobble.
+
+The buzz is two sawtooth waves tuned 11 cents either side of the note, plus a square, like the Pocket Synth's two oscillators with a third. The filter is a `BiquadFilterNode` with its resonance at 12 dB.
+
+The obvious way to move the cutoff is an LFO: an `OscillatorNode` running at a low frequency, connected to the filter's `frequency`. On the synth that is exactly what the LFO knob does. For a wobble it falls apart, because a wobble changes speed in the middle of a note. One beat of eighths into half a beat of sixteenths is the sound of dubstep, and an oscillator cannot change its rate in step with the beat while staying in phase with it.
+
+So the wobble has no LFO. Each note works out its filter's whole path in advance, 400 points a second, and hands it to the filter in one call:
+
+```typescript
+const curve = new Float32Array(points)
+for (let i = 0; i < points; i++) curve[i] = wobbleCutoff(ev, (i / (points - 1)) * ev.len)
+lp.frequency.setValueCurveAtTime(curve, t, dur)
+```
+
+`wobbleCutoff` counts cycles through each rate the note asks for, so a change of speed lands on the beat with the phase carried across it. In the song, a wobble is a note with a list of rates, in cycles per beat:
+
+```typescript
+wob(0, 1.5, 'F1', [
+  [1, E], // one beat of eighths
+  [0.5, S], // then half a beat of sixteenths
+])
+```
+
+After the filter comes drive: a `WaveShaperNode` with a `tanh` curve, pushed hard. The drive is after the filter on purpose. With the filter nearly closed, what gets through is close to a sine, and driving a sine hard gives it a new set of harmonics, so the closed wobble growls instead of disappearing. Then a high-pass at 95 Hz takes out the lows, because they belong to the sub.
+
+The page reads the same `wobbleCutoff` function to turn its **Cutoff** dial, which is why the dial moves with what you hear.
+
+## The Growl Says "Yoi"
+
+The growl is the sound that seems to talk. It is two things layered.
+
+The first is **FM**. A sine wave modulates the pitch of a sawtooth and a square at the note's own frequency. A little modulation adds overtones; a lot turns the tone into a metallic snarl. Each growl note ramps its modulation amount from one value to another, so a note can start clean and tear itself apart, or the other way round.
+
+The second is **a mouth**. Vowels are what a mouth does to a buzz: it resonates at a few frequencies, called formants, and which frequencies they are is the difference between "ah" and "ee". Three band-pass filters set to a vowel's first three formants make any buzzy sound say that vowel:
+
+```typescript
+export const FORMANTS = {
+  a: [800, 1150, 2900],
+  e: [400, 1900, 2600],
+  i: [280, 2250, 2950],
+  o: [450, 800, 2830],
+  u: [325, 700, 2530],
+}
+```
+
+A growl note is given a list of vowels and glides its three filters from one row to the next. `['o', 'i']` is the "yoi" on the snare in every bar of the drop: the second formant leaps from 800 Hz to 2,250 Hz in a fraction of a beat, and the bass says something. A dark low-passed copy of the sound runs alongside the formant filters for body, and the whole thing is driven again at the end.
+
+A third trick: **stutter**. A growl can be chopped into pieces, on for the first two thirds of each sixteenth or triplet, which is the machine-gun texture in the second drop.
+
+## The Screech Answers
+
+Every bar of the drop is a call and an answer. The wobble and the growl make the call in the low end. The answer is up high: the screech.
+
+It is the same FM idea with harder settings: two sawtooth waves an octave apart, modulated by a sine at one and a half times the note, through a band-pass filter that sweeps up from 1.5 kHz to 3.6 kHz over the note, then through a waveshaper with a drive of nine. Pitch glides and a delayed vibrato make it scream rather than beep. It is the loudest thing in the 1 to 4 kHz range, where hearing is most sensitive, so it plays at under half the level of the growl and still cuts through.
+
+## The Sub, and the Pump
+
+Under all of it is the sub: a plain sine, mostly on F1, which is 43.65 Hz. That is below what a laptop or phone speaker can make, so the sine is driven a little, which adds a harmonic at three times its pitch, 131 Hz, that a small speaker can play. On headphones you feel the sine; on a phone you hear the harmonic and your brain fills in the rest.
+
+The thing that makes the mix breathe is the **sidechain**. Everything except the drums goes through one gain node, and every kick pulls that gain down to 0.3, holds it there for 50 ms, and lets it swell back over the next couple of hundred. Sub, bass, chords and reverb all duck out of the kick's way, so the kick lands clean and the music swells back in behind it. That pump is half of what makes a drop feel heavy. The **Duck** dial on the page shows it happening.
+
+## Drums Rendered Before the First Bar
+
+The drums are drawn once, as the page loads, with an `OfflineAudioContext`: a context that renders as fast as it can into a buffer instead of to the speakers. Each drum is then a buffer played at its moment, which is cheap, and the same every time.
+
+- **The kick** is a sine that falls from 420 Hz to 120 Hz in 25 ms and on down to 43 Hz, driven, with a few milliseconds of bright noise on top for the beater. The punch is the fall in pitch. The weight is where it lands.
+- **The snare** has three layers: a pitched body from a triangle and a sine, a long hiss of filtered noise with a lift at 5 kHz, and a clap made of three bursts 11 ms apart. It gets a small room of its own and some drive.
+- **The hi-hats** are six square waves at unrelated frequencies, band-passed high. Real cymbals are clangorous because their overtones are not in tune with each other, and six detuned squares fake that.
+- **The reverse crash** before each drop is the crash buffer copied backwards. At another tempo it is played faster or slower so it still peaks exactly on the downbeat.
+
+The first full render showed why drums need **choke groups**. The second build ends with a roll of sixteenth-note kicks, and each kick rings for half a second. Stacked, seven kick tails were sounding at once and the roll turned into a drone that measured louder than the drop. A drum machine solves this by letting each hit cut off the last one in its group, so now a kick stops the kick before it and a hat stops the hat before it.
+
+## Writing the Song Down
+
+The song is sixteen blocks of four bars. That is the Pocket Synth's sixteen-step pattern scaled up, with a block where each step was, and it is how the page shows the song: a row of sixteen keys where the synth has its steps.
+
+| Blocks | Section | What happens                                                           |
+| ------ | ------- | ---------------------------------------------------------------------- |
+| 1–2    | Intro   | the synth's Pad and Pluck presets, a filter opening over eight bars    |
+| 3–4    | Build   | four on the floor, a snare roll speeding up, a riser, two beats of air |
+| 5–8    | Drop    | half-time drums; wobble, growl and screech answering each other        |
+| 9–10   | Break   | the hook, sung by a formant voice                                      |
+| 11–12  | Build   | again, with the voice climbing                                         |
+| 13–16  | Drop 2  | heavier, a double-time switch-up, and an ending that dives             |
+
+Every event is a plain object with a start and a length in beats from the start of its block. Drum parts are written as strings, one character per sixteenth, because that is how drums are easiest to read:
+
+```typescript
+...drums('kick',  'x.........x..... x......x..x..... x.........x..... x.........x...x.'),
+...drums('snare', '........x.......'.repeat(4)),
+```
+
+That is the drop's beat: the kick on one, the snare on three, half time. When the page loads, every block's events are sorted into the sixteenth-note step they start in, so the scheduler only ever looks at one step's list.
+
+Jumping around the song is the same scheduler with a cursor. Press a block while the song plays and the jump waits for the next bar line, so it never lands off the beat. A jump starts a fresh mixer session for the new spot and fades the old one out over a few milliseconds, which is how every echo tail and held note from where you were stops at once.
+
+## Mixing by Measurement
+
+A mix set by ear is set for the speakers it was heard on, and this track will be played on everything from studio headphones to a phone held at arm's length. So the levels were set from numbers, and the first tool was a way to get numbers.
+
+The same code that plays the song in the page will play it into an `OfflineAudioContext`. A small harness loads it in headless Chromium, renders the whole song or any block with any parts muted, and writes a WAV file. From the WAV come loudness readings for each section and for each part on its own, a breakdown by frequency band, and a spectrogram: a picture of which frequencies sound when, in which a wobble shows up as a comb of stripes and a growl's "yoi" as a line leaping upward.
+
+The first full render took 108 seconds for a song that is 115 seconds long, because every one of its thousands of nodes was created before rendering began. An `OfflineAudioContext` can be suspended at a set time with `suspend()`, so the harness now schedules a quarter of a second ahead, renders that far, and schedules the next quarter: the same just-in-time idea as the live scheduler. The full song renders in 12 seconds.
+
+Two things came out of the measurements.
+
+**The parts were miles apart.** Soloed, the sub measured 12 dB louder than the wobble. The fix is a table of channel levels, and it does not just even out the meters. Ears are least sensitive to the lowest frequencies and most sensitive around 1 to 4 kHz, so the sub is set well under where a meter would put it, and the mid-range bass voices well over.
+
+**Every section was equally loud.** The first master had the intro, played by a soft pad, at the same loudness as the drop: about -9.5 dB RMS each. A drop only hits if what comes before it is quieter, so this was the worst possible result.
+
+The cause was the glue compressor. A `DynamicsCompressorNode` adds make-up gain of its own, worked out from its threshold, knee and ratio, and with the settings I started from it was lifting the quiet sections straight into the limiter behind it, which held everything at one level. A gentler glue (threshold -14 dB, ratio 2.5, a soft knee), a limiter that only catches peaks, and a sweep of five make-up levels rendered and measured side by side gave this:
+
+| Section           | Loudness (RMS)    |
+| ----------------- | ----------------- |
+| Intro             | -15.9 dB          |
+| Intro, with drums | -12.3 dB          |
+| Builds            | -11.4 to -11.5 dB |
+| Drop              | -10.6 dB          |
+| Break             | -13.3 to -12.9 dB |
+| Drop 2            | -10.4 to -10.0 dB |
+
+The intro now sits more than five dB under the drop, and the second drop is a little louder than the first. Peaks top out at 0.83 of full scale: the loudest hits of the drops just reach the soft clipper's knee, where it starts to bend, and nothing clips.
+
+## The Body
+
+The page is the Pocket Synth's hardware body with new controls:
+
+- **Eight pads**, one for each part, light up when that part plays. Press one to mute it. The **Listen** keys mute everything but the drums, the bass or the keys at once, which is the fastest way to hear how a drop is built.
+- **The Bass Voice dials** on the left are not for turning. The song turns them. Each frame the page works out what the bass voice is doing at that instant from the same note it is playing, and moves Cutoff, Rate, FM, Vowel and the rest to match. During the drop they are a readout of every trick in the sections above.
+- **The Master Mix knobs** on the right are yours: a DJ filter (low-pass to the left, high-pass to the right, open in the middle), resonance, echo, reverb, a bit crusher, a gate that chops the whole mix in time, tempo and volume.
+- **The screen** draws the sound as a scope over a spectrum, and over that, in pink, the shape of the bass voice's filter at that moment: the wobble's low-pass swinging open and shut, the growl's three formant peaks sliding between vowels. Along the bottom is the whole song, sixteen bars of loudness with a playhead.
+
+Unlike the Pocket Synth, Bite Size keeps playing when you switch tabs. A background tab's timers fire about once a second, so while the page is hidden the scheduler looks 1.6 seconds ahead instead of 120 ms.
+
+## Things to Try
+
+- Play from the start and wait for the drop. Then press **Bass** under Listen and play the drop again, to hear what the drums were covering.
+- During a drop, mute the **Sub**. The track loses most of its weight and almost none of its notes.
+- Pull the **Filter** knob left during the second build, then let go of it on the drop. Press it twice to put it back to the middle.
+- Turn **Gate** to 1/16 on the break.
+- Press **Loop** during the switch-up in block 15 and play with **Crush**.
+- Turn **Tempo** down to 100 and listen to the wobbles slow with it: their rates are in beats, so they follow the tempo.
+
+## What Is Not in It
+
+There are no samples and no vocals: the singing voice in the break is a buzz through formant filters, the same trick as the growl. You cannot edit the arrangement or export the track from the page. It also asks more of a phone than the Pocket Synth does: the drop runs thousands of short-lived audio nodes a minute, and on an older phone the audio may crackle.
+
+[**Play Bite Size**](/drop)
