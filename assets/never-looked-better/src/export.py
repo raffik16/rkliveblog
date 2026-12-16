@@ -27,7 +27,7 @@ TITLES = {'01-out-of-office': (1, 'Out of Office'), '02-golden-hour': (2, 'Golde
 # the mixer's buses, grouped into the five stems a mix engineer expects
 GROUPS = {'Drums': ('kick', 'drums', 'tops'), 'Bass': ('sub', 'bass'), 'Music': ('music', 'mverb', 'lead', 'acid'),
           'Vocals': ('vox', 'vverb', 'vdelay'), 'FX': ('fx', 'amb')}
-TAGS = ['-metadata', 'artist=rkliveblog', '-metadata', 'album=Never Looked Better', '-metadata', 'date=2026',
+TAGS = ['-metadata', 'artist=Queso Shower', '-metadata', 'album=Never Looked Better', '-metadata', 'date=2026',
         '-metadata', 'comment=Original music made in code. Vocals generated with ElevenLabs (free plan, non-commercial use).',
         '-id3v2_version', '3']
 

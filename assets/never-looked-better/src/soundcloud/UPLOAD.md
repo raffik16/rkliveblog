@@ -27,12 +27,13 @@ Every image is a JPG under 2 MB and at least 800 px, which is what SoundCloud as
 ## Part 1: Create your account (about 5 minutes)
 
 1. On a computer, go to **soundcloud.com** and click **Create account**. Sign up with email, Google or Apple, then confirm the email SoundCloud sends you.
-2. Choose your **display name** carefully: it shows as the artist on every track. The files are tagged `rkliveblog`; use whatever name you want listeners to see.
+2. Set your **display name** to **Queso Shower**. It shows as the artist on every track, and the files are tagged `Queso Shower` to match.
 3. Stay on the **free plan**. It allows about 2 hours of uploads and this album is 18:29. If you're offered an Artist trial, you can skip it. Its extras are scheduling (Artist Pro only, and not for albums) and monetization, which this release can't use.
 4. Open your profile and click **Edit**:
    - Profile image: `Artwork/Profile picture.jpg`
-   - Bio: one line, for example `Songs made in code. Voices made with elevenlabs.io.`
-   - Custom URL: soundcloud.com/your-name
+   - Bio: one line, for example `Party music made with AI tools. Voices: elevenlabs.io.` Keep the AI part: SoundCloud doesn't allow an AI-made act to pass as an ordinary human artist.
+   - Custom URL: **soundcloud.com/quesoshower**. Claim the same handle on Instagram, TikTok and YouTube the same day.
+   - Links: add **quesoshower.com** once the domain points to a page.
 5. Back on your profile page, click **Upload header image** and choose `Artwork/Profile header.jpg`.
 
 ## Part 2: Upload the seven songs (about 10 minutes)
@@ -123,7 +124,7 @@ How it was made: every voice is AI-generated with ElevenLabs (elevenlabs.io), on
 
 Bite Size also plays live, in code, at https://me.raffi.website/drop
 ```
-Delete the last line if you'd rather not link the blog yet.
+Delete the last line if you'd rather not link the blog yet. If Queso Shower is going to be a masked character, delete it for good: it ties the act to your personal site.
 
 ## Tracks
 

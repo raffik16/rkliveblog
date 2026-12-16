@@ -11,7 +11,7 @@ usage: node render.cjs <png_dir>
 """
 import hashlib, json, os, subprocess, sys
 
-ARTIST = 'rkliveblog'
+ARTIST = 'Queso Shower'
 ALBUM = 'Never Looked Better'
 YEAR = '2026'
 ATTRIB = 'vocals: elevenlabs.io'   # ElevenLabs free plan: attribution in the title
