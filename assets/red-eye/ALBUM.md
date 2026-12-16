@@ -10,15 +10,35 @@ Album one told one weekend, Friday 5:59 pm to Saturday 6:10 am. Album two is one
 | # | Title | When · where | Lane | BPM · key |
 |---|---|---|---|---|
 | 1 | Wheels Up | Thu 11:55 pm PT · LAX, gate 54 | G-funk on fire: whine lead, talkbox, Rhodes over the stadium kit and 808 | 98 · E♭ minor |
-| 2 | Lifted | 1:05 am PT · thirty thousand feet | Stadium anthem: piano stabs, *How high? LIFTED!*, the vocoder singing it | 98 · C minor |
-| 3 | Turb | 2:40 am MT · over the Rockies | Beat switch: West bounce, the masks drop, East boom bap, both on fire | 98 · D minor |
+| 2 | Lifted | 1:05 am PT · thirty thousand feet | Stadium anthem: piano stabs, *How high? LIFTED!*, a real crowd answering, half then all | 98 · C minor |
+| 3 | Queso | 2:40 am MT · over the Rockies | Reggaeton on fire: a love song to cheese; dembow, guiro, timbales, a sad pluck, then the stadium on top | 98 · D minor |
 | 4 | Red Eye Lit | 5:20 am ET · over Ohio | Chipmunk soul: her line sped up as the loop, horns | 98 · B♭ major |
 | 5 | Final Approach | 6:50 am ET · descending over the river | The fire one the others are built on: sliding 808, stadium drums, timpani, horns, choir | 98 · E♭ major |
 
-Five songs, 1:41 each, picked from eight teasers. All five run at Final Approach's 98 BPM on its sound
-(a layered stadium kit, a sliding 808, timpani into the drops, horn stabs, strings, a choir under the second
-drop, stadium claps at the end), each with its own signature on top. Map of Lights, Closest Thing and Wheels
-Down were cut, along with the two interludes; their lines stay in vocals.json, marked cut. Explicit, with
+Five songs, all under two minutes: four at 1:41, and Queso at 1:51 because its cheese verse gets eight bars of
+its own. All five run at Final Approach's 98 BPM on its sound (a layered stadium kit, a sliding 808, timpani
+into the drops, horn stabs, strings, a choir under the second drop, stadium claps at the end), each with its
+own signature on top. Queso replaced Turb. Map of Lights, Closest Thing and Wheels Down were cut earlier, along
+with the two interludes; their lines, and Turb's, stay in vocals.json, marked cut.
+
+**Queso** is the act's own song: a love song to cheese, in English and Spanish, on a reggaeton beat. The
+hook: *Queso, queso, aged in the dark / the longer you wait, the softer the heart / blue in your veins and stars
+in your eyes / queso, queso, stay with me tonight.* The verse is one cheese a line, each for what makes it
+beautiful: Parmigiano's crunchy crystals, Roquefort's breathing caves, Manchego's braided rind, Oaxaca wound
+like yarn, Époisses that stinks like hell. In the break, Abuela's cheese with guava, which Brazil calls Romeo
+and Juliet; before the last drop, the holes in a Swiss are called eyes, and one without them is called blind.
+The escalation is a roll call of twelve cheeses with the crowd answering *KAY-SO!*, and it ends on *some things
+only get better in the dark*, at 2:40 am over the Rockies. Then the sign-off it was always heading for: *Say
+cheese, motherfuckers!*
+
+**Final Approach** names every major US city, west to east as the plane flies: L.A. to O.K.C. one a beat in
+the groove, Minneapolis to Boston in the escalation, then *Hello, New York* to land. Thirty-three cities: all
+of the 25 largest, plus Portland, Minneapolis, New Orleans, Memphis, Detroit, Atlanta, Miami and Baltimore.
+
+**The crowd.** Every chant is real fans, not a gang vocal: forty voices built from every take of the line,
+each its own person (its own pitch, a man or a woman, its own distance and side, and a little late, the way
+people are), then a slap off the stands, a big hall and a cheer. In Lifted the fans answer in pairs: a
+smaller crowd further back at half the level, then the whole stadium at full. Explicit, with
 every explicit line's clean version kept for radio edits.
 
 The lyrics, the ad-lib bank and the cost of every line are in [LYRICS.md](LYRICS.md),
@@ -55,11 +75,12 @@ No samples, no interpolations, no famous riffs re-played, no real voices, no nam
 
 | Lineage | What we take | Where |
 |---|---|---|
-| Early-90s West Coast (G-funk) | 85-100 BPM bounce; a high, whining mono synth lead with portamento slides and late vibrato; round sliding synth bass; Rhodes; claps layered on the snare; a talkbox carrying the hook; stacked female backing vocals; lush, polished, bass-heavy mixes for a car | Wheels Up, Turb (West half) |
+| Early-90s West Coast (G-funk) | 85-100 BPM bounce; a high, whining mono synth lead with portamento slides and late vibrato; round sliding synth bass; Rhodes; claps layered on the snare; a talkbox carrying the hook; stacked female backing vocals; lush, polished, bass-heavy mixes for a car | Wheels Up |
 | Late-90s West Coast | Sparse and hard: a dry, cracking snare; a stark piano figure doubled in octaves (our own, minor key); staccato strings; very deep low end; crisp hats; drops made by pulling everything out | Lifted (piano stabs), Final Approach (the riff), the stadium kit under all five |
 | Mid-90s West Coast anthems and slow jams | Stadium-size hooks with crowd answers; and the tender side: Rhodes, strings, a sung hook about someone far away | Lifted |
 | Early-2000s East Coast ("chipmunk soul") | A vocal line sped up so it sounds like a soul record pitched up, chopped and looped, half-bar loops to extend phrases; hard, swung drums; horn stabs; triumphant horn intros | Red Eye Lit, Final Approach (horns) |
-| 90s East Coast boom bap | Dusty swung drums (kick "boom", snare "bap" on 2 and 4), a jazzy loop, vinyl texture, a scratched hook | Turb (East half) |
+| 90s East Coast boom bap | Dusty swung drums (kick "boom", snare "bap" on 2 and 4), a jazzy loop, vinyl texture, a scratched hook | The roots of the East half; no song in this lane since Turb was cut |
+| 2010s-20s Puerto Rican reggaeton and Latin trap | The dembow (kick on every beat, the snare on the 3-3-2), a short rhythmic 808 that locks to it, guiro, congas, timbale fills at the ends of phrases, sad plucked chords drenched in echo, a heavily tuned low vocal, Spanish ad-libs | Queso; congas, guiro and timbales in Lifted's groove; timbale fills into the outros of Lifted, Red Eye Lit and Wheels Up; *¡Wepa!* in Red Eye Lit |
 
 ## Making the vocals hit
 
@@ -98,13 +119,13 @@ frame, and each picks its own devices:
 | 37-38 | Outro | No kick: the signature alone |
 | 39 | Sign-off | The last hit, "Say cheese, motherfuckers!", then the crowd's "KAY-SO!" |
 
-40 bars is 1:38 at 98 BPM, 1:41 with the tail; nothing plays twice that doesn't have to. The devices, per song:
+40 bars is 1:38 at 98 BPM, 1:41 with the tail; nothing plays twice that doesn't have to. Queso alone runs 44: its groove is the eight-bar cheese verse, and its escalation the four-bar roll call. The devices, per song:
 
 | Song | Build 1 into drop 1 | Build 2 into drop 2 |
 |---|---|---|
 | Wheels Up | Captain, countdown over timpani, a beat of nothing, *Wheels up!* | The countdown again, faster, *Lift off!*; the choir under the hook |
-| Lifted | *Up! Up! Up!* accelerating, *How high?*, the gap, *LIFTED!* | The same, bigger; the vocoder sings the chant |
-| Turb | Alarm, *Brace.* ×3, timpani, West bounce on the stadium kit | **Beat switch:** *Masks down!*, tape stop, East boom bap over the stadium kick |
+| Lifted | *Up! Up! Up!* accelerating, *How high?*, the gap, a small crowd's *Lifted!* | The same; then the whole stadium answers |
+| Queso | The captain announces the cheese cart, *KAY-SO* stuttering, the gap, the crowd's *KAY-SO!* | Her whisper (*the holes in the Swiss are called eyes; without them, it's blind*), timpani, the gap, the crowd |
 | Red Eye Lit | The chop stutters *red, red, red*, *Red eye lit!* | Horns join the chop, the chants stack |
 | Final Approach | Captain, horns rising, *HOT* stuttering, *Coming in—*, silence, *HOT!* | *Brace for impact!*, timpani, the gap, everything with the choir |
 
@@ -123,7 +144,22 @@ York voice and the steadiest captain are saved to the account, so new lines keep
 
 ## Credits
 
-About **7,800** credits for every take of every line, **9,700** with a 25% allowance for
+**Spent so far:** about 2,700 credits of the 38,000: the teasers about 980 (plus the voice designs), the
+explicit lines 1,104, the renamed songs' shouts 250, and round three (Queso, the city roll call, the Spanish
+hype) **350**.
+
+Round three cost a third of the round before it for twice the lines, from what the research turned up:
+
+- **Eleven v4 Turbo is half the credits per character** of v4, with the same expressive delivery (the
+  account's model list says so: a 0.5 multiplier). Only the sung hook used v4; every shout, skit, spoken
+  verse and roll call used Turbo.
+- **Tags are billed as characters,** so each line gets one, and lists carry one tag for the whole list.
+- **One take of each line.** Doubles, stacks and crowds are made from the takes; the crowd's *KAY-SO!*,
+  *Say cheese!* and the sign-off came from the bank, already paid for. The Lifted fix cost nothing.
+- **One request per voice,** every line its own paragraph, so the timestamps cut it into single shouts.
+- Free regenerations exist only on the website, not the API, so every request is planned to land once.
+
+The original estimate, for reference: about **7,800** credits for every take of every line, **9,700** with a 25% allowance for
 retakes: a quarter of the 38,000 you have. Breakdown in [LYRICS.md](LYRICS.md#budget).
 
 In this order, so nothing is wasted:

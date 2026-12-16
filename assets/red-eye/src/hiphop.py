@@ -378,3 +378,85 @@ def choir(notes, dur, vowel='ah', attack=0.45, release=0.9):
     g_ = int(dur * SR)
     e[g_:] *= np.exp(-np.arange(n - g_) / (release / 3 * SR))
     return gb.widen(gb.norm(y * e, 0.7), 18, 0.9)
+
+
+# ------------------------------------------------------------------ a real crowd, not a robot
+def _man(x):
+    """A man's voice from a woman's take: the pitch down 8 semitones, the formants down 4 (a longer throat)"""
+    return vox.shift(vox.shift(x, -4, 'shifted'), -4, 'preserved')
+
+
+def crowd(clips, n=24, seed=0, late=0.035, men=0.4, far=0.6, width=0.95, room=0.45):
+    """Fans shouting a line together. Every voice is its own person: its own pitch, a man or a woman, its own
+    distance (further is quieter and duller), its own side, and its own timing: people are late, never early,
+    and never together. Light processing, so it sounds like people, not a gang-vocal plug-in. Then the room:
+    a short slap off the stands and a big hall. Returns ((2, n) audio, lead in seconds) for Song.vocal."""
+    rng = np.random.default_rng(seed)
+    base = [vox.chain(c, air=1.0, presence=1.0, comp=3, drive=1.0, hp=150) for c in clips]
+    leads = [onset(b) for b in base]
+    P = int((max(leads) + 0.02) * SR)
+    L = max(len(b) - int(l * SR) for b, l in zip(base, leads)) + P + int(0.4 * SR)
+    dry = np.zeros((2, L))
+    for i in range(n):
+        j = i % len(base)
+        if rng.random() < men:
+            y = _man(vox.shift(base[j], rng.uniform(-1.5, 1.5), 'shifted'))
+        else:
+            y = vox.shift(base[j], rng.uniform(-2.0, 2.0), 'shifted' if rng.random() < 0.5 else 'preserved')
+        d = rng.random() * far
+        y = studio.lp(y, 9500 - 6000 * d) * 10 ** (-d * 10 / 20) * rng.uniform(0.7, 1.0)
+        s0 = P - int(leads[j] * SR) + int(abs(rng.normal(0, late)) * SR)
+        pan = rng.uniform(-width, width)
+        y = y[:L - s0]
+        dry[0, s0:s0 + len(y)] += y * np.cos((pan + 1) * np.pi / 4)
+        dry[1, s0:s0 + len(y)] += y * np.sin((pan + 1) * np.pi / 4)
+    mono = dry.mean(0)
+    slap = np.zeros_like(dry)
+    k = int(0.11 * SR)
+    slap[:, k:] = studio.lp(mono, 3500)[:-k] * 0.22
+    hall = gb.reverb(mono, 2.4, pre=0.03, bright=5500)
+    out = dry + slap + room * hall
+    return out / (np.abs(out).max() + 1e-9) * 0.9, P / SR
+
+
+def roar(seconds, seed=0, whoas=()):
+    """The cheer after a chant: a swell of noise shaped like a crowd (the band where voices live, wobbling as
+    people come and go) with a few real WHOAs stretched out on top. Mono."""
+    rng = np.random.default_rng(seed)
+    n = int(seconds * SR)
+    t = gb.t_(n)
+    x = studio.bp(gb.noise(n), 900, 0.6) + 0.5 * studio.bp(gb.noise(n), 2400, 0.9)
+    wob = 1 + 0.35 * np.interp(t, np.linspace(0, seconds, 40), rng.uniform(-1, 1, 40))
+    env = np.minimum(t / 0.25, 1) * np.exp(-np.maximum(t - 0.4, 0) / (seconds * 0.35))
+    y = gb.norm(x * wob * env, 0.25)
+    for w in whoas:
+        for k in range(3):
+            z = vox.stretch(w, rng.uniform(1.8, 2.6))
+            z = vox.shift(z, rng.uniform(-3, 2), 'shifted') if rng.random() < 0.6 else _man(z)
+            z = studio.lp(z, 5000) * rng.uniform(0.25, 0.45)
+            at = int(rng.uniform(0.0, 0.25) * SR)
+            z = z[:n - at]
+            y[at:at + len(z)] += z * np.linspace(1, 0.2, len(z))
+    return gb.norm(y, 0.7)
+
+
+# ------------------------------------------------------------------ reggaeton percussion
+def timbale(f=620, decay=0.22):
+    """A timbale: a bright metal shell rung by a stick; the rim-shot crack and the ringing overtones"""
+    n = int((decay + 0.05) * SR)
+    t = gb.t_(n)
+    shell = sum(a * np.sin(2 * np.pi * f * r * t) * np.exp(-t / (decay * d)) for r, a, d in
+                ((1.0, 1.0, 1.0), (1.47, 0.6, 0.7), (2.09, 0.45, 0.5), (2.76, 0.3, 0.35), (3.4, 0.2, 0.25)))
+    stick = studio.hp(gb.noise(n), 2500) * np.exp(-t / 0.006)
+    y = shell * (1 - np.exp(-t / 0.0006)) + 1.2 * stick
+    return gb.norm(studio.hp(y, 250), 0.8)
+
+
+def guiro(seconds=0.16, ridges=48.0):
+    """A guiro scrape: noise through the ridges of a gourd (an amplitude buzz) in the band of hollow wood"""
+    n = int(seconds * SR)
+    t = gb.t_(n)
+    buzz = 0.5 + 0.5 * np.sign(np.sin(2 * np.pi * ridges * t * (1 + 0.15 * t / seconds)))
+    y = studio.bp(gb.noise(n), 3200, 1.4) * buzz
+    env = np.minimum(t / 0.01, 1) * np.minimum((seconds - t) / 0.02, 1)
+    return gb.norm(y * env, 0.6)

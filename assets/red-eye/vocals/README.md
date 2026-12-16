@@ -13,6 +13,11 @@ real person's voice. `index.json` (written by `../src/cut.py`) says where each l
 | `design_captain_{0,1,2}.mp3` | The captain: a calm, dry American pilot | Voice design (eleven_ttv_v3) |
 | `her_x*.mp3` | Her: the explicit hook lines | eleven_v4, by `../src/burn_explicit.py` |
 | `crew_a_x.mp3`, `crew_b_x.mp3` | The crew's explicit shouts, each twice | eleven_v4 with the saved crew voices (`voices.json`) |
+| `her_x10_round2.mp3`, `crew_*_x2.mp3` | Round two: *Lifted!*, *Red eye lit!*, *Brace for impact!* | eleven_v4, by `../src/burn_round2.py` |
+| `her_x11_queso.mp3` | Round three: Queso's sung hook, one take | eleven_v4, by `../src/burn_round3.py` |
+| `her_x12_round3.mp3` | Round three: Queso's verse, break, whisper, outro, the cheese roll call, *¡Qué rico!*, and the 32-city roll call, one line per paragraph | eleven_v4_turbo (half the credits) |
+| `crew_a_x3.mp3` | Round three: the city roll call for the crowd, *New York!*, *¡Wepa!*, *¡Dale!* | eleven_v4_turbo |
+| `captain_x1.mp3` | Round three: the captain announcing the cheese cart | eleven_v4_turbo |
 
 `voices.json` holds the three voices saved from the designs (crew A preview 0, crew B preview 0, captain
 preview 0). `*.timing.json` holds the character times of each text-to-speech file. `design_*.json` holds each design's

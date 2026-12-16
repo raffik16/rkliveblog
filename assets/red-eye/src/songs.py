@@ -4,8 +4,10 @@ usage: python3 -I songs.py <out dir> [track numbers...]
 
 All five at Final Approach's 98 BPM and built on its sound: a layered stadium kit, a sliding 808, timpani
 rolls into the drops, horn stabs, strings, a choir under the second drop, stadium claps at the end. Each keeps
-its own signature on top (the whine lead and talkbox, the piano stabs and LIFTED!, the beat switch, the chipmunk
-chop, the horn riff). Every song runs on the same tight 40-bar map, about 1:41:
+its own signature on top (the whine lead and talkbox, the piano stabs and the fans' LIFTED!, the reggaeton of
+Queso, the chipmunk chop, the horn riff and the city roll call). Every chant is a real crowd (hiphop.crowd), not
+a gang vocal. Every song runs on the same tight 40-bar map, about 1:41; Queso stretches it to 44 (1:51) for its
+eight-bar cheese verse:
 
   bar 0       the producer tag                  bars 21-24  build 2
   bars 1-4    build 1                           bars 25-32  drop 2: the hook, everything in
@@ -21,7 +23,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import numpy as np  # noqa: E402
 import hiphop as h  # noqa: E402
-from hiphop import N, SR, gb, studio  # noqa: E402
+from hiphop import N, SR, gb, studio, vox  # noqa: E402
+from cut import slug  # noqa: E402
 from teasers import (ALL, HIPHOP, T, crew, drop_hit, drums, ending, fills, hat_roll, her, horn, keys, pno,  # noqa: E402
                      strings, sub, tag, up_chop)
 
@@ -35,9 +38,9 @@ FIRE = dict(levels=dict(kick=-12.0, drums=-16.0, sub=-14.5, lead=-19.0, music=-2
             drums_comp=(-22, 4, 4, 70, 0.55), master=dict(lufs=-8.0, clip_db=3.0))
 
 
-def song(swing=0.05):
-    s = h.Teaser(BPM, BARS, swing)
-    for name, bar in MAP:
+def song(swing=0.05, bars=BARS, sections=MAP):
+    s = h.Teaser(BPM, bars, swing)
+    for name, bar in sections:
         s.section(name, bar)
     return s
 
@@ -139,6 +142,87 @@ def shift_notes(notes, by):
     return [(b + by, n, d) for b, n, d in notes]
 
 
+# ------------------------------------------------------------------ the crowd
+def whoas():
+    return [T.clip(f'design_crew_b_{k}.whoa', 0.02, 0.1) for k in range(3)]
+
+
+def fans(s, beat, takes, loud=1.0, key='fans', seed=0, cheer=True):
+    """Real fans shouting a line (hiphop.crowd). loud 0.5: a smaller crowd further back at half the level;
+    loud 1.0: the whole place, forty voices, and a cheer after it"""
+    big = loud > 0.75
+    y, lead = s._memo((key, big, seed), lambda: h.crowd(takes(), n=40 if big else 16, seed=seed + 100 * big,
+                                                         far=0.45 if big else 0.85, room=0.4 if big else 0.6))
+    s.vocal(beat, (y, lead), (1.5 if big else 0.9) * loud, 0.0, 0.06, 0.0, processed=True)   # 0.45 against 1.5: 10 dB
+    if cheer and big:
+        r = s._memo(('roar', seed), lambda: gb.widen(h.roar(2.4, seed, whoas()), 20, 0.9))
+        s.vocal(beat + 1.0, (r, 0.0), 0.45, 0.0, 0.1, processed=True)
+
+
+def her_line(text):
+    """One of her round-three lines, found by its first words"""
+    return next(i for i, e in T.ix.items() if i.startswith('her_x12_round3.') and e['text'].startswith(text))
+
+
+# ------------------------------------------------------------------ the Latin side: reggaeton under the fire
+def dembow(s, f, bar0, bars, g=1.0, kick=True, backbeat=0.0):
+    """Boom-ch-boom-chick: the kick on every beat, the snare on the 3-3-2 (steps 3, 6, 11, 14); backbeat adds
+    the stadium snare and clap on 2 and 4 for the fire sections"""
+    k, k2 = f.k, f.k2
+    parts = [(k2['snare'], '...x..x....x..x.', 0.8 * g, 0.08, None), (k2['rim'], '...x..x....x..x.', 0.35 * g, -0.25, None),
+             (k['hat'], 'x.x.x.x.x.x.x.x.', 0.4 * g, 0.25, None, 'tops'), (k['ohat'], '..x...x...x...x.', 0.22 * g, -0.2, None, 'tops')]
+    if kick:
+        parts.insert(0, (k['kick'], 'x...x...x...x...', 1.0, 0, 'kick'))
+    if backbeat:
+        parts += [(k['snare'], '....x.......x...', backbeat * g, 0, None), (k['clap'], '....x.......x...', 0.5 * backbeat * g, 0, None)]
+    s.kit(bar0, bars, parts)
+
+
+def latin(s, bar0, bars, g=1.0, congas=True):
+    """A guiro on every beat (long on the beat, short on the and), congas answering, a timbale on the 4-and"""
+    gl, gs = s._memo('guiro_l', lambda: h.guiro(0.16)), s._memo('guiro_s', lambda: h.guiro(0.06, 60))
+    hi = s._memo('tim_hi', lambda: h.timbale(640))
+    cg, cl = s._memo('conga', lambda: studio.conga(330, 0.13)), s._memo('conga_lo', lambda: studio.conga(230, 0.16))
+    for bar in range(bar0, bar0 + bars):
+        b = bar * 4
+        for j in range(4):
+            s.add('tops', b + j, gl, 0.3 * g, pan=-0.45)
+            s.add('tops', b + j + 0.5, gs, 0.2 * g, pan=-0.45)
+        if congas:
+            for st, snd, gg in ((4, cg, 0.45), (7, cl, 0.35), (12, cg, 0.45), (14, cl, 0.4), (15, cl, 0.35)):
+                s.add('drums', b + st / 4, snd, gg * g, pan=0.4)
+        s.add('drums', b + 3.5, hi, 0.28 * g, pan=0.3)
+
+
+def timbales(s, bar, g=0.6):
+    """A timbale fill across the last beat of a bar, high and low, into the next phrase"""
+    hi, lo = s._memo('tim_hi', lambda: h.timbale(640)), s._memo('tim_lo', lambda: h.timbale(440, 0.26))
+    for j, st in enumerate((12, 13, 14, 15, 15.5)):
+        s.add('drums', bar * 4 + st / 4, hi if j % 2 == 0 else lo, g * (0.6 + 0.12 * j), pan=0.3 if j % 2 == 0 else -0.15)
+
+
+def tresillo(s, f, bar0, bars, gain=0.9):
+    """The reggaeton 808: short and rhythmic on the 3-3-2, sliding up an octave into every other bar"""
+    notes = []
+    for bar in range(bar0, bar0 + bars):
+        r, b = f.root(bar), bar * 4
+        notes += [(b, r, 1.25), (b + 1.5, r, 1.25)]
+        notes += [(b + 3, r, 0.5), (b + 3.5, r + 12, 0.4)] if bar % 2 else [(b + 3, r, 0.75)]
+    s.add('sub', 0, studio.sub_line(notes, s.beat, s.n, drive=2.4, glide=0.06), gain)
+
+
+def plucks(s, f, bar0, bars, g=0.45):
+    """The sad pluck: the chord picked in eighths, a dotted-eighth echo behind it"""
+    for bar in range(bar0, bar0 + bars):
+        ch = f.chord(bar)
+        for j, m in enumerate([ch[0], ch[2], ch[1], ch[2], ch[0] + 12, ch[2], ch[1], ch[2]]):
+            y = s._memo(('pl', m), lambda m=m: gb.pluck(m, 0.9 * s.beat, 0.9))
+            b = bar * 4 + j * 0.5
+            s.add('music', b, y, g, pan=0.15 * (-1) ** j)
+            s.add('music', b + 0.75, y, g * 0.3, pan=-0.4 * (-1) ** j)
+            s.add('mrev', b, y, g * 0.3)
+
+
 # ================================================================== 1 · Wheels Up: G-funk on fire, E-flat minor
 def wheels_up():
     s = song(0.08)
@@ -215,6 +299,7 @@ def wheels_up():
     s.add('lead', ESC + 6, wheels_tb, 0.95)
     chant(s, ESC + 10, 'kay_so')
     crew(s, ESC + 13.5, 'wheels_the_fuck_up', ('crew_a',), 1.15)
+    timbales(s, 36)
     f.claps(ESC + 8, OUT)
     fills(s, f.k, (28, 32))
     hat_roll(s, f.k, 115)
@@ -245,8 +330,9 @@ def lifted():
     s.sweeps += [('music', 0, 18, 400, 10000, 'lp'), ('music', B2, D2 - 2, 1200, 10000, 'lp')]
     ups = s._memo('ups', lambda: h.stack([up_chop('crew_a', i) for i in range(3)], octave=0.25))
     lift = ('her_x10_round2.0', 'her_x10_round2.1')
-    vlift = s._memo('vlift', lambda: h.vocoder(T.crew('lifted', ('crew_a',))[0],
-                                                 sum(gb.voice('saw', m, 1.2, 2, 0.006) for m in (N('C4'), N('Eb4'), N('G4')))))
+
+    def lifted():
+        return T.crew('lifted') + [T.clip(i, 0.02, 0.1) for i in lift]
 
     def up_build(b0):
         beats = [b0 + j for j in range(8)] + [b0 + 8 + j * 0.5 for j in range(8)] + [b0 + 12 + j * 0.25 for j in range(8)]
@@ -258,27 +344,27 @@ def lifted():
                  (16, T.sentence('her_x03_altitude.0', 1)), (24, T.clip('her_x03_altitude.1')), (28, T.clip('her_03_altitude.4'))]
         for b, y in lines:
             her(s, at + b, y, 1.0, verb=0.15, dbl=0.4)
-        for b in (2, 6, 14, 26, 30):
-            chant(s, at + b, 'lifted', lift)
-            if big:
-                s.add('lead', at + b, vlift, 0.6)
+        for b, loud in ((2, 1.0), (6, 0.5), (14, 1.0), (26, 0.5), (30, 1.0)):   # the fans answer in pairs: half, then all
+            fans(s, at + b, lifted, loud, 'lifted', b % 3)
         crew(s, at + 22, 'too_fucking_high', ('crew_b',), 1.05)
 
     tag(s, 0.0)
     up_build(B1)
     f.roll(12, 6)
     her(s, 18, T.clip('her_x03_altitude.1'), 1.0, verb=0.2)
-    f.build(3, lambda b: chant(s, b, 'lifted', lift, 1.15))
+    f.build(3, lambda b: fans(s, b, lifted, 0.5, 'lifted', 5, cheer=False))
     f.drums(5, 12)
     f.eightoeight(5, 12)
     hook(D1)
     drop_hit(s, D1, f.root(0))
     fills(s, f.k, (8, 12, 16))
     hat_roll(s, f.k, 35)
-    # groove: the vocoder sings LIFTED, the crew pushes
-    for b in (54, 62):
-        s.add('lead', b, vlift, 0.55)
+    # groove: the fans, half then all; congas, a guiro and timbales under it
+    fans(s, 54, lifted, 0.5, 'lifted', 6)
+    fans(s, 62, lifted, 1.0, 'lifted', 6)
     crew(s, 58, 'louder', ('crew_a',))
+    latin(s, 13, 4, 0.8)
+    timbales(s, 16)
     chant(s, 66.5, 'kay_so')
     # break: the chords held, strings, her laughing at the altitude
     f.bed(17, 4, g=0.45)
@@ -287,7 +373,7 @@ def lifted():
     up_build(B2)
     f.roll(88, 10)
     her(s, 98, T.clip('her_03_altitude.3'), 1.0, verb=0.2)
-    f.build(23, lambda b: chant(s, b, 'lifted', lift, 1.2))
+    f.build(23, lambda b: fans(s, b, lifted, 0.5, 'lifted', 5, cheer=False))
     # drop 2 and the escalation
     f.drums(25, 8)
     f.drums(33, 4, double=True)
@@ -297,10 +383,11 @@ def lifted():
     drop_hit(s, D2, f.root(0))
     drop_hit(s, ESC, f.root(0), impact=False)
     f.stabs(33, 4)
-    for b in (ESC + 2, ESC + 6, ESC + 10, ESC + 14):
-        chant(s, b, 'lifted', lift, 1.15)
-        s.add('lead', b, vlift, 0.6)
+    for j, b in enumerate((ESC + 2, ESC + 6, ESC + 10, ESC + 14)):
+        fans(s, b, lifted, (0.5, 1.0)[j % 2], 'lifted', 7 + j % 2)
     crew(s, ESC + 12, 'thirty_thousand', ('crew_b',))
+    latin(s, 33, 4, 0.7, congas=False)
+    timbales(s, 36)
     f.claps(ESC + 8, OUT)
     fills(s, f.k, (28, 32))
     hat_roll(s, f.k, 115)
@@ -309,83 +396,116 @@ def lifted():
     return s, dict(FIRE, levels=dict(FIRE['levels'], music=-20.0))
 
 
-# ================================================================== 3 · Turb: West on fire, the masks drop, East on fire
-def turb():
-    s = song(0.08)
-    f = Fire(s, [('D2', ['D4', 'F4', 'A4']), ('Bb1', ['D4', 'F4', 'Bb4']), ('G1', ['D4', 'G4', 'Bb4']), ('A1', ['C#4', 'E4', 'A4'])])
-    kb = h.kit('boombap')
-    s.add('amb', 0, h.cabin(D2 * s.beat), 0.6)
-    s.add('amb', D2, gb.crackle(int((BARS * 4 - D2 + 8) * s.beat * SR)), 1.0)
-    prog = [[N('D3'), N('F3'), N('A3'), N('C4')], [N('Bb2'), N('D3'), N('F3'), N('A3')], [N('G2'), N('Bb2'), N('D3'), N('F3')],
-            [N('A2'), N('C#3'), N('E3'), N('G3')]]
-    for bar in range(0, 25):                                   # the West half: Rhodes
-        keys(s, bar * 4, prog[bar % 4], 1.5, 0.55)
-        keys(s, bar * 4 + 2.5, prog[bar % 4], 1.0, 0.4)
-    riff = [(0, 'D5', .5), (0.5, 'A4', .5), (1, 'F4', 1), (2, 'E4', .5), (2.5, 'F4', .5), (3, 'A4', 1)]
-    for bar in range(25, 39):                                  # the East half: the piano figure
-        for b, n, d in riff:
-            pno(s, bar * 4 + b, N(n), d, 0.6, oct_=False)
-    lead = [(22.5, 'A5', .5), (23, 'C6', .5), (23.5, 'D6', 1.5), (30.5, 'F6', .5), (31, 'E6', .5), (31.5, 'D6', 1.0)]
-    solo = [(52.5, 'D6', .5), (53, 'F6', .5), (53.5, 'E6', 1), (55, 'D6', 1), (60.5, 'A5', .5), (61, 'C6', .5), (61.5, 'D6', .5),
-            (62, 'F6', 1.5), (64.5, 'E6', .5), (65, 'D6', .5), (65.5, 'C6', 1), (66.5, 'A5', 1)]
-    glide(s, lead + shift_notes(lead, 8) + solo, 0.7, cutoff=3600)
+# ================================================================== 3 · Queso: reggaeton on fire, D minor
+QMAP = [('Tag', 0), ('Build', 1), ('Drop', 5), ('Groove', 13), ('Break', 21), ('Build 2', 25), ('Drop 2', 29),
+        ('Escalation', 37), ('Outro', 41), ('Sign-off', 43)]
+CHEESES = ['Brie', 'Gouda', 'Gruy', 'Comt', 'Feta', 'Cheddar', 'Burrata', 'Halloumi', 'Stilton', 'Cotija', 'Pecorino', 'Mozzarella']
 
-    def hook(at):
+
+def queso():
+    """A love song to cheese, and the one song at 44 bars (1:51): the cheese verse gets eight bars of its own.
+    Drop 1 is reggaeton (dembow, the 3-3-2 808, the sad pluck, guiro, congas, timbales); drop 2 is the fire on
+    top of it (the stadium backbeat, the sliding 808, the choir, the horn stabs); the escalation is the roll call
+    of cheeses, three and the crowd's KAY-SO!"""
+    s = song(0.06, 44, QMAP)
+    f = Fire(s, [('D2', ['D4', 'F4', 'A4']), ('Bb1', ['D4', 'F4', 'Bb4']), ('F2', ['C4', 'F4', 'A4']), ('C2', ['C4', 'E4', 'G4'])])
+    d1, gr, br, b2, d2, esc, out = 20, 52, 84, 100, 116, 148, 164
+
+    def kay():
+        return T.crew('kay_so')
+
+    def sung(i):   # up a fourth to sit on D, then the tuned reggaeton sound
+        return s._memo(('qhook', i), lambda: h.sung(vox.shift(T.sentence('her_x11_queso.0', i), 5), 2, 'minor', 0.9))
+
+    def say(text, most=None):
+        y = T.clip(her_line(text), 0.02, 0.2)
+        return h.fit(y, most) if most and len(y) / SR > most else y
+
+    def hook(at, big=False):
         for i, b in enumerate((0, 8, 16, 24)):
-            her(s, at + b, T.sentence('her_x05_turbulence.0', i), 1.0, verb=0.12, dbl=0.4)
+            her(s, at + b, sung(i), 1.0, verb=0.2, dly=0.12, dbl=0.45, octave=0.2)
+        fans(s, at + 6, kay, 0.5, 'kayso', 0)
+        her(s, at + 13, say('¡Qué rico'), 0.9, verb=0.15)
+        if big:
+            crew(s, at + 21, 'dale', ('crew_a',), 1.05)
+        else:
+            crew(s, at + 21, 'extra_cheese', ('crew_b',))
+        fans(s, at + 30, kay, 1.0, 'kayso', 1)
 
+    # build 1: the pluck opening up, the captain, the timpani, KAY-SO stuttering, the gap, the crowd
     tag(s, 0.0)
-    s.add('fx', 8, h.alarm(11, s.beat), 0.5)
-    for bar in (1, 2, 3):
-        her(s, bar * 4, T.clip(f'her_05_turbulence.{bar}'), 1.0, verb=0.25, dly=0.2)
+    s.sweeps += [('music', 0, 18, 350, 9000, 'lp')]
+    plucks(s, f, 1, 4, 0.5)
+    her(s, 4.5, T.clip('captain_x1.folks_we_re_over_the_rockies_the_cheese_.0'), 0.85, verb=0.2)
+    latin(s, 3, 2, 0.6, congas=False)
     f.roll(12, 7)
-    f.build(3, lambda b: crew(s, b, 'hold_the_fuck_on', ('crew_a',), 1.15))
-    # drop 1 and groove: the West bounce, on the stadium kit, the 808 under it
-    f.drums(5, 12)
-    f.eightoeight(5, 12)
-    hook(D1)
-    crew(s, 26, 'shake', ('crew_a',))
-    crew(s, 42, 'shake', ('crew_a',))
-    crew(s, 50.5, 'whoa', ('crew_b',))
-    drop_hit(s, D1, f.root(0))
-    fills(s, f.k, (8, 12, 16))
-    hat_roll(s, f.k, 35)
-    crew(s, 58, 'hold_on', ('crew_a',))
-    chant(s, 66.5, 'kay_so')
-    # break: the chime, the captain, her
-    s.add('fx', BR, h.chime(), 0.6)
-    her(s, BR + 2, T.clip('design_captain_0.seatbelts_on_everyone_it_s_going_to_be_a'), 0.9, verb=0.25)
-    her(s, 80, T.clip('her_x05_turbulence.1', 0.02, 0.4), 0.85, verb=0.35, dly=0.35)
-    # build 2: brace, timpani, then the masks drop and the tape stops
-    f.drums(21, 3)
-    s.add('fx', B2, h.alarm(13, s.beat), 0.5)
-    for b in (84, 88, 92):
-        her(s, b, T.clip('her_05_turbulence.1'), 1.0, verb=0.25, dly=0.2)
-    f.roll(88, 10)
-    drums(s, f.k, 24, 1, 'x.....x.........', '....x...........', 'x.x.x.x.........')
-    s.tape_stop(98, 2)
-    crew(s, 99, 'masks_down', ('crew_b',), 1.2)
-    # drop 2: East Coast, hard: boom bap snare over the stadium kick, the 808, horns and choir
-    f.drums(25, 8)
-    f.drums(33, 4, double=True)
-    s.kit(25, 12, [(kb['snare'], '....x.......x...', 0.55, -0.1, None)])
-    f.eightoeight(25, 12)
-    f.bed(25, 12, choir=True)
-    hook(D2)
-    for b in (106, 122):
-        crew(s, b, 'shake', ('crew_a',))
-    drop_hit(s, D2, f.root(0))
-    drop_hit(s, ESC, f.root(0), impact=False)
-    f.stabs(33, 4)
-    chant(s, ESC, 'oh_shit', gain=1.1)
-    crew(s, ESC + 6, 'hold_the_fuck_on', ('crew_a',), 1.1)
-    chant(s, ESC + 12, 'kay_so')
-    f.claps(ESC + 8, OUT)
-    fills(s, f.k, (28, 32))
-    hat_roll(s, f.k, 115)
-    drums(s, kb, 37, 2, '................', '....x.......x...', 'x.x.x.x.x.x.x.x.')
-    f.finish(extra=lambda b: pno(s, b, N('D3'), 4, 0.9))
-    return s, dict(FIRE, levels=dict(FIRE['levels'], amb=-30.0))
+    stutter(s, 16, 'kay_so')
+    f.build(3, lambda b: fans(s, b, kay, 1.0, 'kayso', 2, cheer=False))
+    # drop 1: reggaeton
+    dembow(s, f, 5, 8)
+    latin(s, 5, 8)
+    tresillo(s, f, 5, 8)
+    plucks(s, f, 5, 8, 0.42)
+    f.bed(5, 8, g=0.28)
+    hook(d1)
+    drop_hit(s, d1, f.root(0))
+    for bar in (8, 12):
+        timbales(s, bar)
+    # groove: the cheese verse, a line every bar and a half
+    dembow(s, f, 13, 8, 0.9)
+    latin(s, 13, 8, 0.9)
+    tresillo(s, f, 13, 8, 0.85)
+    plucks(s, f, 13, 8, 0.38)
+    for j, (w, most) in enumerate((('Parmigiano', 3.5), ('Roquefort', None), ('Manchego', None), ('Oaxaca', None),
+                                   ('Époisses', 3.5))):
+        her(s, gr + 6 * j, say(w, most), 1.0, verb=0.1, dbl=0.3)
+    crew(s, gr + 30, 'wepa', ('crew_a',), 1.05)
+    for bar in (16, 20):
+        timbales(s, bar)
+    # break: drums out, the down: the choir and strings, the pluck, Abuela
+    f.bed(21, 4, choir=True, g=0.45)
+    plucks(s, f, 21, 4, 0.32)
+    her(s, br + 0.5, say('Abuela'), 0.95, verb=0.45, dly=0.3)
+    # build 2: her whisper about the holes, the timpani, the stutter, the gap, the crowd
+    plucks(s, f, 25, 4, 0.42)
+    latin(s, 25, 4, 0.6, congas=False)
+    her(s, b2 + 0.5, say('The holes'), 1.0, verb=0.25, dly=0.3)
+    f.roll(b2 + 8, 7)
+    stutter(s, b2 + 12, 'kay_so')
+    f.build(27, lambda b: fans(s, b, kay, 1.0, 'kayso', 3, cheer=False))
+    # drop 2: the fire on top of the reggaeton
+    dembow(s, f, 29, 8, 1.0, backbeat=0.5)
+    latin(s, 29, 8)
+    f.eightoeight(29, 8)
+    plucks(s, f, 29, 8, 0.38)
+    f.bed(29, 8, choir=True)
+    f.stabs(29, 8, 0.35)
+    hook(d2, big=True)
+    drop_hit(s, d2, f.root(0))
+    for bar in (32, 36):
+        timbales(s, bar)
+    # escalation: the roll call of cheeses, three a bar, the crowd answering louder each time
+    dembow(s, f, 37, 4, 1.05, backbeat=0.6)
+    s.kit(37, 4, [(f.k['hat'], 'xxxxxxxxxxxxxxxx', 0.28, 0.25, None, 'tops')])
+    latin(s, 37, 4)
+    f.eightoeight(37, 4)
+    f.stabs(37, 4, 0.45)
+    f.bed(37, 4, choir=True)
+    drop_hit(s, esc, f.root(0), impact=False)
+    for i, c in enumerate(CHEESES):
+        bar, j = divmod(i, 3)
+        her(s, esc + bar * 4 + j, say(c, 0.6), 1.05, verb=0.08, dbl=0.35)
+    for bar, loud in enumerate((0.5, 1.0, 0.5, 1.0)):
+        fans(s, esc + bar * 4 + 3, kay, loud, 'kayso', 4 + bar, cheer=bar == 3)
+    f.claps(esc + 8, out)
+    timbales(s, 40)
+    # outro: no kick; the pluck and the dembow snare; the last thing she says
+    drums(s, f.k, 41, 2, '................', '...x..x....x..x.', 'x.x.x.x.x.x.x.x.')
+    plucks(s, f, 41, 2, 0.5)
+    latin(s, 41, 2, 0.7)
+    her(s, out + 0.5, say('Some things'), 1.0, verb=0.5, dly=0.35)
+    f.finish(bar=43)
+    return s, dict(FIRE, levels=dict(FIRE['levels'], music=-20.0, tops=-25.0))
 
 
 # ================================================================== 4 · Red Eye Lit: chipmunk soul on fire, B-flat major
@@ -463,6 +583,8 @@ def red_eye_lit():
     drop_hit(s, ESC, f.root(0), impact=False)
     chant(s, ESC + 2, 'red_eye_lit', lit, 1.15)
     crew(s, ESC + 8.5, 'morning', ('crew_a',))
+    crew(s, ESC + 5, 'wepa', ('crew_a',))
+    timbales(s, 36)
     chant(s, ESC + 12, 'kay_so')
     f.claps(ESC + 8, OUT)
     fills(s, f.k, (28, 32))
@@ -471,6 +593,25 @@ def red_eye_lit():
     chop_at(37, 0, 0.8)
     f.finish()
     return s, dict(FIRE, levels=dict(FIRE['levels'], amb=-29.0))
+
+
+CITIES = ["L.A.", "San Diego", "San Jose", "San Francisco", "Seattle", "Portland", "Vegas", "Phoenix", "Denver", "El Paso",
+          "San Antonio", "Austin", "Houston", "Dallas", "Fort Worth", "O.K.C.",                  # the groove: the West
+          "Minneapolis", "Chicago", "New Orleans", "Memphis", "Nashville", "Indy", "Detroit", "Columbus", "Atlanta",
+          "Jacksonville", "Miami", "Charlotte", "D.C.", "Baltimore", "Philly", "Boston"]       # the escalation: the East
+
+
+def city(s, beat, i, big=False):
+    """One city on one beat, west to east as the plane flies: her, with the crowd shouting it along"""
+    name = CITIES[i]
+    hid = next(k for k, e in T.ix.items() if k.startswith('her_x12_round3.') and e['text'] == name + '!')
+
+    def snug(y):
+        return h.fit(y, 0.6) if len(y) / SR > 0.6 else y
+    her(s, beat, snug(T.clip(hid, 0.02, 0.08)), 1.05, verb=0.06, dbl=0.3)
+    takes = lambda: [snug(y) for y in [T.clip(hid, 0.02, 0.08)] + T.crew(slug(name), ('crew_a',))]
+    y, lead = s._memo(('city', i, big), lambda: h.crowd(takes(), n=10 if big else 6, seed=i, late=0.02, far=0.5, room=0.3))
+    s.vocal(beat, (y, lead), 0.75 if big else 0.55, 0.0, 0.05, processed=True)
 
 
 # ================================================================== 5 · Final Approach: the one the others are built on, E-flat major
@@ -516,10 +657,8 @@ def final_approach():
     drop_hit(s, D1, f.root(0))
     fills(s, f.k, (8, 12, 16))
     hat_roll(s, f.k, 35)
-    crew(s, 56, 'extra_cheese', ('crew_b',))
-    chant(s, 60, 'hot_as_fuck')
-    stutter(s, 63, 'hot')
-    chant(s, 66.5, 'kay_so')
+    for i in range(16):                                  # the roll call, the West: L.A. to O.K.C., one a beat
+        city(s, GR + i, i)
     # break: the choir and strings, the horns held, her in the big room
     f.bed(17, 4, choir=True, g=0.5)
     for bar in (17, 19):
@@ -544,21 +683,21 @@ def final_approach():
     hook(D2)
     drop_hit(s, D2, f.root(0))
     drop_hit(s, ESC, f.root(0), impact=False)
-    crew(s, ESC + 2, 'hot', ALL, 1.15)
-    chant(s, ESC + 6, 'hot_as_fuck', gain=1.1)
-    stutter(s, ESC + 10, 'hot')
-    chant(s, ESC + 12, 'kay_so')
+    for i in range(16):                                  # the roll call, the East: Minneapolis to Boston
+        city(s, ESC + i, 16 + i, big=True)
     f.claps(ESC + 8, OUT)
     fills(s, f.k, (28, 32))
     hat_roll(s, f.k, 115)
     # outro: the riff and claps, no kick
     drums(s, f.k, 37, 2, '................', '....x.......x...', 'x.x.x.x.x.x.x.x.', clap='....x.......x...')
     riff(37, 2, 0.75)
+    her(s, OUT, T.sentence('her_x08_final_approach.0', 3), 1.0, verb=0.2, dbl=0.45)   # and New York: the landing
+    fans(s, OUT + 5, lambda: T.crew('new_york', ('crew_a',)), 1.0, 'newyork', 0)
     f.finish()
     return s, FIRE
 
 
-SONGS = {1: ('01 Wheels Up', wheels_up), 2: ('02 Lifted', lifted), 3: ('03 Turb', turb), 4: ('04 Red Eye Lit', red_eye_lit),
+SONGS = {1: ('01 Wheels Up', wheels_up), 2: ('02 Lifted', lifted), 3: ('03 Queso', queso), 4: ('04 Red Eye Lit', red_eye_lit),
          5: ('05 Final Approach', final_approach)}
 
 if __name__ == '__main__':

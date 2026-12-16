@@ -4,8 +4,8 @@ usage: python3 sheet.py [vocals.json] > LYRICS.md
 
 Checks (from the pre-generation gate): no real artist or label names anywhere, no slurs ever, profanity only
 on an album marked explicit (each such line keeps its clean version for radio edits), every
-voice used is defined, every line has a take count. Credits are estimated at one per character per take
-(eleven_v3), tags included, since ElevenLabs bills the text it is sent.
+voice used is defined, every line has a take count. Credits are estimated per character per take, tags
+included, since ElevenLabs bills the text it is sent: one for eleven_v3 and eleven_v4, half for eleven_v4_turbo.
 """
 import json, re, sys
 
@@ -13,6 +13,7 @@ BLOCKED = ['dre', 'tupac', '2pac', 'pac', 'jay-z', 'jay z', 'hov', 'jigga', 'sno
            'roc-a-fella', 'aftermath', 'makaveli', 'thug life', 'westside', 'brooklyn', 'compton', 'marcy']
 PROFANITY = ['fuck', 'fucking', 'motherfucker', 'motherfuckers', 'shit', 'damn', 'hell', 'ass']
 SLURS = ['nigga', 'nigger', 'bitch', 'bitches', 'hoe', 'hoes', 'whore', 'slut', 'faggot', 'fag', 'retard']
+RATE = {'eleven_v4_turbo': 0.5}
 PARTS = {'tag': 'Producer tag', 'hook': 'Hook', 'talkbox': 'Talkbox', 'build': 'Build', 'drop': 'Drop',
          'adlib': 'Ad-lib', 'bars': 'Bars', 'skit': 'Skit'}
 
@@ -23,7 +24,7 @@ def words(text):
 
 def main(path):
     d = json.load(open(path))
-    problems, total, by_part, counts = [], 0, {}, {'explicit': 0}
+    problems, total, by_part, counts, by_round = [], 0, {}, {'explicit': 0}, {}
     out = [f"# {d['album']}: lyric sheet\n",
            "Everything ElevenLabs will voice, by track. Tags in [brackets] set the delivery; "
            "they are not sung. Credits: one per character per take.\n"]
@@ -33,8 +34,10 @@ def main(path):
         ln = {'part': 'tag', **ln}
         if ln['voice'] not in d['voices']:
             problems.append(f"{n}: unknown voice {ln['voice']}")
-        cost = len(ln['text']) * ln['takes'] + len('[sings] ' + ln['text']) * ln.get('sing', 0)
+        rate = RATE.get(ln.get('model'), 1.0)
+        cost = round((len(ln['text']) * ln['takes'] + len('[sings] ' + ln['text']) * ln.get('sing', 0)) * rate)
         total += cost
+        by_round[ln.get('round', 1)] = by_round.get(ln.get('round', 1), 0) + cost
         by_part[ln['part']] = by_part.get(ln['part'], 0) + cost
         w = words(ln['text'])
         for b in BLOCKED:
@@ -71,13 +74,16 @@ def main(path):
     for p, c in sorted(by_part.items(), key=lambda kv: -kv[1]):
         out.append(f"| {PARTS[p]} | {c:,} |")
     out.append(f"| **All takes** | **{total:,}** |\n")
+    for r in sorted(by_round):
+        if r > 1:
+            out.append(f"Round {r} on its own: **{by_round[r]:,}** credits.\n")
     out.append(f"With a 25% allowance for retakes: about **{round(total * 1.25, -2):,.0f}** credits.\n")
     out.append("## Checks\n")
     out.append("- " + ("\n- ".join(problems) if problems else
                        f"No real artist or label names, no slurs, every voice defined. {counts['explicit']} explicit "
                        "lines, each with its clean version."))
     print('\n'.join(out))
-    print(f"credits {total}, with retakes {round(total * 1.25)}; problems {len(problems)}", file=sys.stderr)
+    print(f"credits {total}, with retakes {round(total * 1.25)}; by round {by_round}; problems {len(problems)}", file=sys.stderr)
 
 
 if __name__ == '__main__':

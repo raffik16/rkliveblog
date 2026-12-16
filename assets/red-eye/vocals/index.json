@@ -1,5 +1,81 @@
 [
  {
+  "id": "captain_x1.folks_we_re_over_the_rockies_the_cheese_.0",
+  "voice": "captain",
+  "file": "captain_x1.mp3",
+  "text": "Folks, we're over the Rockies. The cheese cart is coming through the cabin.",
+  "delivery": "calm",
+  "t0": 0.16,
+  "t1": 4.8,
+  "words": [
+   {
+    "w": "Folks",
+    "t0": 0.16,
+    "t1": 0.64
+   },
+   {
+    "w": "we're",
+    "t0": 0.96,
+    "t1": 1.12
+   },
+   {
+    "w": "over",
+    "t0": 1.24,
+    "t1": 1.36
+   },
+   {
+    "w": "the",
+    "t0": 1.4,
+    "t1": 1.44
+   },
+   {
+    "w": "Rockies",
+    "t0": 1.52,
+    "t1": 2.08
+   },
+   {
+    "w": "The",
+    "t0": 2.48,
+    "t1": 2.56
+   },
+   {
+    "w": "cheese",
+    "t0": 2.64,
+    "t1": 2.88
+   },
+   {
+    "w": "cart",
+    "t0": 2.96,
+    "t1": 3.2
+   },
+   {
+    "w": "is",
+    "t0": 3.28,
+    "t1": 3.44
+   },
+   {
+    "w": "coming",
+    "t0": 3.52,
+    "t1": 3.76
+   },
+   {
+    "w": "through",
+    "t0": 3.84,
+    "t1": 3.92
+   },
+   {
+    "w": "the",
+    "t0": 4.0,
+    "t1": 4.08
+   },
+   {
+    "w": "cabin",
+    "t0": 4.213,
+    "t1": 4.48
+   }
+  ]
+ },
+ {
   "id": "crew_a_x.say_cheese_motherfuckers.0",
   "voice": "crew_a",
   "file": "crew_a_x.mp3",
@@ -648,6 +724,626 @@
     "w": "impact",
     "t0": 12.56,
     "t1": 13.12
+   }
+  ]
+ },
+ {
+  "id": "crew_a_x3.l_a.0",
+  "voice": "crew_a",
+  "file": "crew_a_x3.mp3",
+  "text": "L.A.!",
+  "delivery": "shouting",
+  "t0": 0.16,
+  "t1": 0.84,
+  "words": [
+   {
+    "w": "L",
+    "t0": 0.16,
+    "t1": 0.32
+   },
+   {
+    "w": "A",
+    "t0": 0.4,
+    "t1": 0.64
+   }
+  ]
+ },
+ {
+  "id": "crew_a_x3.san_diego.0",
+  "voice": "crew_a",
+  "file": "crew_a_x3.mp3",
+  "text": "San Diego!",
+  "delivery": "",
+  "t0": 1.04,
+  "t1": 2.12,
+  "words": [
+   {
+    "w": "San",
+    "t0": 1.04,
+    "t1": 1.2
+   },
+   {
+    "w": "Diego",
+    "t0": 1.28,
+    "t1": 1.92
+   }
+  ]
+ },
+ {
+  "id": "crew_a_x3.san_jose.0",
+  "voice": "crew_a",
+  "file": "crew_a_x3.mp3",
+  "text": "San Jose!",
+  "delivery": "",
+  "t0": 2.32,
+  "t1": 3.44,
+  "words": [
+   {
+    "w": "San",
+    "t0": 2.32,
+    "t1": 2.56
+   },
+   {
+    "w": "Jose",
+    "t0": 2.64,
+    "t1": 3.2
+   }
+  ]
+ },
+ {
+  "id": "crew_a_x3.san_francisco.0",
+  "voice": "crew_a",
+  "file": "crew_a_x3.mp3",
+  "text": "San Francisco!",
+  "delivery": "",
+  "t0": 3.68,
+  "t1": 4.8,
+  "words": [
+   {
+    "w": "San",
+    "t0": 3.68,
+    "t1": 3.84
+   },
+   {
+    "w": "Francisco",
+    "t0": 3.92,
+    "t1": 4.72
+   }
+  ]
+ },
+ {
+  "id": "crew_a_x3.seattle.0",
+  "voice": "crew_a",
+  "file": "crew_a_x3.mp3",
+  "text": "Seattle!",
+  "delivery": "",
+  "t0": 5.2,
+  "t1": 5.84,
+  "words": [
+   {
+    "w": "Seattle",
+    "t0": 5.2,
+    "t1": 5.76
+   }
+  ]
+ },
+ {
+  "id": "crew_a_x3.portland.0",
+  "voice": "crew_a",
+  "file": "crew_a_x3.mp3",
+  "text": "Portland!",
+  "delivery": "",
+  "t0": 6.24,
+  "t1": 7.08,
+  "words": [
+   {
+    "w": "Portland",
+    "t0": 6.24,
+    "t1": 6.88
+   }
+  ]
+ },
+ {
+  "id": "crew_a_x3.vegas.0",
+  "voice": "crew_a",
+  "file": "crew_a_x3.mp3",
+  "text": "Vegas!",
+  "delivery": "",
+  "t0": 7.28,
+  "t1": 8.08,
+  "words": [
+   {
+    "w": "Vegas",
+    "t0": 7.28,
+    "t1": 7.92
+   }
+  ]
+ },
+ {
+  "id": "crew_a_x3.phoenix.0",
+  "voice": "crew_a",
+  "file": "crew_a_x3.mp3",
+  "text": "Phoenix!",
+  "delivery": "",
+  "t0": 8.24,
+  "t1": 9.04,
+  "words": [
+   {
+    "w": "Phoenix",
+    "t0": 8.24,
+    "t1": 8.88
+   }
+  ]
+ },
+ {
+  "id": "crew_a_x3.denver.0",
+  "voice": "crew_a",
+  "file": "crew_a_x3.mp3",
+  "text": "Denver!",
+  "delivery": "",
+  "t0": 9.2,
+  "t1": 9.92,
+  "words": [
+   {
+    "w": "Denver",
+    "t0": 9.2,
+    "t1": 9.76
+   }
+  ]
+ },
+ {
+  "id": "crew_a_x3.el_paso.0",
+  "voice": "crew_a",
+  "file": "crew_a_x3.mp3",
+  "text": "El Paso!",
+  "delivery": "",
+  "t0": 10.08,
+  "t1": 11.08,
+  "words": [
+   {
+    "w": "El",
+    "t0": 10.08,
+    "t1": 10.16
+   },
+   {
+    "w": "Paso",
+    "t0": 10.32,
+    "t1": 10.88
+   }
+  ]
+ },
+ {
+  "id": "crew_a_x3.san_antonio.0",
+  "voice": "crew_a",
+  "file": "crew_a_x3.mp3",
+  "text": "San Antonio!",
+  "delivery": "",
+  "t0": 11.28,
+  "t1": 12.52,
+  "words": [
+   {
+    "w": "San",
+    "t0": 11.28,
+    "t1": 11.44
+   },
+   {
+    "w": "Antonio",
+    "t0": 11.52,
+    "t1": 12.32
+   }
+  ]
+ },
+ {
+  "id": "crew_a_x3.austin.0",
+  "voice": "crew_a",
+  "file": "crew_a_x3.mp3",
+  "text": "Austin!",
+  "delivery": "",
+  "t0": 12.72,
+  "t1": 13.48,
+  "words": [
+   {
+    "w": "Austin",
+    "t0": 12.72,
+    "t1": 13.28
+   }
+  ]
+ },
+ {
+  "id": "crew_a_x3.houston.0",
+  "voice": "crew_a",
+  "file": "crew_a_x3.mp3",
+  "text": "Houston!",
+  "delivery": "",
+  "t0": 13.68,
+  "t1": 14.32,
+  "words": [
+   {
+    "w": "Houston",
+    "t0": 13.68,
+    "t1": 14.24
+   }
+  ]
+ },
+ {
+  "id": "crew_a_x3.dallas.0",
+  "voice": "crew_a",
+  "file": "crew_a_x3.mp3",
+  "text": "Dallas!",
+  "delivery": "",
+  "t0": 14.64,
+  "t1": 15.4,
+  "words": [
+   {
+    "w": "Dallas",
+    "t0": 14.64,
+    "t1": 15.28
+   }
+  ]
+ },
+ {
+  "id": "crew_a_x3.fort_worth.0",
+  "voice": "crew_a",
+  "file": "crew_a_x3.mp3",
+  "text": "Fort Worth!",
+  "delivery": "",
+  "t0": 15.52,
+  "t1": 16.4,
+  "words": [
+   {
+    "w": "Fort",
+    "t0": 15.52,
+    "t1": 15.76
+   },
+   {
+    "w": "Worth",
+    "t0": 15.92,
+    "t1": 16.32
+   }
+  ]
+ },
+ {
+  "id": "crew_a_x3.o_k_c.0",
+  "voice": "crew_a",
+  "file": "crew_a_x3.mp3",
+  "text": "O.K.C.!",
+  "delivery": "",
+  "t0": 16.64,
+  "t1": 17.6,
+  "words": [
+   {
+    "w": "O",
+    "t0": 16.64,
+    "t1": 16.8
+   },
+   {
+    "w": "K",
+    "t0": 16.88,
+    "t1": 17.04
+   },
+   {
+    "w": "C",
+    "t0": 17.28,
+    "t1": 17.52
+   }
+  ]
+ },
+ {
+  "id": "crew_a_x3.minneapolis.0",
+  "voice": "crew_a",
+  "file": "crew_a_x3.mp3",
+  "text": "Minneapolis!",
+  "delivery": "",
+  "t0": 17.92,
+  "t1": 18.88,
+  "words": [
+   {
+    "w": "Minneapolis",
+    "t0": 17.92,
+    "t1": 18.8
+   }
+  ]
+ },
+ {
+  "id": "crew_a_x3.chicago.0",
+  "voice": "crew_a",
+  "file": "crew_a_x3.mp3",
+  "text": "Chicago!",
+  "delivery": "",
+  "t0": 19.12,
+  "t1": 19.84,
+  "words": [
+   {
+    "w": "Chicago",
+    "t0": 19.12,
+    "t1": 19.76
+   }
+  ]
+ },
+ {
+  "id": "crew_a_x3.new_orleans.0",
+  "voice": "crew_a",
+  "file": "crew_a_x3.mp3",
+  "text": "New Orleans!",
+  "delivery": "",
+  "t0": 20.16,
+  "t1": 21.12,
+  "words": [
+   {
+    "w": "New",
+    "t0": 20.16,
+    "t1": 20.24
+   },
+   {
+    "w": "Orleans",
+    "t0": 20.32,
+    "t1": 20.96
+   }
+  ]
+ },
+ {
+  "id": "crew_a_x3.memphis.0",
+  "voice": "crew_a",
+  "file": "crew_a_x3.mp3",
+  "text": "Memphis!",
+  "delivery": "",
+  "t0": 21.28,
+  "t1": 21.92,
+  "words": [
+   {
+    "w": "Memphis",
+    "t0": 21.28,
+    "t1": 21.84
+   }
+  ]
+ },
+ {
+  "id": "crew_a_x3.nashville.0",
+  "voice": "crew_a",
+  "file": "crew_a_x3.mp3",
+  "text": "Nashville!",
+  "delivery": "",
+  "t0": 22.24,
+  "t1": 22.96,
+  "words": [
+   {
+    "w": "Nashville",
+    "t0": 22.24,
+    "t1": 22.88
+   }
+  ]
+ },
+ {
+  "id": "crew_a_x3.indy.0",
+  "voice": "crew_a",
+  "file": "crew_a_x3.mp3",
+  "text": "Indy!",
+  "delivery": "",
+  "t0": 23.28,
+  "t1": 23.76,
+  "words": [
+   {
+    "w": "Indy",
+    "t0": 23.28,
+    "t1": 23.68
+   }
+  ]
+ },
+ {
+  "id": "crew_a_x3.detroit.0",
+  "voice": "crew_a",
+  "file": "crew_a_x3.mp3",
+  "text": "Detroit!",
+  "delivery": "",
+  "t0": 24.0,
+  "t1": 24.64,
+  "words": [
+   {
+    "w": "Detroit",
+    "t0": 24.0,
+    "t1": 24.56
+   }
+  ]
+ },
+ {
+  "id": "crew_a_x3.columbus.0",
+  "voice": "crew_a",
+  "file": "crew_a_x3.mp3",
+  "text": "Columbus!",
+  "delivery": "",
+  "t0": 24.88,
+  "t1": 25.68,
+  "words": [
+   {
+    "w": "Columbus",
+    "t0": 24.88,
+    "t1": 25.6
+   }
+  ]
+ },
+ {
+  "id": "crew_a_x3.atlanta.0",
+  "voice": "crew_a",
+  "file": "crew_a_x3.mp3",
+  "text": "Atlanta!",
+  "delivery": "",
+  "t0": 25.84,
+  "t1": 26.56,
+  "words": [
+   {
+    "w": "Atlanta",
+    "t0": 25.84,
+    "t1": 26.48
+   }
+  ]
+ },
+ {
+  "id": "crew_a_x3.jacksonville.0",
+  "voice": "crew_a",
+  "file": "crew_a_x3.mp3",
+  "text": "Jacksonville!",
+  "delivery": "",
+  "t0": 26.88,
+  "t1": 27.68,
+  "words": [
+   {
+    "w": "Jacksonville",
+    "t0": 26.88,
+    "t1": 27.6
+   }
+  ]
+ },
+ {
+  "id": "crew_a_x3.miami.0",
+  "voice": "crew_a",
+  "file": "crew_a_x3.mp3",
+  "text": "Miami!",
+  "delivery": "",
+  "t0": 27.92,
+  "t1": 28.76,
+  "words": [
+   {
+    "w": "Miami",
+    "t0": 27.92,
+    "t1": 28.56
+   }
+  ]
+ },
+ {
+  "id": "crew_a_x3.charlotte.0",
+  "voice": "crew_a",
+  "file": "crew_a_x3.mp3",
+  "text": "Charlotte!",
+  "delivery": "",
+  "t0": 28.96,
+  "t1": 29.68,
+  "words": [
+   {
+    "w": "Charlotte",
+    "t0": 28.96,
+    "t1": 29.52
+   }
+  ]
+ },
+ {
+  "id": "crew_a_x3.d_c.0",
+  "voice": "crew_a",
+  "file": "crew_a_x3.mp3",
+  "text": "D.C.!",
+  "delivery": "",
+  "t0": 29.84,
+  "t1": 30.56,
+  "words": [
+   {
+    "w": "D",
+    "t0": 29.84,
+    "t1": 30.0
+   },
+   {
+    "w": "C",
+    "t0": 30.16,
+    "t1": 30.48
+   }
+  ]
+ },
+ {
+  "id": "crew_a_x3.baltimore.0",
+  "voice": "crew_a",
+  "file": "crew_a_x3.mp3",
+  "text": "Baltimore!",
+  "delivery": "",
+  "t0": 30.88,
+  "t1": 31.68,
+  "words": [
+   {
+    "w": "Baltimore",
+    "t0": 30.88,
+    "t1": 31.52
+   }
+  ]
+ },
+ {
+  "id": "crew_a_x3.philly.0",
+  "voice": "crew_a",
+  "file": "crew_a_x3.mp3",
+  "text": "Philly!",
+  "delivery": "",
+  "t0": 31.84,
+  "t1": 32.48,
+  "words": [
+   {
+    "w": "Philly",
+    "t0": 31.84,
+    "t1": 32.32
+   }
+  ]
+ },
+ {
+  "id": "crew_a_x3.boston.0",
+  "voice": "crew_a",
+  "file": "crew_a_x3.mp3",
+  "text": "Boston!",
+  "delivery": "",
+  "t0": 32.64,
+  "t1": 33.28,
+  "words": [
+   {
+    "w": "Boston",
+    "t0": 32.64,
+    "t1": 33.2
+   }
+  ]
+ },
+ {
+  "id": "crew_a_x3.new_york.0",
+  "voice": "crew_a",
+  "file": "crew_a_x3.mp3",
+  "text": "New York!",
+  "delivery": "",
+  "t0": 33.52,
+  "t1": 34.24,
+  "words": [
+   {
+    "w": "New",
+    "t0": 33.52,
+    "t1": 33.68
+   },
+   {
+    "w": "York",
+    "t0": 33.76,
+    "t1": 34.16
+   }
+  ]
+ },
+ {
+  "id": "crew_a_x3.wepa.0",
+  "voice": "crew_a",
+  "file": "crew_a_x3.mp3",
+  "text": "\u00a1Wepa!",
+  "delivery": "shouting",
+  "t0": 34.547,
+  "t1": 35.4,
+  "words": [
+   {
+    "w": "Wepa",
+    "t0": 34.56,
+    "t1": 35.28
+   }
+  ]
+ },
+ {
+  "id": "crew_a_x3.dale.0",
+  "voice": "crew_a",
+  "file": "crew_a_x3.mp3",
+  "text": "\u00a1Dale!",
+  "delivery": "",
+  "t0": 35.52,
+  "t1": 36.48,
+  "words": [
+   {
+    "w": "Dale",
+    "t0": 35.56,
+    "t1": 36.16
    }
   ]
  },
@@ -5071,6 +5767,1400 @@
     "w": "lit",
     "t0": 2.8,
     "t1": 3.2
+   }
+  ]
+ },
+ {
+  "id": "her_x11_queso.0",
+  "voice": "her",
+  "file": "her_x11_queso.mp3",
+  "text": "Kay-so, Kay-so, aged in the dark. The longer you wait, the softer the heart. Blue in your veins and stars in your eyes. Kay-so, Kay-so, stay with me tonight.",
+  "delivery": "sings",
+  "t0": 0.08,
+  "t1": 14.16,
+  "words": [
+   {
+    "w": "Kay-so",
+    "t0": 0.08,
+    "t1": 0.88
+   },
+   {
+    "w": "Kay-so",
+    "t0": 1.2,
+    "t1": 1.84
+   },
+   {
+    "w": "aged",
+    "t0": 2.32,
+    "t1": 2.72
+   },
+   {
+    "w": "in",
+    "t0": 2.76,
+    "t1": 2.8
+   },
+   {
+    "w": "the",
+    "t0": 2.88,
+    "t1": 2.96
+   },
+   {
+    "w": "dark",
+    "t0": 3.04,
+    "t1": 3.44
+   },
+   {
+    "w": "The",
+    "t0": 4.08,
+    "t1": 4.16
+   },
+   {
+    "w": "longer",
+    "t0": 4.24,
+    "t1": 4.56
+   },
+   {
+    "w": "you",
+    "t0": 4.64,
+    "t1": 4.8
+   },
+   {
+    "w": "wait",
+    "t0": 5.0,
+    "t1": 5.2
+   },
+   {
+    "w": "the",
+    "t0": 5.52,
+    "t1": 5.68
+   },
+   {
+    "w": "softer",
+    "t0": 5.76,
+    "t1": 6.16
+   },
+   {
+    "w": "the",
+    "t0": 6.24,
+    "t1": 6.32
+   },
+   {
+    "w": "heart",
+    "t0": 6.4,
+    "t1": 6.8
+   },
+   {
+    "w": "Blue",
+    "t0": 7.44,
+    "t1": 7.68
+   },
+   {
+    "w": "in",
+    "t0": 7.76,
+    "t1": 7.84
+   },
+   {
+    "w": "your",
+    "t0": 7.92,
+    "t1": 8.0
+   },
+   {
+    "w": "veins",
+    "t0": 8.08,
+    "t1": 8.56
+   },
+   {
+    "w": "and",
+    "t0": 8.64,
+    "t1": 8.72
+   },
+   {
+    "w": "stars",
+    "t0": 8.88,
+    "t1": 9.28
+   },
+   {
+    "w": "in",
+    "t0": 9.32,
+    "t1": 9.36
+   },
+   {
+    "w": "your",
+    "t0": 9.44,
+    "t1": 9.6
+   },
+   {
+    "w": "eyes",
+    "t0": 9.68,
+    "t1": 10.16
+   },
+   {
+    "w": "Kay-so",
+    "t0": 10.72,
+    "t1": 11.36
+   },
+   {
+    "w": "Kay-so",
+    "t0": 11.68,
+    "t1": 12.24
+   },
+   {
+    "w": "stay",
+    "t0": 12.72,
+    "t1": 12.96
+   },
+   {
+    "w": "with",
+    "t0": 13.04,
+    "t1": 13.12
+   },
+   {
+    "w": "me",
+    "t0": 13.2,
+    "t1": 13.36
+   },
+   {
+    "w": "tonight",
+    "t0": 13.48,
+    "t1": 13.92
+   }
+  ]
+ },
+ {
+  "id": "her_x12_round3.0",
+  "voice": "her",
+  "file": "her_x12_round3.mp3",
+  "text": "Parmigiano, two years old, little crunchy stars.",
+  "delivery": "playful",
+  "t0": 0.272,
+  "t1": 4.2,
+  "words": [
+   {
+    "w": "Parmigiano",
+    "t0": 0.272,
+    "t1": 0.88
+   },
+   {
+    "w": "two",
+    "t0": 1.2,
+    "t1": 1.36
+   },
+   {
+    "w": "years",
+    "t0": 1.44,
+    "t1": 1.68
+   },
+   {
+    "w": "old",
+    "t0": 1.76,
+    "t1": 2.08
+   },
+   {
+    "w": "little",
+    "t0": 2.48,
+    "t1": 2.72
+   },
+   {
+    "w": "crunchy",
+    "t0": 2.88,
+    "t1": 3.28
+   },
+   {
+    "w": "stars",
+    "t0": 3.36,
+    "t1": 3.92
+   }
+  ]
+ },
+ {
+  "id": "her_x12_round3.1",
+  "voice": "her",
+  "file": "her_x12_round3.mp3",
+  "text": "Roquefort sleeps in a cave that breathes.",
+  "delivery": "",
+  "t0": 4.48,
+  "t1": 7.44,
+  "words": [
+   {
+    "w": "Roquefort",
+    "t0": 4.48,
+    "t1": 5.12
+   },
+   {
+    "w": "sleeps",
+    "t0": 5.2,
+    "t1": 5.52
+   },
+   {
+    "w": "in",
+    "t0": 5.56,
+    "t1": 5.6
+   },
+   {
+    "w": "a",
+    "t0": 5.68,
+    "t1": 5.76
+   },
+   {
+    "w": "cave",
+    "t0": 5.84,
+    "t1": 6.16
+   },
+   {
+    "w": "that",
+    "t0": 6.24,
+    "t1": 6.4
+   },
+   {
+    "w": "breathes",
+    "t0": 6.48,
+    "t1": 7.2
+   }
+  ]
+ },
+ {
+  "id": "her_x12_round3.2",
+  "voice": "her",
+  "file": "her_x12_round3.mp3",
+  "text": "Manchego wears the braid of the grass.",
+  "delivery": "",
+  "t0": 7.68,
+  "t1": 10.44,
+  "words": [
+   {
+    "w": "Manchego",
+    "t0": 7.68,
+    "t1": 8.4
+   },
+   {
+    "w": "wears",
+    "t0": 8.56,
+    "t1": 8.8
+   },
+   {
+    "w": "the",
+    "t0": 8.88,
+    "t1": 8.96
+   },
+   {
+    "w": "braid",
+    "t0": 9.04,
+    "t1": 9.36
+   },
+   {
+    "w": "of",
+    "t0": 9.4,
+    "t1": 9.44
+   },
+   {
+    "w": "the",
+    "t0": 9.52,
+    "t1": 9.6
+   },
+   {
+    "w": "grass",
+    "t0": 9.68,
+    "t1": 10.16
+   }
+  ]
+ },
+ {
+  "id": "her_x12_round3.3",
+  "voice": "her",
+  "file": "her_x12_round3.mp3",
+  "text": "Oaxaca, wound up like a ball of yarn.",
+  "delivery": "",
+  "t0": 10.72,
+  "t1": 13.76,
+  "words": [
+   {
+    "w": "Oaxaca",
+    "t0": 10.72,
+    "t1": 11.28
+   },
+   {
+    "w": "wound",
+    "t0": 11.68,
+    "t1": 12.0
+   },
+   {
+    "w": "up",
+    "t0": 12.08,
+    "t1": 12.24
+   },
+   {
+    "w": "like",
+    "t0": 12.32,
+    "t1": 12.4
+   },
+   {
+    "w": "a",
+    "t0": 12.48,
+    "t1": 12.56
+   },
+   {
+    "w": "ball",
+    "t0": 12.64,
+    "t1": 12.88
+   },
+   {
+    "w": "of",
+    "t0": 12.96,
+    "t1": 13.04
+   },
+   {
+    "w": "yarn",
+    "t0": 13.12,
+    "t1": 13.52
+   }
+  ]
+ },
+ {
+  "id": "her_x12_round3.4",
+  "voice": "her",
+  "file": "her_x12_round3.mp3",
+  "text": "\u00c9poisses stinks like hell and tastes like heaven.",
+  "delivery": "",
+  "t0": 14.0,
+  "t1": 17.6,
+  "words": [
+   {
+    "w": "poisses",
+    "t0": 14.16,
+    "t1": 14.72
+   },
+   {
+    "w": "stinks",
+    "t0": 14.8,
+    "t1": 15.2
+   },
+   {
+    "w": "like",
+    "t0": 15.28,
+    "t1": 15.44
+   },
+   {
+    "w": "hell",
+    "t0": 15.6,
+    "t1": 15.92
+   },
+   {
+    "w": "and",
+    "t0": 16.08,
+    "t1": 16.24
+   },
+   {
+    "w": "tastes",
+    "t0": 16.32,
+    "t1": 16.8
+   },
+   {
+    "w": "like",
+    "t0": 16.88,
+    "t1": 17.04
+   },
+   {
+    "w": "heaven",
+    "t0": 17.12,
+    "t1": 17.52
+   }
+  ]
+ },
+ {
+  "id": "her_x12_round3.5",
+  "voice": "her",
+  "file": "her_x12_round3.mp3",
+  "text": "Abuela cut it thin, with guava, after midnight. In Brazil they call that Romeo and Juliet.",
+  "delivery": "softly",
+  "t0": 18.08,
+  "t1": 25.24,
+  "words": [
+   {
+    "w": "Abuela",
+    "t0": 18.08,
+    "t1": 18.48
+   },
+   {
+    "w": "cut",
+    "t0": 18.56,
+    "t1": 18.72
+   },
+   {
+    "w": "it",
+    "t0": 18.8,
+    "t1": 18.88
+   },
+   {
+    "w": "thin",
+    "t0": 18.96,
+    "t1": 19.28
+   },
+   {
+    "w": "with",
+    "t0": 19.68,
+    "t1": 19.84
+   },
+   {
+    "w": "guava",
+    "t0": 19.92,
+    "t1": 20.4
+   },
+   {
+    "w": "after",
+    "t0": 20.72,
+    "t1": 20.96
+   },
+   {
+    "w": "midnight",
+    "t0": 21.04,
+    "t1": 21.6
+   },
+   {
+    "w": "In",
+    "t0": 22.16,
+    "t1": 22.24
+   },
+   {
+    "w": "Brazil",
+    "t0": 22.32,
+    "t1": 22.8
+   },
+   {
+    "w": "they",
+    "t0": 22.96,
+    "t1": 23.12
+   },
+   {
+    "w": "call",
+    "t0": 23.2,
+    "t1": 23.28
+   },
+   {
+    "w": "that",
+    "t0": 23.36,
+    "t1": 23.52
+   },
+   {
+    "w": "Romeo",
+    "t0": 23.68,
+    "t1": 24.16
+   },
+   {
+    "w": "and",
+    "t0": 24.24,
+    "t1": 24.32
+   },
+   {
+    "w": "Juliet",
+    "t0": 24.48,
+    "t1": 25.04
+   }
+  ]
+ },
+ {
+  "id": "her_x12_round3.6",
+  "voice": "her",
+  "file": "her_x12_round3.mp3",
+  "text": "The holes in the Swiss are called eyes. Without them, it's blind.",
+  "delivery": "whispers",
+  "t0": 25.52,
+  "t1": 30.24,
+  "words": [
+   {
+    "w": "The",
+    "t0": 25.52,
+    "t1": 25.6
+   },
+   {
+    "w": "holes",
+    "t0": 25.68,
+    "t1": 26.0
+   },
+   {
+    "w": "in",
+    "t0": 26.04,
+    "t1": 26.08
+   },
+   {
+    "w": "the",
+    "t0": 26.16,
+    "t1": 26.24
+   },
+   {
+    "w": "Swiss",
+    "t0": 26.32,
+    "t1": 26.72
+   },
+   {
+    "w": "are",
+    "t0": 26.8,
+    "t1": 26.88
+   },
+   {
+    "w": "called",
+    "t0": 26.96,
+    "t1": 27.2
+   },
+   {
+    "w": "eyes",
+    "t0": 27.36,
+    "t1": 27.92
+   },
+   {
+    "w": "Without",
+    "t0": 28.32,
+    "t1": 28.64
+   },
+   {
+    "w": "them",
+    "t0": 28.72,
+    "t1": 28.96
+   },
+   {
+    "w": "it's",
+    "t0": 29.28,
+    "t1": 29.44
+   },
+   {
+    "w": "blind",
+    "t0": 29.52,
+    "t1": 30.0
+   }
+  ]
+ },
+ {
+  "id": "her_x12_round3.7",
+  "voice": "her",
+  "file": "her_x12_round3.mp3",
+  "text": "Some things only get better in the dark.",
+  "delivery": "softly",
+  "t0": 30.56,
+  "t1": 33.04,
+  "words": [
+   {
+    "w": "Some",
+    "t0": 30.56,
+    "t1": 30.72
+   },
+   {
+    "w": "things",
+    "t0": 30.8,
+    "t1": 31.2
+   },
+   {
+    "w": "only",
+    "t0": 31.36,
+    "t1": 31.52
+   },
+   {
+    "w": "get",
+    "t0": 31.6,
+    "t1": 31.76
+   },
+   {
+    "w": "better",
+    "t0": 31.84,
+    "t1": 32.08
+   },
+   {
+    "w": "in",
+    "t0": 32.16,
+    "t1": 32.24
+   },
+   {
+    "w": "the",
+    "t0": 32.28,
+    "t1": 32.32
+   },
+   {
+    "w": "dark",
+    "t0": 32.4,
+    "t1": 32.8
+   }
+  ]
+ },
+ {
+  "id": "her_x12_round3.8",
+  "voice": "her",
+  "file": "her_x12_round3.mp3",
+  "text": "Brie!",
+  "delivery": "shouting",
+  "t0": 33.347,
+  "t1": 33.92,
+  "words": [
+   {
+    "w": "Brie",
+    "t0": 33.347,
+    "t1": 33.76
+   }
+  ]
+ },
+ {
+  "id": "her_x12_round3.9",
+  "voice": "her",
+  "file": "her_x12_round3.mp3",
+  "text": "Gouda!",
+  "delivery": "",
+  "t0": 34.08,
+  "t1": 34.68,
+  "words": [
+   {
+    "w": "Gouda",
+    "t0": 34.08,
+    "t1": 34.56
+   }
+  ]
+ },
+ {
+  "id": "her_x12_round3.10",
+  "voice": "her",
+  "file": "her_x12_round3.mp3",
+  "text": "Gruy\u00e8re!",
+  "delivery": "",
+  "t0": 34.8,
+  "t1": 35.56,
+  "words": [
+   {
+    "w": "Gruy",
+    "t0": 34.8,
+    "t1": 35.12
+   },
+   {
+    "w": "re",
+    "t0": 35.227,
+    "t1": 35.44
+   }
+  ]
+ },
+ {
+  "id": "her_x12_round3.11",
+  "voice": "her",
+  "file": "her_x12_round3.mp3",
+  "text": "Comt\u00e9!",
+  "delivery": "",
+  "t0": 35.68,
+  "t1": 36.4,
+  "words": [
+   {
+    "w": "Comt",
+    "t0": 35.68,
+    "t1": 36.08
+   }
+  ]
+ },
+ {
+  "id": "her_x12_round3.12",
+  "voice": "her",
+  "file": "her_x12_round3.mp3",
+  "text": "Feta!",
+  "delivery": "",
+  "t0": 36.56,
+  "t1": 37.16,
+  "words": [
+   {
+    "w": "Feta",
+    "t0": 36.56,
+    "t1": 37.04
+   }
+  ]
+ },
+ {
+  "id": "her_x12_round3.13",
+  "voice": "her",
+  "file": "her_x12_round3.mp3",
+  "text": "Cheddar!",
+  "delivery": "",
+  "t0": 37.28,
+  "t1": 37.88,
+  "words": [
+   {
+    "w": "Cheddar",
+    "t0": 37.28,
+    "t1": 37.76
+   }
+  ]
+ },
+ {
+  "id": "her_x12_round3.14",
+  "voice": "her",
+  "file": "her_x12_round3.mp3",
+  "text": "Burrata!",
+  "delivery": "",
+  "t0": 38.0,
+  "t1": 38.76,
+  "words": [
+   {
+    "w": "Burrata",
+    "t0": 38.0,
+    "t1": 38.64
+   }
+  ]
+ },
+ {
+  "id": "her_x12_round3.15",
+  "voice": "her",
+  "file": "her_x12_round3.mp3",
+  "text": "Halloumi!",
+  "delivery": "",
+  "t0": 38.88,
+  "t1": 39.64,
+  "words": [
+   {
+    "w": "Halloumi",
+    "t0": 38.88,
+    "t1": 39.52
+   }
+  ]
+ },
+ {
+  "id": "her_x12_round3.16",
+  "voice": "her",
+  "file": "her_x12_round3.mp3",
+  "text": "Stilton!",
+  "delivery": "",
+  "t0": 39.76,
+  "t1": 40.48,
+  "words": [
+   {
+    "w": "Stilton",
+    "t0": 39.76,
+    "t1": 40.4
+   }
+  ]
+ },
+ {
+  "id": "her_x12_round3.17",
+  "voice": "her",
+  "file": "her_x12_round3.mp3",
+  "text": "Cotija!",
+  "delivery": "",
+  "t0": 40.56,
+  "t1": 41.28,
+  "words": [
+   {
+    "w": "Cotija",
+    "t0": 40.56,
+    "t1": 41.2
+   }
+  ]
+ },
+ {
+  "id": "her_x12_round3.18",
+  "voice": "her",
+  "file": "her_x12_round3.mp3",
+  "text": "Pecorino!",
+  "delivery": "",
+  "t0": 41.36,
+  "t1": 42.16,
+  "words": [
+   {
+    "w": "Pecorino",
+    "t0": 41.36,
+    "t1": 42.08
+   }
+  ]
+ },
+ {
+  "id": "her_x12_round3.19",
+  "voice": "her",
+  "file": "her_x12_round3.mp3",
+  "text": "Mozzarella!",
+  "delivery": "",
+  "t0": 42.24,
+  "t1": 43.12,
+  "words": [
+   {
+    "w": "Mozzarella",
+    "t0": 42.24,
+    "t1": 43.04
+   }
+  ]
+ },
+ {
+  "id": "her_x12_round3.20",
+  "voice": "her",
+  "file": "her_x12_round3.mp3",
+  "text": "\u00a1Qu\u00e9 rico!",
+  "delivery": "excited",
+  "t0": 43.371,
+  "t1": 44.24,
+  "words": [
+   {
+    "w": "Qu",
+    "t0": 43.406,
+    "t1": 43.429
+   },
+   {
+    "w": "rico",
+    "t0": 43.52,
+    "t1": 44.08
+   }
+  ]
+ },
+ {
+  "id": "her_x12_round3.21",
+  "voice": "her",
+  "file": "her_x12_round3.mp3",
+  "text": "L.A.!",
+  "delivery": "shouting",
+  "t0": 44.6,
+  "t1": 45.2,
+  "words": [
+   {
+    "w": "L",
+    "t0": 44.6,
+    "t1": 44.64
+   },
+   {
+    "w": "A",
+    "t0": 44.8,
+    "t1": 45.04
+   }
+  ]
+ },
+ {
+  "id": "her_x12_round3.22",
+  "voice": "her",
+  "file": "her_x12_round3.mp3",
+  "text": "San Diego!",
+  "delivery": "",
+  "t0": 45.36,
+  "t1": 46.2,
+  "words": [
+   {
+    "w": "San",
+    "t0": 45.36,
+    "t1": 45.52
+   },
+   {
+    "w": "Diego",
+    "t0": 45.68,
+    "t1": 46.08
+   }
+  ]
+ },
+ {
+  "id": "her_x12_round3.23",
+  "voice": "her",
+  "file": "her_x12_round3.mp3",
+  "text": "San Jose!",
+  "delivery": "",
+  "t0": 46.32,
+  "t1": 47.16,
+  "words": [
+   {
+    "w": "San",
+    "t0": 46.32,
+    "t1": 46.48
+   },
+   {
+    "w": "Jose",
+    "t0": 46.76,
+    "t1": 47.04
+   }
+  ]
+ },
+ {
+  "id": "her_x12_round3.24",
+  "voice": "her",
+  "file": "her_x12_round3.mp3",
+  "text": "San Francisco!",
+  "delivery": "",
+  "t0": 47.28,
+  "t1": 48.32,
+  "words": [
+   {
+    "w": "San",
+    "t0": 47.28,
+    "t1": 47.36
+   },
+   {
+    "w": "Francisco",
+    "t0": 47.44,
+    "t1": 48.16
+   }
+  ]
+ },
+ {
+  "id": "her_x12_round3.25",
+  "voice": "her",
+  "file": "her_x12_round3.mp3",
+  "text": "Seattle!",
+  "delivery": "",
+  "t0": 48.48,
+  "t1": 49.08,
+  "words": [
+   {
+    "w": "Seattle",
+    "t0": 48.48,
+    "t1": 48.96
+   }
+  ]
+ },
+ {
+  "id": "her_x12_round3.26",
+  "voice": "her",
+  "file": "her_x12_round3.mp3",
+  "text": "Portland!",
+  "delivery": "",
+  "t0": 49.2,
+  "t1": 49.88,
+  "words": [
+   {
+    "w": "Portland",
+    "t0": 49.2,
+    "t1": 49.76
+   }
+  ]
+ },
+ {
+  "id": "her_x12_round3.27",
+  "voice": "her",
+  "file": "her_x12_round3.mp3",
+  "text": "Vegas!",
+  "delivery": "",
+  "t0": 50.0,
+  "t1": 50.64,
+  "words": [
+   {
+    "w": "Vegas",
+    "t0": 50.0,
+    "t1": 50.56
+   }
+  ]
+ },
+ {
+  "id": "her_x12_round3.28",
+  "voice": "her",
+  "file": "her_x12_round3.mp3",
+  "text": "Phoenix!",
+  "delivery": "",
+  "t0": 50.72,
+  "t1": 51.44,
+  "words": [
+   {
+    "w": "Phoenix",
+    "t0": 50.72,
+    "t1": 51.36
+   }
+  ]
+ },
+ {
+  "id": "her_x12_round3.29",
+  "voice": "her",
+  "file": "her_x12_round3.mp3",
+  "text": "Denver!",
+  "delivery": "",
+  "t0": 51.52,
+  "t1": 52.12,
+  "words": [
+   {
+    "w": "Denver",
+    "t0": 51.52,
+    "t1": 52.08
+   }
+  ]
+ },
+ {
+  "id": "her_x12_round3.30",
+  "voice": "her",
+  "file": "her_x12_round3.mp3",
+  "text": "El Paso!",
+  "delivery": "",
+  "t0": 52.16,
+  "t1": 52.96,
+  "words": [
+   {
+    "w": "El",
+    "t0": 52.16,
+    "t1": 52.32
+   },
+   {
+    "w": "Paso",
+    "t0": 52.4,
+    "t1": 52.88
+   }
+  ]
+ },
+ {
+  "id": "her_x12_round3.31",
+  "voice": "her",
+  "file": "her_x12_round3.mp3",
+  "text": "San Antonio!",
+  "delivery": "",
+  "t0": 53.04,
+  "t1": 53.96,
+  "words": [
+   {
+    "w": "San",
+    "t0": 53.04,
+    "t1": 53.2
+   },
+   {
+    "w": "Antonio",
+    "t0": 53.28,
+    "t1": 53.84
+   }
+  ]
+ },
+ {
+  "id": "her_x12_round3.32",
+  "voice": "her",
+  "file": "her_x12_round3.mp3",
+  "text": "Austin!",
+  "delivery": "",
+  "t0": 54.08,
+  "t1": 54.68,
+  "words": [
+   {
+    "w": "Austin",
+    "t0": 54.08,
+    "t1": 54.56
+   }
+  ]
+ },
+ {
+  "id": "her_x12_round3.33",
+  "voice": "her",
+  "file": "her_x12_round3.mp3",
+  "text": "Houston!",
+  "delivery": "",
+  "t0": 54.8,
+  "t1": 55.48,
+  "words": [
+   {
+    "w": "Houston",
+    "t0": 54.8,
+    "t1": 55.36
+   }
+  ]
+ },
+ {
+  "id": "her_x12_round3.34",
+  "voice": "her",
+  "file": "her_x12_round3.mp3",
+  "text": "Dallas!",
+  "delivery": "",
+  "t0": 55.6,
+  "t1": 56.24,
+  "words": [
+   {
+    "w": "Dallas",
+    "t0": 55.6,
+    "t1": 56.16
+   }
+  ]
+ },
+ {
+  "id": "her_x12_round3.35",
+  "voice": "her",
+  "file": "her_x12_round3.mp3",
+  "text": "Fort Worth!",
+  "delivery": "",
+  "t0": 56.32,
+  "t1": 57.12,
+  "words": [
+   {
+    "w": "Fort",
+    "t0": 56.32,
+    "t1": 56.56
+   },
+   {
+    "w": "Worth",
+    "t0": 56.64,
+    "t1": 57.04
+   }
+  ]
+ },
+ {
+  "id": "her_x12_round3.36",
+  "voice": "her",
+  "file": "her_x12_round3.mp3",
+  "text": "O.K.C.!",
+  "delivery": "",
+  "t0": 57.2,
+  "t1": 58.2,
+  "words": [
+   {
+    "w": "O",
+    "t0": 57.2,
+    "t1": 57.28
+   },
+   {
+    "w": "K",
+    "t0": 57.44,
+    "t1": 57.68
+   },
+   {
+    "w": "C",
+    "t0": 57.84,
+    "t1": 58.08
+   }
+  ]
+ },
+ {
+  "id": "her_x12_round3.37",
+  "voice": "her",
+  "file": "her_x12_round3.mp3",
+  "text": "Minneapolis!",
+  "delivery": "",
+  "t0": 58.32,
+  "t1": 59.2,
+  "words": [
+   {
+    "w": "Minneapolis",
+    "t0": 58.32,
+    "t1": 59.12
+   }
+  ]
+ },
+ {
+  "id": "her_x12_round3.38",
+  "voice": "her",
+  "file": "her_x12_round3.mp3",
+  "text": "Chicago!",
+  "delivery": "",
+  "t0": 59.28,
+  "t1": 60.04,
+  "words": [
+   {
+    "w": "Chicago",
+    "t0": 59.28,
+    "t1": 59.92
+   }
+  ]
+ },
+ {
+  "id": "her_x12_round3.39",
+  "voice": "her",
+  "file": "her_x12_round3.mp3",
+  "text": "New Orleans!",
+  "delivery": "",
+  "t0": 60.16,
+  "t1": 60.96,
+  "words": [
+   {
+    "w": "New",
+    "t0": 60.16,
+    "t1": 60.24
+   },
+   {
+    "w": "Orleans",
+    "t0": 60.32,
+    "t1": 60.88
+   }
+  ]
+ },
+ {
+  "id": "her_x12_round3.40",
+  "voice": "her",
+  "file": "her_x12_round3.mp3",
+  "text": "Memphis!",
+  "delivery": "",
+  "t0": 61.04,
+  "t1": 61.8,
+  "words": [
+   {
+    "w": "Memphis",
+    "t0": 61.04,
+    "t1": 61.68
+   }
+  ]
+ },
+ {
+  "id": "her_x12_round3.41",
+  "voice": "her",
+  "file": "her_x12_round3.mp3",
+  "text": "Nashville!",
+  "delivery": "",
+  "t0": 61.92,
+  "t1": 62.56,
+  "words": [
+   {
+    "w": "Nashville",
+    "t0": 61.92,
+    "t1": 62.48
+   }
+  ]
+ },
+ {
+  "id": "her_x12_round3.42",
+  "voice": "her",
+  "file": "her_x12_round3.mp3",
+  "text": "Indy!",
+  "delivery": "",
+  "t0": 62.64,
+  "t1": 63.12,
+  "words": [
+   {
+    "w": "Indy",
+    "t0": 62.64,
+    "t1": 63.04
+   }
+  ]
+ },
+ {
+  "id": "her_x12_round3.43",
+  "voice": "her",
+  "file": "her_x12_round3.mp3",
+  "text": "Detroit!",
+  "delivery": "",
+  "t0": 63.2,
+  "t1": 63.84,
+  "words": [
+   {
+    "w": "Detroit",
+    "t0": 63.2,
+    "t1": 63.76
+   }
+  ]
+ },
+ {
+  "id": "her_x12_round3.44",
+  "voice": "her",
+  "file": "her_x12_round3.mp3",
+  "text": "Columbus!",
+  "delivery": "",
+  "t0": 63.92,
+  "t1": 64.68,
+  "words": [
+   {
+    "w": "Columbus",
+    "t0": 63.92,
+    "t1": 64.64
+   }
+  ]
+ },
+ {
+  "id": "her_x12_round3.45",
+  "voice": "her",
+  "file": "her_x12_round3.mp3",
+  "text": "Atlanta!",
+  "delivery": "",
+  "t0": 64.72,
+  "t1": 65.48,
+  "words": [
+   {
+    "w": "Atlanta",
+    "t0": 64.72,
+    "t1": 65.36
+   }
+  ]
+ },
+ {
+  "id": "her_x12_round3.46",
+  "voice": "her",
+  "file": "her_x12_round3.mp3",
+  "text": "Jacksonville!",
+  "delivery": "",
+  "t0": 65.6,
+  "t1": 66.36,
+  "words": [
+   {
+    "w": "Jacksonville",
+    "t0": 65.6,
+    "t1": 66.32
+   }
+  ]
+ },
+ {
+  "id": "her_x12_round3.47",
+  "voice": "her",
+  "file": "her_x12_round3.mp3",
+  "text": "Miami!",
+  "delivery": "",
+  "t0": 66.4,
+  "t1": 67.08,
+  "words": [
+   {
+    "w": "Miami",
+    "t0": 66.4,
+    "t1": 66.96
+   }
+  ]
+ },
+ {
+  "id": "her_x12_round3.48",
+  "voice": "her",
+  "file": "her_x12_round3.mp3",
+  "text": "Charlotte!",
+  "delivery": "",
+  "t0": 67.2,
+  "t1": 67.8,
+  "words": [
+   {
+    "w": "Charlotte",
+    "t0": 67.2,
+    "t1": 67.68
+   }
+  ]
+ },
+ {
+  "id": "her_x12_round3.49",
+  "voice": "her",
+  "file": "her_x12_round3.mp3",
+  "text": "D.C.!",
+  "delivery": "",
+  "t0": 67.92,
+  "t1": 68.6,
+  "words": [
+   {
+    "w": "D",
+    "t0": 67.92,
+    "t1": 68.0
+   },
+   {
+    "w": "C",
+    "t0": 68.24,
+    "t1": 68.48
+   }
+  ]
+ },
+ {
+  "id": "her_x12_round3.50",
+  "voice": "her",
+  "file": "her_x12_round3.mp3",
+  "text": "Baltimore!",
+  "delivery": "",
+  "t0": 68.72,
+  "t1": 69.4,
+  "words": [
+   {
+    "w": "Baltimore",
+    "t0": 68.72,
+    "t1": 69.28
+   }
+  ]
+ },
+ {
+  "id": "her_x12_round3.51",
+  "voice": "her",
+  "file": "her_x12_round3.mp3",
+  "text": "Philly!",
+  "delivery": "",
+  "t0": 69.52,
+  "t1": 70.04,
+  "words": [
+   {
+    "w": "Philly",
+    "t0": 69.52,
+    "t1": 69.92
+   }
+  ]
+ },
+ {
+  "id": "her_x12_round3.52",
+  "voice": "her",
+  "file": "her_x12_round3.mp3",
+  "text": "Boston!",
+  "delivery": "",
+  "t0": 70.16,
+  "t1": 70.96,
+  "words": [
+   {
+    "w": "Boston",
+    "t0": 70.16,
+    "t1": 70.64
    }
   ]
  },

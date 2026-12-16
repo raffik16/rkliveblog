@@ -224,6 +224,253 @@
       "was": "Altitude"
     },
     {
+      "n": 11,
+      "title": "Queso",
+      "time": "2:40 am MT",
+      "place": "over the Rockies",
+      "style": "Reggaeton on fire: dembow under the stadium drums, timbales and güiro, a sad pluck; a love song to cheese",
+      "bpm": 98,
+      "key": "D minor",
+      "was": "Turb",
+      "lines": [
+        {
+          "part": "hook",
+          "voice": "her",
+          "takes": 1,
+          "round": 3,
+          "model": "eleven_v4",
+          "use": "The hook, sung and tuned; the crowd answers KAY-SO! after the first and last lines",
+          "text": "[sings] Kay-so, Kay-so, aged in the dark. The longer you wait, the softer the heart. Blue in your veins and stars in your eyes. Kay-so, Kay-so, stay with me tonight."
+        },
+        {
+          "part": "skit",
+          "voice": "captain",
+          "takes": 1,
+          "round": 3,
+          "model": "eleven_v4_turbo",
+          "use": "Build 1, over the timpani",
+          "text": "[calm] Folks, we're over the Rockies. The cheese cart is coming through the cabin."
+        },
+        {
+          "part": "bars",
+          "voice": "her",
+          "takes": 1,
+          "round": 3,
+          "model": "eleven_v4_turbo",
+          "split": true,
+          "use": "The groove, one cheese a bar",
+          "text": "[playful] Parmigiano, two years old, little crunchy stars. Roquefort sleeps in a cave that breathes. Manchego wears the braid of the grass. Oaxaca, wound up like a ball of yarn. Époisses stinks like hell and tastes like heaven.",
+          "clean": "[playful] Parmigiano, two years old, little crunchy stars. Roquefort sleeps in a cave that breathes. Manchego wears the braid of the grass. Oaxaca, wound up like a ball of yarn. Époisses stinks like a gym and tastes like heaven."
+        },
+        {
+          "part": "adlib",
+          "voice": "her",
+          "takes": 1,
+          "round": 3,
+          "model": "eleven_v4_turbo",
+          "use": "The break, drums out",
+          "text": "[softly] Abuela cut it thin, with guava, after midnight. In Brazil they call that Romeo and Juliet."
+        },
+        {
+          "part": "adlib",
+          "voice": "her",
+          "takes": 1,
+          "round": 3,
+          "model": "eleven_v4_turbo",
+          "use": "Build 2, close and dry",
+          "text": "[whispers] The holes in the Swiss are called eyes. Without them, it's blind."
+        },
+        {
+          "part": "adlib",
+          "voice": "her",
+          "takes": 1,
+          "round": 3,
+          "model": "eleven_v4_turbo",
+          "use": "The outro, the last thing she says",
+          "text": "[softly] Some things only get better in the dark."
+        },
+        {
+          "part": "adlib",
+          "voice": "her",
+          "takes": 1,
+          "round": 3,
+          "model": "eleven_v4_turbo",
+          "split": true,
+          "use": "The roll call: drop 2 gaps and the escalation, the crowd answering KAY-SO!",
+          "text": "[shouting] Brie! Gouda! Gruyère! Comté! Feta! Cheddar! Burrata! Halloumi! Stilton! Cotija! Pecorino! Mozzarella!"
+        },
+        {
+          "part": "adlib",
+          "voice": "her",
+          "takes": 1,
+          "round": 3,
+          "model": "eleven_v4_turbo",
+          "use": "After the hook",
+          "text": "[excited] ¡Qué rico!"
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "title": "Red Eye Lit",
+      "time": "5:20 am ET",
+      "place": "over Ohio",
+      "style": "Chipmunk soul: her line pitched up and chopped as the loop, hard drums, horns",
+      "bpm": 95,
+      "key": "B♭ major",
+      "lines": [
+        {
+          "part": "hook",
+          "voice": "her",
+          "takes": 2,
+          "use": "Sung straight, then pitched up five semitones and chopped into the loop, like a soul record sped up",
+          "text": "Red eye, red eye, I been up all fucking night. Chasing down the sunrise, holding on tight. Red eye, red eye, don't you close your eyes. We land in the morning, and the whole damn morning's mine.",
+          "sing": 1,
+          "clean": "Red eye, red eye, I been up all night. Chasing down the sunrise, holding on tight. Red eye, red eye, don't you close your eyes. We land in the morning, and the morning's mine."
+        },
+        {
+          "part": "build",
+          "voice": "crew_a",
+          "takes": 3,
+          "use": "Over the chop stuttering 'red, red, red'",
+          "text": "[shouts] Still up!"
+        },
+        {
+          "part": "drop",
+          "voice": "crew_b",
+          "takes": 3,
+          "use": "Into the drop",
+          "text": "[shouts] Up all night!"
+        },
+        {
+          "part": "adlib",
+          "voice": "crew_a",
+          "takes": 2,
+          "use": "Drop 2 downbeat",
+          "text": "[shouts] Morning!"
+        },
+        {
+          "part": "adlib",
+          "voice": "her",
+          "takes": 2,
+          "use": "After the hook",
+          "text": "[laughs] Ha!"
+        },
+        {
+          "part": "adlib",
+          "voice": "her",
+          "takes": 2,
+          "use": "Intro",
+          "text": "[confident] Still up."
+        },
+        {
+          "part": "adlib",
+          "voice": "crew_b",
+          "text": "[shouting] Up all fucking night!",
+          "takes": 2,
+          "use": "Drop, bar 6",
+          "clean": "[shouting] Up all night!"
+        }
+      ],
+      "was": "Red Eye"
+    },
+    {
+      "n": 8,
+      "title": "Final Approach",
+      "time": "6:50 am ET",
+      "place": "descending over the river",
+      "style": "Triumphant horns, stadium drums, a crowd chant, a roll call of the major US cities from L.A. to New York",
+      "bpm": 98,
+      "key": "E♭ major",
+      "lines": [
+        {
+          "part": "hook",
+          "voice": "her",
+          "takes": 2,
+          "use": "Lead, with the crew shouting HOT after each line",
+          "text": "Coming in hot! Tray tables up, seatbacks up, coming in hot! Sun on the river, give it every damn thing you got. Hello, New York, motherfucker, we're coming in hot!",
+          "clean": "Coming in hot! Tray tables up, seatbacks up, coming in hot! Sun on the river, give it everything you got. Hello, New York, we're coming in hot!"
+        },
+        {
+          "part": "hook",
+          "voice": "crew_a",
+          "takes": 3,
+          "use": "The answer, stacked",
+          "text": "[shouts] HOT!"
+        },
+        {
+          "part": "hook",
+          "voice": "crew_b",
+          "takes": 3,
+          "use": "The answer, second voice",
+          "text": "[shouts] HOT!"
+        },
+        {
+          "part": "build",
+          "voice": "captain",
+          "takes": 2,
+          "use": "Build bar 1",
+          "text": "[calm] We've begun our final approach."
+        },
+        {
+          "part": "build",
+          "voice": "crew_a",
+          "takes": 2,
+          "use": "Build bars 2-3, rising with the horns",
+          "text": "[intense] Final approach. Final approach."
+        },
+        {
+          "part": "build",
+          "voice": "her",
+          "takes": 2,
+          "use": "Cut off by the silence, then the crew's HOT is the drop",
+          "text": "[shouts] Coming in..."
+        },
+        {
+          "part": "adlib",
+          "voice": "crew_b",
+          "takes": 2,
+          "use": "Drop 2",
+          "text": "[shouts] Melt it!"
+        },
+        {
+          "part": "adlib",
+          "voice": "crew_a",
+          "takes": 2,
+          "use": "Groove gaps",
+          "text": "[excited] Tray tables!"
+        },
+        {
+          "part": "adlib",
+          "voice": "crew_a",
+          "text": "[shouting] Hot as fuck!",
+          "takes": 2,
+          "use": "Drop, after the second HOT",
+          "clean": "[shouting] Hot as hell!"
+        },
+        {
+          "part": "adlib",
+          "voice": "her",
+          "takes": 1,
+          "round": 3,
+          "model": "eleven_v4_turbo",
+          "split": true,
+          "use": "The roll call, west to east as the plane flies: the groove (first 16) and the escalation (last 16), one a beat; New York is the hook",
+          "text": "[shouting] L.A.! San Diego! San Jose! San Francisco! Seattle! Portland! Vegas! Phoenix! Denver! El Paso! San Antonio! Austin! Houston! Dallas! Fort Worth! O.K.C.! Minneapolis! Chicago! New Orleans! Memphis! Nashville! Indy! Detroit! Columbus! Atlanta! Jacksonville! Miami! Charlotte! D.C.! Baltimore! Philly! Boston!"
+        },
+        {
+          "part": "adlib",
+          "voice": "crew_a",
+          "takes": 1,
+          "round": 3,
+          "model": "eleven_v4_turbo",
+          "split": true,
+          "use": "The crowd under her roll call, and NEW YORK! after the last hook",
+          "text": "[shouting] L.A.! San Diego! San Jose! San Francisco! Seattle! Portland! Vegas! Phoenix! Denver! El Paso! San Antonio! Austin! Houston! Dallas! Fort Worth! O.K.C.! Minneapolis! Chicago! New Orleans! Memphis! Nashville! Indy! Detroit! Columbus! Atlanta! Jacksonville! Miami! Charlotte! D.C.! Baltimore! Philly! Boston! New York!"
+        }
+      ]
+    },
+    {
       "n": 5,
       "title": "Turb",
       "time": "2:40 am MT",
@@ -299,147 +546,8 @@
           "clean": "[shouting] Oh no!"
         }
       ],
-      "was": "Turbulence"
-    },
-    {
-      "n": 7,
-      "title": "Red Eye Lit",
-      "time": "5:20 am ET",
-      "place": "over Ohio",
-      "style": "Chipmunk soul: her line pitched up and chopped as the loop, hard drums, horns",
-      "bpm": 95,
-      "key": "B♭ major",
-      "lines": [
-        {
-          "part": "hook",
-          "voice": "her",
-          "takes": 2,
-          "use": "Sung straight, then pitched up five semitones and chopped into the loop, like a soul record sped up",
-          "text": "Red eye, red eye, I been up all fucking night. Chasing down the sunrise, holding on tight. Red eye, red eye, don't you close your eyes. We land in the morning, and the whole damn morning's mine.",
-          "sing": 1,
-          "clean": "Red eye, red eye, I been up all night. Chasing down the sunrise, holding on tight. Red eye, red eye, don't you close your eyes. We land in the morning, and the morning's mine."
-        },
-        {
-          "part": "build",
-          "voice": "crew_a",
-          "takes": 3,
-          "use": "Over the chop stuttering 'red, red, red'",
-          "text": "[shouts] Still up!"
-        },
-        {
-          "part": "drop",
-          "voice": "crew_b",
-          "takes": 3,
-          "use": "Into the drop",
-          "text": "[shouts] Up all night!"
-        },
-        {
-          "part": "adlib",
-          "voice": "crew_a",
-          "takes": 2,
-          "use": "Drop 2 downbeat",
-          "text": "[shouts] Morning!"
-        },
-        {
-          "part": "adlib",
-          "voice": "her",
-          "takes": 2,
-          "use": "After the hook",
-          "text": "[laughs] Ha!"
-        },
-        {
-          "part": "adlib",
-          "voice": "her",
-          "takes": 2,
-          "use": "Intro",
-          "text": "[confident] Still up."
-        },
-        {
-          "part": "adlib",
-          "voice": "crew_b",
-          "text": "[shouting] Up all fucking night!",
-          "takes": 2,
-          "use": "Drop, bar 6",
-          "clean": "[shouting] Up all night!"
-        }
-      ],
-      "was": "Red Eye"
-    },
-    {
-      "n": 8,
-      "title": "Final Approach",
-      "time": "6:50 am ET",
-      "place": "descending over the river",
-      "style": "Triumphant horns, stadium drums, a crowd chant",
-      "bpm": 98,
-      "key": "E♭ major",
-      "lines": [
-        {
-          "part": "hook",
-          "voice": "her",
-          "takes": 2,
-          "use": "Lead, with the crew shouting HOT after each line",
-          "text": "Coming in hot! Tray tables up, seatbacks up, coming in hot! Sun on the river, give it every damn thing you got. Hello, New York, motherfucker, we're coming in hot!",
-          "clean": "Coming in hot! Tray tables up, seatbacks up, coming in hot! Sun on the river, give it everything you got. Hello, New York, we're coming in hot!"
-        },
-        {
-          "part": "hook",
-          "voice": "crew_a",
-          "takes": 3,
-          "use": "The answer, stacked",
-          "text": "[shouts] HOT!"
-        },
-        {
-          "part": "hook",
-          "voice": "crew_b",
-          "takes": 3,
-          "use": "The answer, second voice",
-          "text": "[shouts] HOT!"
-        },
-        {
-          "part": "build",
-          "voice": "captain",
-          "takes": 2,
-          "use": "Build bar 1",
-          "text": "[calm] We've begun our final approach."
-        },
-        {
-          "part": "build",
-          "voice": "crew_a",
-          "takes": 2,
-          "use": "Build bars 2-3, rising with the horns",
-          "text": "[intense] Final approach. Final approach."
-        },
-        {
-          "part": "build",
-          "voice": "her",
-          "takes": 2,
-          "use": "Cut off by the silence, then the crew's HOT is the drop",
-          "text": "[shouts] Coming in..."
-        },
-        {
-          "part": "adlib",
-          "voice": "crew_b",
-          "takes": 2,
-          "use": "Drop 2",
-          "text": "[shouts] Melt it!"
-        },
-        {
-          "part": "adlib",
-          "voice": "crew_a",
-          "takes": 2,
-          "use": "Groove gaps",
-          "text": "[excited] Tray tables!"
-        },
-        {
-          "part": "adlib",
-          "voice": "crew_a",
-          "text": "[shouting] Hot as fuck!",
-          "takes": 2,
-          "use": "Drop, after the second HOT",
-          "clean": "[shouting] Hot as hell!"
-        }
-      ]
+      "was": "Turbulence",
+      "cut": true
     },
     {
       "n": 2,
@@ -780,7 +888,18 @@
       "takes": 2,
       "use": "After a punchline",
       "clean": "[shouting] Dang!"
+    },
+    {
+      "part": "adlib",
+      "voice": "crew_a",
+      "takes": 1,
+      "round": 3,
+      "model": "eleven_v4_turbo",
+      "split": true,
+      "text": "[shouting] ¡Wepa! ¡Dale!",
+      "use": "Spanish hype for the reggaeton parts, any song"
     }
   ],
-  "explicit": true
+  "explicit": true,
+  "model_note": "Round 3 on: eleven_v4 for sung hooks only; eleven_v4_turbo (half the credits per character) for shouts, skits, spoken bars and roll calls. One take each; doubles and crowds are made from the takes."
 }

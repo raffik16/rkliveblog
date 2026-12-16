@@ -30,6 +30,7 @@ Short, hard and ours, shared by every track. Stacked crew A + crew B, doubled, w
 | Ad-lib | crew_b | [shouting] Say cheese, motherfuckers!<br>*clean: [shouting] Say cheese, everybody!* | Second voice for the sign-off stack | 2 | 74 |
 | Ad-lib | crew_a | [shouting] Fuck it!<br>*clean: [shouting] Forget it!* | Before a drop | 2 | 38 |
 | Ad-lib | crew_b | [shouting] Damn!<br>*clean: [shouting] Dang!* | After a punchline | 2 | 32 |
+| Ad-lib | crew_a | [shouting] ¡Wepa! ¡Dale! | Spanish hype for the reggaeton parts, any song | 1 | 12 |
 
 ## 01 · Wheels Up
 
@@ -74,26 +75,25 @@ Short, hard and ours, shared by every track. Stacked crew A + crew B, doubled, w
 | Ad-lib | her | [laughs] Clouds! | After the hook's last line | 2 | 32 |
 | Ad-lib | crew_b | [shouting] Too fucking high!<br>*clean: [shouting] Too high!* | Drop, after 'living on the beat' | 2 | 56 |
 
-## 03 · Turb
+## 03 · Queso
 
-*2:40 am MT · over the Rockies* · Beat switch: West Coast bounce for drop 1, East Coast boom bap for drop 2 · 96 BPM · D minor
+*2:40 am MT · over the Rockies* · Reggaeton on fire: dembow under the stadium drums, timbales and güiro, a sad pluck; a love song to cheese · 98 BPM · D minor
 
-> Shake, shake, the whole damn plane rocking.  
-> Hold tight, ain't nobody stopping.  
-> Lights flicker, the masks come down.  
-> Turbulence, we don't fucking touch the ground.
+> Kay-so, Kay-so, aged in the dark.  
+> The longer you wait, the softer the heart.  
+> Blue in your veins and stars in your eyes.  
+> Kay-so, Kay-so, stay with me tonight.
 
 | Part | Voice | Line | Where it goes | Takes | Credits |
 |---|---|---|---|---|---|
-| Hook | her | Shake, shake, the whole damn plane rocking. Hold tight, ain't nobody stopping. Lights flicker, the masks come down. Turbulence, we don't fucking touch the ground.<br>*clean: Shake, shake, the whole plane rocking. Hold tight, ain't nobody stopping. Lights flicker, the masks come down. Turbulence, we don't touch the ground.* | Tense and clipped, every word on the grid | 2 | 324 |
-| Build | her | [tense] Brace. [tense] Brace. [tense] Brace. | Build 1, one per bar over an alarm tone | 2 | 88 |
-| Drop | crew_a | [shouts] Hold on! | Into drop 1 | 3 | 51 |
-| Drop | crew_b | [shouts] Masks down! | The beat switch: shout, tape stop, then the boom bap drop | 3 | 60 |
-| Ad-lib | crew_a | [shouts] Shake! | Snare hits in drop 2 | 2 | 30 |
-| Ad-lib | her | [whispers] Breathe... | Break | 2 | 42 |
-| Ad-lib | crew_b | [gasps] Whoa! | Gap before drop 2's second half | 2 | 26 |
-| Ad-lib | crew_a | [shouting] Hold the fuck on!<br>*clean: [shouting] Hold on!* | Into the drop | 2 | 56 |
-| Ad-lib | crew_b | [shouting] Oh shit!<br>*clean: [shouting] Oh no!* | The tape stop | 2 | 38 |
+| Hook | her | [sings] Kay-so, Kay-so, aged in the dark. The longer you wait, the softer the heart. Blue in your veins and stars in your eyes. Kay-so, Kay-so, stay with me tonight. | The hook, sung and tuned; the crowd answers KAY-SO! after the first and last lines | 1 | 165 |
+| Skit | captain | [calm] Folks, we're over the Rockies. The cheese cart is coming through the cabin. | Build 1, over the timpani | 1 | 41 |
+| Bars | her | [playful] Parmigiano, two years old, little crunchy stars. Roquefort sleeps in a cave that breathes. Manchego wears the braid of the grass. Oaxaca, wound up like a ball of yarn. Époisses stinks like hell and tastes like heaven.<br>*clean: [playful] Parmigiano, two years old, little crunchy stars. Roquefort sleeps in a cave that breathes. Manchego wears the braid of the grass. Oaxaca, wound up like a ball of yarn. Époisses stinks like a gym and tastes like heaven.* | The groove, one cheese a bar | 1 | 114 |
+| Ad-lib | her | [softly] Abuela cut it thin, with guava, after midnight. In Brazil they call that Romeo and Juliet. | The break, drums out | 1 | 50 |
+| Ad-lib | her | [whispers] The holes in the Swiss are called eyes. Without them, it's blind. | Build 2, close and dry | 1 | 38 |
+| Ad-lib | her | [softly] Some things only get better in the dark. | The outro, the last thing she says | 1 | 24 |
+| Ad-lib | her | [shouting] Brie! Gouda! Gruyère! Comté! Feta! Cheddar! Burrata! Halloumi! Stilton! Cotija! Pecorino! Mozzarella! | The roll call: drop 2 gaps and the escalation, the crowd answering KAY-SO! | 1 | 56 |
+| Ad-lib | her | [excited] ¡Qué rico! | After the hook | 1 | 10 |
 
 ## 04 · Red Eye Lit
 
@@ -116,7 +116,7 @@ Short, hard and ours, shared by every track. Stacked crew A + crew B, doubled, w
 
 ## 05 · Final Approach
 
-*6:50 am ET · descending over the river* · Triumphant horns, stadium drums, a crowd chant · 98 BPM · E♭ major
+*6:50 am ET · descending over the river* · Triumphant horns, stadium drums, a crowd chant, a roll call of the major US cities from L.A. to New York · 98 BPM · E♭ major
 
 > Coming in hot!  
 > Tray tables up, seatbacks up, coming in hot!  
@@ -134,21 +134,27 @@ Short, hard and ours, shared by every track. Stacked crew A + crew B, doubled, w
 | Ad-lib | crew_b | [shouts] Melt it! | Drop 2 | 2 | 34 |
 | Ad-lib | crew_a | [excited] Tray tables! | Groove gaps | 2 | 44 |
 | Ad-lib | crew_a | [shouting] Hot as fuck!<br>*clean: [shouting] Hot as hell!* | Drop, after the second HOT | 2 | 46 |
+| Ad-lib | her | [shouting] L.A.! San Diego! San Jose! San Francisco! Seattle! Portland! Vegas! Phoenix! Denver! El Paso! San Antonio! Austin! Houston! Dallas! Fort Worth! O.K.C.! Minneapolis! Chicago! New Orleans! Memphis! Nashville! Indy! Detroit! Columbus! Atlanta! Jacksonville! Miami! Charlotte! D.C.! Baltimore! Philly! Boston! | The roll call, west to east as the plane flies: the groove (first 16) and the escalation (last 16), one a beat; New York is the hook | 1 | 158 |
+| Ad-lib | crew_a | [shouting] L.A.! San Diego! San Jose! San Francisco! Seattle! Portland! Vegas! Phoenix! Denver! El Paso! San Antonio! Austin! Houston! Dallas! Fort Worth! O.K.C.! Minneapolis! Chicago! New Orleans! Memphis! Nashville! Indy! Detroit! Columbus! Atlanta! Jacksonville! Miami! Charlotte! D.C.! Baltimore! Philly! Boston! New York! | The crowd under her roll call, and NEW YORK! after the last hook | 1 | 163 |
 
 ## Budget
 
 | Part | Credits |
 |---|---|
-| Hook | 2,316 |
-| Ad-lib | 1,434 |
-| Build | 596 |
-| Drop | 234 |
+| Hook | 2,157 |
+| Ad-lib | 1,753 |
+| Build | 508 |
 | Producer tag | 188 |
+| Drop | 123 |
+| Bars | 114 |
 | Talkbox | 102 |
-| **All takes** | **4,870** |
+| Skit | 41 |
+| **All takes** | **4,986** |
 
-With a 25% allowance for retakes: about **6,100** credits.
+Round 3 on its own: **831** credits.
+
+With a 25% allowance for retakes: about **6,200** credits.
 
 ## Checks
 
-- No real artist or label names, no slurs, every voice defined. 15 explicit lines, each with its clean version.
+- No real artist or label names, no slurs, every voice defined. 13 explicit lines, each with its clean version.
