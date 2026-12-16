@@ -51,3 +51,5 @@ yarn-error.log*
 
 # Contentlayer
 .contentlayer
+# Local secrets written by `elevenlabs onboard`
+/.env
