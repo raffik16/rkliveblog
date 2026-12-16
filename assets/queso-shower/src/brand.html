@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Queso Shower identity</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* The brand sheet, the profile picture and the app icons, from the SVGs build.py writes.
+   ?dir=<build out dir>&mode=sheet|avatar|icon  (render.cjs passes window.GEO) */
+:root{--ink:#1b0d2a;--queso:#ffc53d;--queso-lt:#ffe27a;--mirror:#cdc8ea;--glow:#ff5fa2;--night:#2a0f4a;--paper:#f6f1e7;--line:#d9d2c3}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Inter,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+.sheet{width:1600px}
+h1,h2,h3{font-family:Unbounded,sans-serif;margin:0;letter-spacing:-.01em}
+h2{font-size:30px;font-weight:900;text-transform:uppercase}
+h3{font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.kicker{font:600 13px Inter;letter-spacing:.18em;text-transform:uppercase;opacity:.6}
+section{padding:72px 96px;border-top:2px solid var(--ink)}
+.row{display:flex;gap:24px}
+.lede{font-size:21px;line-height:1.5;max-width:1000px;margin:18px 0 0}
+.note{font-size:15px;line-height:1.55;opacity:.8}
+.tile{border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:28px}
+.cap{font:600 12px Inter;letter-spacing:.08em;text-transform:uppercase;opacity:.65}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:13px}
+.x{position:absolute;border:2px dashed var(--glow)}
+.bad{position:relative}
+.bad::after{content:'';position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;background:#e5383b;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Ccircle cx='15' cy='15' r='15'/%3E%3C/svg%3E")}
+.bad::before{content:'✕';position:absolute;top:12px;right:12px;width:30px;height:30px;z-index:2;color:#fff;font:700 16px/30px Inter;text-align:center}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const q = new URLSearchParams(location.search);
+const DIR = q.get('dir'), MODE = q.get('mode') || 'sheet';
+const G = window.GEO, P = G.palette, PAPER = '#f6f1e7';
+const svg = n => `file://${DIR}/svg/${n}.svg`;
+const img = (n, style = '') => `<img src="${svg(n)}" style="display:block;${style}">`;
+const root = document.getElementById('root');
+
+// WCAG contrast
+const lum = h => { const c = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255)
+  .map(v => v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
+const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)).join(' ');
+
+// the profile picture: the symbol on the night plate, centred on the ball, circle-safe
+function avatar(size) {
+  const s = G.symbol, k = 0.72 * 1000 / s.side;     // the farthest point stays inside 86% of the circle
+  const w = s.side * k * size / 1000, left = size / 2 - s.ball[0] * k * size / 1000, top = size / 2 - s.ball[1] * k * size / 1000;
+  return `<div style="position:relative;width:${size}px;height:${size}px;overflow:hidden;
+      background:radial-gradient(circle at 50% 50%, #4a1a78 0%, ${P.NIGHT} 55%, #160726 100%)">
+    <div style="position:absolute;left:${size * 0.14}px;top:${size * 0.14}px;width:${size * 0.72}px;height:${size * 0.72}px;border-radius:50%;
+      background:radial-gradient(circle, rgba(255,179,71,.45) 0%, rgba(255,95,162,.18) 45%, rgba(255,95,162,0) 70%)"></div>
+    <img src="${svg('symbol-colour')}" style="position:absolute;left:${left}px;top:${top}px;width:${w}px"></div>`;
+}
+
+if (MODE === 'avatar') root.innerHTML = `<div id="out" style="width:1000px">${avatar(1000)}</div>`;
+if (MODE === 'icon') {   // app icons: full bleed, the platform rounds the corners
+  const n = +(q.get('size') || 512);
+  root.innerHTML = `<div id="out" style="width:${n}px">${avatar(n)}</div>`;
+}
+
+if (MODE === 'sheet') {
+  const sym = G.symbol, c = G.construction, R = sym.R, [bx, by] = sym.ball;
+  const [ex, ey, er] = c.edge_circle;
+  // construction overlay, drawn in the symbol's own coordinates
+  const TILE = 520, ART = 440, pad = sym.side * (TILE / ART - 1) / 2;   // same scale as the colour tile
+  const construction = `<div class="tile" style="background:#fff;border:2px solid var(--line);width:${TILE}px;height:${TILE}px;padding:0;overflow:hidden;flex:none">
+    <svg viewBox="${-pad} ${-pad} ${sym.side + 2 * pad} ${sym.side + 2 * pad}" style="width:100%;height:100%;display:block">
+    <image href="${svg('symbol-ink')}" width="${sym.side}" height="${sym.side}" opacity=".22"/>
+    <g fill="none" stroke="${P.GLOW}" stroke-width="4">
+      <circle cx="${bx}" cy="${by}" r="${R}" stroke-dasharray="14 10"/>
+      <circle cx="${bx + ex}" cy="${by + ey}" r="${er}" stroke-dasharray="14 10" stroke="#2a9df4"/>
+      <line x1="${bx - R - 60}" y1="${by}" x2="${bx + R + 60}" y2="${by}" stroke-width="2"/>
+      <line x1="${bx}" y1="${by - R - 140}" x2="${bx}" y2="${by + R + 60}" stroke-width="2"/>
+      ${c.drips.map(([x, y]) => `<line x1="${bx + x}" y1="${by - R * 0.5}" x2="${bx + x}" y2="${by + y + 40}" stroke="#18a058" stroke-dasharray="6 6" stroke-width="3"/>`).join('')}
+      <rect x="${bx - c.shades[0]}" y="${by + c.shades[1] - 14}" width="${2 * c.shades[0]}" height="${R * 0.36}" stroke="#7a3cff" stroke-dasharray="10 8"/>
+    </g>
+    <g fill="${P.INK}" font-family="Inter" font-weight="700" font-size="34">
+      <text x="${bx + R * 0.72}" y="${by - R * 0.9}" fill="${P.GLOW}">R</text>
+      <text x="${bx - R - 50}" y="${by - R * 1.05}" fill="#2a9df4">1.52R</text>
+    </g></svg></div>`;
+  const legend = [
+    [P.GLOW, 'Ball', 'One circle, radius R. Everything else is measured from it.'],
+    ['#2a9df4', 'Queso edge', 'One circle, radius 1.52R, set 0.12R above centre, with a slow wave so it sags like something poured.'],
+    ['#18a058', 'Drips', `Six drips from one recipe: stem ${(c.drip_w / R).toFixed(3)}R wide, bead 0.62 of the stem, curved fillets where it leaves the edge. Mixed lengths; two run over the shades, none just touches them.`],
+    ['#7a3cff', 'Face', 'Brow bar and two lenses, LED eyes behind. The tile grid stays clear of the face so it reads as a face, not a cage.'],
+    [P.INK, 'Lines', `Outline ${(c.line / R).toFixed(3)}R. Inner lines ${(c.grid / R).toFixed(3)}R. Tiles every ${c.grid_step}° on a ball tilted ${c.tilt}°.`],
+  ].map(([col, t, d]) => `<div style="display:flex;gap:14px;align-items:flex-start"><span style="flex:none;width:18px;height:18px;border-radius:5px;margin-top:3px;background:${col}"></span>
+     <div><h3 style="font-size:13px">${t}</h3><div class="note" style="margin-top:4px">${d}</div></div></div>`).join('');
+
+  const versions = [
+    ['symbol-colour', PAPER, 'Colour, on light', 'symbol-colour'],
+    ['symbol-colour', P.NIGHT, 'Colour, on dark', 'symbol-colour'],
+    ['symbol-ink', '#ffffff', 'One colour: ink', 'symbol-ink'],
+    ['symbol-white', P.INK, 'One colour: white', 'symbol-white'],
+    ['symbol-queso', P.INK, 'One colour: queso', 'symbol-queso'],
+  ].map(([n, bg, t, f]) => `<div class="tile" style="background:${bg};flex:1;min-width:0;${bg === '#ffffff' || bg === PAPER ? 'border:2px solid var(--line)' : ''}">
+     ${img(n, 'width:180px')}<span class="cap" style="color:${bg === P.INK || bg === P.NIGHT ? '#fff' : P.INK}">${t}</span>
+     <span class="mono" style="opacity:.55;color:${bg === P.INK || bg === P.NIGHT ? '#fff' : P.INK}">${f}.svg</span></div>`).join('');
+
+  const sizes = [160, 96, 64, 48, 32, 24, 16].map(s => `<div style="display:flex;flex-direction:column;align-items:center;gap:10px;justify-content:flex-end">
+     ${img(s <= 48 ? 'symbol-sm-colour' : 'symbol-colour', `width:${s}px`)}<span class="mono" style="opacity:.6">${s} px</span></div>`).join('');
+
+  const scaleH = 1400 / G['lockup-horizontal'].w, X = G.cap * 0.5;
+  const scaleS = 520 / G['lockup-stacked'].w;
+  const clear = (name, w, sc) => `<div style="position:relative;display:inline-block;background:#fff;border-radius:6px">
+     ${img(name, `width:${w}px`)}
+     <div style="position:absolute;inset:0;border:2px dashed ${P.GLOW}"></div>
+     <div style="position:absolute;inset:${X * sc}px;border:1.5px solid rgba(27,13,42,.25)"></div>
+     <div style="position:absolute;left:0;top:0;width:${X * sc}px;height:${X * sc}px;background:rgba(255,95,162,.25);display:flex;align-items:center;justify-content:center;font:700 14px Inter;color:${P.GLOW}">X</div></div>`;
+
+  const swatches = [
+    ['Queso', P.QUESO, 'Primary. The cheese, the name.'],
+    ['Ink', P.INK, 'Primary. Outlines, shades, type.'],
+    ['Night', P.NIGHT, 'Backgrounds, stage, flyers.'],
+    ['Mirror', P.MIRROR, 'The ball.'],
+    ['Glow', P.GLOW, 'Accent only: the LED eyes, a highlight.'],
+    ['Queso light', P.QUESO_LT, 'Highlights inside the symbol only.'],
+  ].map(([n, h, d]) => `<div style="flex:1;border-radius:18px;overflow:hidden;border:2px solid var(--ink);background:#fff">
+     <div style="height:150px;background:${h}"></div>
+     <div style="padding:16px 18px"><h3>${n}</h3><div class="mono" style="margin-top:8px">${h.toUpperCase()}<br>RGB ${rgb(h)}</div>
+     <div class="note" style="margin-top:8px;font-size:13px">${d}</div></div></div>`).join('');
+  const pairs = [[P.QUESO, P.INK, 'Queso on ink'], [P.QUESO, P.NIGHT, 'Queso on night'], [P.INK, '#ffffff', 'Ink on white'], ['#ffffff', P.NIGHT, 'White on night'], [P.GLOW, P.INK, 'Glow on ink'], [P.INK, P.MIRROR, 'Ink on mirror']]
+    .map(([f, b, t]) => { const r = contrast(f, b); return `<div style="flex:1;border-radius:14px;padding:18px;background:${b};color:${f};border:2px solid var(--ink)">
+      <div class="cap" style="opacity:.85">${t}</div>
+      <div style="font:900 30px Unbounded;margin-top:8px">${r.toFixed(1)}:1</div><div class="cap" style="opacity:.85;margin-top:6px">${r >= 7 ? 'AAA' : r >= 4.5 ? 'AA' : 'Large text only'}</div></div>`; }).join('');
+
+  const donts = [
+    ['Stretch or squash it', `${img('lockup-stacked-colour', 'width:230px;transform:scaleX(1.45)')}`],
+    ['Recolour it', `${img('lockup-stacked-colour', 'width:200px;filter:hue-rotate(150deg) saturate(1.6)')}`],
+    ['Rotate it', `${img('lockup-stacked-colour', 'width:190px;transform:rotate(-14deg)')}`],
+    ['Add effects', `${img('lockup-stacked-colour', 'width:200px;filter:drop-shadow(8px 10px 0 #ff5fa2) drop-shadow(0 0 18px #2a9df4)')}`],
+    ['Retype the name', `<div style="text-align:center">${img('symbol-colour', 'width:110px;margin:0 auto')}<div style="font:italic 700 34px Georgia,serif;margin-top:6px">Queso Shower</div></div>`],
+    ['Put colour on a busy photo', `<div style="width:260px;height:200px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+        background:repeating-linear-gradient(35deg,#ffb347 0 14px,#5ad1ff 14px 28px,#ff5fa2 28px 42px,#8fe388 42px 56px)">${img('lockup-stacked-colour', 'width:170px')}</div>`],
+  ].map(([t, el]) => `<div class="tile bad" style="background:#fff;border:2px solid var(--line);height:300px;overflow:hidden">
+     <div style="flex:1;display:flex;align-items:center;justify-content:center">${el}</div><span class="cap">${t}</span></div>`).join('');
+
+  root.innerHTML = `<div class="sheet" id="out">
+  <header style="background:${P.NIGHT};color:#fff;padding:96px 96px 88px;position:relative;overflow:hidden">
+    <div class="kicker" style="color:${P.QUESO}">Identity guidelines · v1.0 · December 2026</div>
+    <div style="margin-top:56px">${img('lockup-horizontal-colour-dark', 'width:1300px')}</div>
+    <p class="lede" style="color:#e9e2ff">A mirror ball caught in a queso shower. The ball says dance floor. The queso says the name. The shades say DJ and keep whoever is behind them anonymous; the pink LED eyes are all you ever see.</p>
+  </header>
+
+  <section>
+    <div class="kicker">01 · Symbol</div><h2 style="margin-top:10px">Built from circles</h2>
+    <p class="lede">Every curve comes from a few circles and one drip recipe, so the mark redraws exactly at any size and every version matches. It passes the three tests a logo has to pass: it reads as a black shadow, it works in one colour, and you can sketch it from memory: ball, hanger, queso, shades.</p>
+    <div class="row" style="margin-top:44px;align-items:center;gap:44px">
+      <div class="tile" style="background:#fff;border:2px solid var(--line);width:${TILE}px;height:${TILE}px;padding:0;flex:none">${img('symbol-colour', `width:${ART}px`)}</div>
+      ${construction}
+      <div style="display:flex;flex-direction:column;gap:22px;flex:1;min-width:0">${legend}</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="kicker">02 · Versions</div><h2 style="margin-top:10px">One mark, five ways</h2>
+    <p class="lede">Colour is the default. Use a one-colour version wherever colour can't print or would fight the background: screen prints, embroidery, engraving, stamps, single-colour stickers, LED walls.</p>
+    <div class="row" style="margin-top:40px">${versions}</div>
+  </section>
+
+  <section>
+    <div class="kicker">03 · Small sizes</div><h2 style="margin-top:10px">Under 48 px, switch symbols</h2>
+    <p class="lede">At favicon and comment sizes the tile grid turns to mush, so there's a small-size symbol: no grid, no drop, three drips, heavier lines. Switch to it at 48 px and below.</p>
+    <div style="margin-top:40px;background:#fff;border:2px solid var(--line);border-radius:18px;padding:36px 44px;display:flex;gap:44px;align-items:flex-end">${sizes}
+      <div style="margin-left:auto;display:flex;gap:28px;align-items:flex-end">
+        <div class="tile" style="background:${PAPER};padding:18px">${img('symbol-sm-colour', 'width:120px')}<span class="mono">symbol-sm-colour</span></div>
+        <div class="tile" style="background:${PAPER};padding:18px">${img('symbol-sm-ink', 'width:120px')}<span class="mono">symbol-sm-ink</span></div></div></div>
+  </section>
+
+  <section>
+    <div class="kicker">04 · Wordmark</div><h2 style="margin-top:10px">The Q drips</h2>
+    <p class="lede">Unbounded Black, converted to outlines and adjusted by hand. The Q's tail is a queso drip, the same recipe as the symbol's. Unbounded Black's pointed E stem is straightened, and the spacing is opened where U meets E, so no letters touch on a lineup or at small sizes. Never retype the name in a font; always use the files.</p>
+    <div class="row" style="margin-top:40px;align-items:stretch">
+      <div class="tile" style="background:#fff;border:2px solid var(--line);flex:1.7">${img('wordmark-ink', 'width:820px')}<span class="mono" style="opacity:.55">wordmark-ink.svg</span></div>
+      <div class="tile" style="background:${P.INK};flex:1">${img('wordmark-stacked-queso', 'width:380px')}<span class="mono" style="opacity:.55;color:#fff">wordmark-stacked-queso.svg</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="kicker">05 · Lockups and space</div><h2 style="margin-top:10px">Give it room</h2>
+    <p class="lede">Keep clear space of <b>X = half the cap height</b> on every side, about the length of the Q's drip; the files already include it. For the symbol alone, keep the height of the falling drop.</p>
+    <div style="margin-top:40px">${clear('lockup-horizontal-colour', 1400, scaleH)}</div>
+    <div class="row" style="margin-top:28px;align-items:flex-start;gap:48px">
+      ${clear('lockup-stacked-colour', 520, scaleS)}
+      <div style="flex:1">
+        <h3>Minimum sizes</h3>
+        <table style="margin-top:16px;border-collapse:collapse;font-size:16px;width:100%">
+          ${[['Symbol', '64 px · 15 mm', '16 px with the small symbol'], ['Wordmark', '120 px wide · 30 mm', ''], ['Horizontal lockup', '200 px wide · 45 mm', ''], ['Stacked lockup', '110 px wide · 25 mm', '']]
+            .map(([a, b, c2]) => `<tr style="border-bottom:1.5px solid var(--line)"><td style="padding:12px 0;font-weight:700">${a}</td><td>${b}</td><td class="note">${c2}</td></tr>`).join('')}
+        </table>
+        <h3 style="margin-top:40px">Which one</h3>
+        <div class="note" style="margin-top:12px;font-size:16px">
+          <b>Horizontal</b>: headers, websites, the bottom of flyers.<br>
+          <b>Stacked</b>: square posts, posters, merch fronts.<br>
+          <b>Symbol</b>: profile pictures, stickers, the LED wall between drops, anywhere the name is already said.<br>
+          <b>Wordmark</b>: lineups, where promoters set every act as type.</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="kicker">06 · Colour</div><h2 style="margin-top:10px">Queso, ink, night</h2>
+    <p class="lede">Two primaries and a background do almost all the work. Glow is an accent: use it in small amounts.</p>
+    <div class="row" style="margin-top:40px">${swatches}</div>
+    <h3 style="margin-top:44px">Contrast (WCAG)</h3>
+    <div class="row" style="margin-top:16px">${pairs}</div>
+  </section>
+
+  <section>
+    <div class="kicker">07 · Type</div><h2 style="margin-top:10px">Loud, then plain</h2>
+    <div class="row" style="margin-top:36px;gap:40px">
+      <div style="flex:1.3;background:#fff;border:2px solid var(--line);border-radius:18px;padding:36px">
+        <div class="cap">Display · Unbounded Black · SIL Open Font License</div>
+        <div style="font:900 64px/1 Unbounded;margin-top:18px;letter-spacing:-.01em">FRIDAY<br>5:59 PM</div>
+        <div class="note" style="margin-top:16px">Headlines, set dates, release titles. Capitals, tight leading.</div></div>
+      <div style="flex:1;background:#fff;border:2px solid var(--line);border-radius:18px;padding:36px">
+        <div class="cap">Text · Inter · SIL Open Font License</div>
+        <div style="font:500 22px/1.45 Inter;margin-top:18px">Never Looked Better is out now. Seven songs set over one weekend, from Friday 5:59 pm to the rooftop at dawn.</div>
+        <div class="note" style="margin-top:16px">Captions, bios, set times, everything people read.</div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="kicker">08 · Don't</div><h2 style="margin-top:10px">Keep it as drawn</h2>
+    <div style="margin-top:36px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px">${donts}</div>
+  </section>
+
+  <section style="padding-bottom:96px">
+    <div class="kicker">09 · In use</div><h2 style="margin-top:10px">Where people meet it</h2>
+    <div class="row" style="margin-top:36px;gap:28px;align-items:stretch">
+      <div style="flex:1;background:#fff;border:2px solid var(--line);border-radius:18px;padding:32px;display:flex;gap:26px;align-items:center">
+        <div style="border-radius:50%;overflow:hidden;width:170px;height:170px;flex:none;box-shadow:0 0 0 4px #fff,0 0 0 7px ${P.GLOW}">${avatar(170)}</div>
+        <div><div style="font:700 22px Inter">quesoshower</div><div style="font:600 16px Inter;margin-top:6px">Queso Shower</div>
+          <div class="note" style="margin-top:8px">Masked DJ 🧀 dance music, made with AI tools<br>New album: Never Looked Better<br><span style="color:#2a6fdb">quesoshower.com</span></div></div></div>
+      <div style="flex:1;background:${P.NIGHT};border-radius:18px;padding:36px;color:#fff;position:relative;overflow:hidden">
+        <div class="kicker" style="color:${P.QUESO};opacity:1">Saturday · rooftop day party</div>
+        <div style="margin-top:26px">${img('wordmark-queso', `width:440px;margin-left:${-440 * G.cap * 0.5 / G.wordmark.w}px`)}</div>
+        <div style="font:900 34px/1.25 Unbounded;margin-top:10px;opacity:.95">SPECIAL GUEST<br>+ FRIENDS</div>
+        <div class="kicker" style="margin-top:22px;color:#fff;opacity:.6">2 pm till late · free before 3</div></div>
+      <div style="width:330px;background:#e9e6ef;border-radius:18px;display:flex;align-items:center;justify-content:center">
+        <div style="filter:drop-shadow(0 0 0 #fff) drop-shadow(0 6px 10px rgba(0,0,0,.25))">
+          <img src="${svg('symbol-colour')}" style="width:230px;display:block;filter:drop-shadow(5px 0 0 #fff) drop-shadow(-5px 0 0 #fff) drop-shadow(0 5px 0 #fff) drop-shadow(0 -5px 0 #fff)"></div></div>
+    </div>
+  </section>
+  </div>`;
+}
+
+Promise.all([document.fonts.ready, ...[...document.images].map(i => i.complete ? 1 : new Promise(r => { i.onload = i.onerror = r; }))])
+  .then(() => document.body.dataset.ready = 1);
+</script>
+</body>
+</html>

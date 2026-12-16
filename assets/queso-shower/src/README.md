@@ -1,26 +1,38 @@
-# Queso Shower mascot and logo
+# Queso Shower identity
 
-A mirror ball in shades with queso poured over the top, dripping off it: the
-Queso Shower. Everything is drawn in code in `mascot.html`, so it renders the
-same every time (the random tile shades use a fixed seed).
+A mirror ball caught in a queso shower, in shades, with a QUESO SHOWER
+wordmark whose Q drips. Everything is built in code from circles, rectangles
+and one drip recipe, so it redraws exactly and every version matches.
 
-| Query | What |
+| File | What it does |
 |---|---|
-| `?kind=mark` | the mascot alone, transparent |
-| `?kind=avatar&bg=dark` | profile picture: night background, circle-safe |
-| `?kind=lockup` | mascot over the QUESO SHOWER wordmark (Unbounded 900, SIL Open Font License) |
-| `&bg=dark` | adds the night background and confetti |
-| `&face=a` | a softer face with eyes instead of shades |
+| `build.py` | Builds every logo file as clean vector paths (no strokes, masks or live text) with true boolean geometry. Writes `svg/*.svg` and `geometry.json`. |
+| `brand.html` | The identity guide, the profile picture and the app icons, drawn from those SVGs. `?dir=<build dir>&mode=sheet\|avatar\|icon&size=` |
+| `render.cjs` | Renders the deliverable: PNGs of every SVG, the profile picture JPG, app icons, favicons and the guide as a PDF. |
 
-Colours: queso `#ffc53d` (light `#ffe27a`, deep `#ff9f1c`), ink `#1b0d2a`,
-night `#2a0f4a`, pink `#ff5fa2`.
-
-## Render
+## Build
 
 ```sh
-node render.cjs <outdir>        # mascot.png (3000), mascot.svg, profile-picture.png (2000), logo.png (3000x3750), logo-dark.png
-ffmpeg -i <outdir>/profile-picture.png -q:v 2 "Profile picture.jpg"
-ffmpeg -i <outdir>/logo-dark.png -q:v 2 "Logo on dark.jpg"
+pip install fonttools uharfbuzz skia-pathops
+# Unbounded variable font (SIL Open Font License), from github.com/google/fonts, ofl/unbounded
+python3 build.py "Unbounded[wght].ttf" out
+node render.cjs out "Queso Shower identity"
 ```
 
-The wordmark font loads from Google Fonts, so rendering the lockup needs the network.
+The guide loads Unbounded and Inter from Google Fonts, so rendering it needs
+the network.
+
+## The files
+
+- `symbol-*`: the mark, in `colour`, `ink`, `white` and `queso` (one colour).
+- `symbol-sm-*`: the mark redrawn for 48 px and below: no grid, no drop, three
+  drips, heavier lines.
+- `wordmark-*`, `wordmark-stacked-*`: the name in outlined Unbounded Black.
+  The E stem is straightened, U–E is opened up and the Q's tail is a drip.
+- `lockup-horizontal-*`, `lockup-stacked-*`: symbol and name, in colour (for
+  light), `colour-dark` (for night), `ink` and `white`.
+
+Every file includes clear space of half the cap height on each side.
+
+Colours: queso `#ffc53d`, ink `#1b0d2a`, night `#2a0f4a`, mirror `#cdc8ea`,
+glow `#ff5fa2` (accent), queso light `#ffe27a` (inside the symbol only).
