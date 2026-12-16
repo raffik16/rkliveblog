@@ -14,6 +14,7 @@ in 30 seconds (`TIKTOK.md`). Both files have the order, captions and settings.
 | `posts.html` | The Instagram slides (1080 × 1440), the reel cover, a grid preview and the TikTok photo slides (1080 × 1920). |
 | `render.cjs` | Renders the Instagram set: JPGs, the grid preview, and the reel's frames muxed with its audio into an H.264/AAC MP4. |
 | `tiktok.cjs` | Renders the TikTok set the same way. |
+| `mux.cjs` | Muxes frames and audio into the MP4s, measuring the decoded true peak and re-encoding with just enough headroom that AAC never takes it over -1 dBTP. |
 
 ## Build
 

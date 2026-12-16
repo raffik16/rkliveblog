@@ -5,12 +5,12 @@ Three posts. TikTok shows the newest first, so the profile reads
 
 | # | Post | When | Files |
 |---|---|---|---|
-| 1 | **Bite Size**: video, 15 s | 2 days before the album | `1 Bite Size (post first)/Bite Size.mp4` |
+| 1 | **Bite Size**: video, 17 s | 2 days before the album | `1 Bite Size (post first)/Bite Size.mp4` |
 | 2 | **Hello**: photo post, 3 slides, with the Bite Size sound | the day before | `2 Who's behind the shades (post second)/1-3.jpg` |
 | 3 | **The album in 30 seconds**: every hook, Friday 5:59 pm to Saturday 6:10 am | release day, **Friday 5:59 pm**, once the album is public on SoundCloud | `3 The album in 30 seconds (post third)/Never Looked Better in 30 seconds.mp4` |
 
-Bite Size goes first because posting it creates your sound, and the hello
-photos use that sound.
+Bite Size opens the launch: it's the strongest first impression, and posting
+it creates your sound, which the hello photos then use.
 
 Everything is laid out for TikTok's screen: the words sit clear of the tabs at
 the top, the buttons on the right and the caption at the bottom. The files are
@@ -46,13 +46,13 @@ clean (no watermark), so you can post the same videos to Instagram too.
 ```
 love never looked better… with— 🧀
 
-Bite Size, track 5 of Never Looked Better. Voices: elevenlabs.io · made with AI tools
+I'm Queso Shower, a masked DJ making dance music with AI tools. Bite Size is track 5 of my first album, Never Looked Better, out Friday 5:59 pm. Voices: elevenlabs.io
 
 #dubstep #bassmusic #newmusic #maskeddj #edm
 ```
 
-- **Cover:** *Select cover*, then slide to the frame where **YOU.** fills the
-  screen, at about 10 seconds.
+- **Cover:** *Select cover*, then slide to the frame where **YOU.** sits on
+  the pink lights, at about 9.5 seconds.
 - **Sound:** once it's posted, TikTok calls the sound "original sound -
   quesoshower". If it lets you rename it, call it
   `Bite Size (vocals: elevenlabs.io)`.

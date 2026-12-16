@@ -3,7 +3,7 @@
 // usage: python3 reel_audio.py ... <reel dir>; python3 medley_audio.py <release dir> <medley dir>   (first)
 //        node tiktok.cjs <identity build dir> <album art PNG dir> <reel dir> <medley dir> <out dir>
 const { chromium } = require('playwright');
-const { execFileSync } = require('child_process');
+const mux = require('./mux.cjs');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
@@ -50,11 +50,8 @@ const dir = (...p) => { const d = path.join(out, ...p); fs.mkdirSync(d, { recurs
       await page.screenshot({ path: path.join(frames, String(i).padStart(4, '0') + '.jpg'), type: 'jpeg', quality: 95 });
     }
     await page.close();
-    execFileSync('ffmpeg', ['-v', 'error', '-y', '-framerate', String(data.fps), '-i', path.join(frames, '%04d.jpg'),
-      '-i', wav, '-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-pix_fmt', 'yuv420p', '-profile:v', 'high',
-      '-level', '4.2', '-r', String(data.fps), '-c:a', 'aac', '-b:a', '256k', '-ar', '48000',
-      '-movflags', '+faststart', '-shortest', file]);
-    console.log(path.basename(file), n, 'frames');
+    const m = mux(path.join(frames, '%04d.jpg'), data.fps, wav, file);
+    console.log(path.basename(file), n, 'frames, audio', m.gain.toFixed(1), 'dB, true peak', m.peak, 'dBTP');
   }
   await video(url('reel.html', { dir: build, layout: 'tiktok' }), reel, path.join(reelDir, 'reel.wav'),
     path.join(dir('1 Bite Size (post first)'), 'Bite Size.mp4'));

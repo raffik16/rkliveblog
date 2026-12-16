@@ -13,6 +13,14 @@ html,body{margin:0;background:#000}
 #stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Unbounded,sans-serif}
 #bg{position:absolute;inset:0;background:radial-gradient(ellipse 90% 60% at 50% 36%, #4a1a78 0%, #2a0f4a 55%, #12051f 100%)}
 #flash{position:absolute;left:0;right:0;top:0;height:0;background:#ffc53d}
+/* rave mode, from the drop to the end card: colour wipes every half bar, beams, a halo on the ball */
+#rave,#wipe,#beams,#vig{position:absolute;inset:0;opacity:0}
+#wipe{opacity:1}
+.beam{position:absolute;top:-60px;width:240px;height:2600px;margin-left:-120px;transform-origin:50% 0;mix-blend-mode:screen;
+  clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);
+  -webkit-mask:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.55) 55%,transparent 92%)}
+#halo{position:absolute;border-radius:50%;mix-blend-mode:screen;opacity:0;
+  background:radial-gradient(circle,rgba(255,236,190,.75) 0%,rgba(255,200,120,.35) 32%,transparent 66%)}
 .fleck{position:absolute;border-radius:22%}
 #string{position:absolute;width:12px;margin-left:-6px;top:0;background:#12061f}
 #ball{position:absolute;transform-origin:50% 0}
@@ -26,15 +34,18 @@ html,body{margin:0;background:#000}
 </head>
 <body>
 <div id="stage">
-  <div id="bg"></div><div id="flecks"></div><div id="flash"></div>
+  <div id="bg"></div>
+  <div id="rave"><div id="wipe"></div></div><div id="beams"></div>
+  <div id="vig" style="background:radial-gradient(ellipse 85% 62% at 50% 40%,transparent 45%,rgba(12,3,24,.62) 100%)"></div>
+  <div id="halo"></div><div id="flecks"></div><div id="flash"></div>
   <div id="kicker">SAT · 2:00 AM</div>
   <div id="lyrics"></div>
-  <div id="you" class="line" style="top:1110px;font-size:250px;height:260px;opacity:0;color:#ffc53d">YOU.</div>
+  <div id="you" class="line" style="top:1110px;font-size:250px;height:260px;opacity:0;color:#ffc53d;-webkit-text-stroke:18px #1b0d2a;paint-order:stroke fill">YOU.</div>
   <div id="you2" class="line" style="top:1110px;font-size:250px;height:260px;opacity:0;color:#1b0d2a">YOU.</div>
   <div id="string"></div><img id="ball">
   <img id="drip">
   <div id="endcard"><img id="word" style="width:900px;display:block;margin:0 auto">
-    <div class="k">NEW ALBUM · NEVER LOOKED BETTER</div><div class="k" style="color:#ffc53d;opacity:1;margin-top:16px;font-size:42px">LINK IN BIO</div></div>
+    <div class="k">NEW ALBUM · NEVER LOOKED BETTER</div><div class="k" id="cta" style="color:#ffc53d;opacity:1;margin-top:16px;font-size:42px">LINK IN BIO</div></div>
 </div>
 <script>
 const q = new URLSearchParams(location.search), DIR = q.get('dir');
@@ -91,6 +102,23 @@ function fit() {
 
 const sym = G.symbol, side = sym.side, [bx, by] = sym.ball, R = sym.R;
 
+// rave mode: the lights the club turns on for the drop. A colour wipes across every half bar (well under
+// three changes a second, and a moving edge rather than a full-frame flash), beams sweep from the rig,
+// a halo sits behind the ball. Lights go down to night for the end card.
+const RAVE = [['#ff8cc0', '#ff5fa2', '#6e0e40'], ['#9b6bff', '#5b21d1', '#18053f'],
+              ['#ffe27a', '#ffc53d', '#9a5a06'], ['#6f8bff', '#2a3fd0', '#090d45']];
+const sky = c => `radial-gradient(ellipse 80% 58% at 50% 38%, ${c[0]} 0%, ${c[1]} 48%, ${c[2]} 100%)`;
+const BEAMS = [[150, -18, 0.9, 0, '#ffffff'], [330, 8, 1.3, 1.7, '#ff9fcb'], [750, -8, 1.1, 3.1, '#ffe9a8'], [930, 20, 0.8, 4.4, '#d8d2ff']];
+$('beams').innerHTML = BEAMS.map(([x], i) => `<div class="beam" id="b${i}" style="left:${x}px"></div>`).join('');
+BEAMS.forEach(([, , , , c], i) => { $('b' + i).style.background = `linear-gradient(to right, transparent, ${c}, transparent)`; });
+function wipeShape(dir, p) {        // the region the new colour has covered, its edge on a slant
+  const S_ = 360, x = lerp(-S_, 1080 + S_, p), y = lerp(-S_, 1920 + S_, p);
+  return [`polygon(0 0,${x + S_}px 0,${x - S_}px 1920px,0 1920px)`,
+          `polygon(1080px 0,${1080 - x - S_}px 0,${1080 - x + S_}px 1920px,1080px 1920px)`,
+          `polygon(0 0,1080px 0,1080px ${y - S_}px,0 ${y + S_}px)`,
+          `polygon(0 1920px,1080px 1920px,1080px ${1920 - y - S_}px,0 ${1920 - y + S_}px)`][dir % 4];
+}
+
 window.frame = t => {
   const drop = t - S.drop, beatInDrop = drop / B;
   const kick = env('kick', t), snare = env('snare', t), level = env('level', t);
@@ -128,7 +156,7 @@ window.frame = t => {
   let speed = 22, bright = 0.45 + 0.5 * level;
   if (t >= S.cut) { speed = 60; bright = 0.6 + 0.4 * level; }
   if (t >= S.with_ && drop < 0) bright = lerp(0.6, 0.08, (t - S.with_) / 0.5);
-  if (drop >= 0) { speed = 150; bright = 0.75 + 0.25 * level; }
+  if (drop >= 0) { speed = 150; bright = 0.85 + 0.15 * level; }
   const travel = t < S.cut ? t * 22 : t < S.drop ? S.cut * 22 + (t - S.cut) * 60 : S.cut * 22 + (S.drop - S.cut) * 60 + drop * 150;
   flecks.forEach((f, i) => {
     const el = $('f' + i), x = ((f.x + travel * f.depth) % 1180 + 1180) % 1180 - 50;
@@ -143,6 +171,26 @@ window.frame = t => {
   $('flash').style.height = curtain + 'px';
   const flash = drop >= 0 && curtain > 1240 - UP ? 1 : 0;                   // is YOU. under the queso?
   $('bg').style.filter = drop < 0 && t >= S.with_ ? `brightness(${lerp(1, 0.55, (t - S.with_) / 0.6)})` : 'none';
+
+  // rave mode
+  const END0 = S.drop + 12 * B;
+  const lights = drop < 0 ? 0 : 1 - ease((t - END0) / 0.45);
+  $('rave').style.opacity = lights; $('vig').style.opacity = lights;
+  if (drop >= 0) {
+    const hb = Math.floor(drop / (2 * B)), p = ease((drop - hb * 2 * B) / 0.24);
+    $('rave').style.background = sky(RAVE[Math.max(hb - 1, 0) % RAVE.length]);
+    const w_ = $('wipe'); w_.style.background = sky(RAVE[hb % RAVE.length]); w_.style.clipPath = hb === 0 ? 'none' : wipeShape(hb, p);
+  }
+  const beamOn = drop < 0 ? 0 : clamp((drop - 0.3) / 0.3) * lights;
+  $('beams').style.opacity = beamOn;
+  BEAMS.forEach(([, base, sp, ph], i) => {
+    const b_ = $('b' + i);
+    b_.style.transform = `rotate(${base + 24 * Math.sin(t * sp + ph)}deg)`;
+    b_.style.opacity = 0.32 + 0.4 * kick;
+  });
+  const halo = $('halo'), hr = r * 2.3 * (1 + 0.08 * kick);
+  Object.assign(halo.style, { width: 2 * hr + 'px', height: 2 * hr + 'px', left: 540 - hr + sx + 'px', top: cy - hr + sy + 'px',
+    opacity: beamOn * (0.55 + 0.35 * kick) });
 
   // the drip edge comes down with the drop
   const drip = $('drip');
@@ -177,6 +225,7 @@ window.frame = t => {
   const e = (t - S.drop - 12 * B) / 0.35;
   $('endcard').style.opacity = clamp(e);
   $('endcard').style.transform = `translateY(${lerp(40, 0, ease(e))}px)`;
+  $('cta').style.transform = `scale(${1 + 0.05 * kick * clamp(e)})`;
 };
 
 Promise.all([document.fonts.ready, ...[...document.images].map(i => i.complete ? 1 : new Promise(r => { i.onload = i.onerror = r; }))])

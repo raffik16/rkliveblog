@@ -3,8 +3,9 @@
 The edit, on Bite Size's own bar grid (140 BPM, 16-beat blocks, the song starts 50 ms into the file):
   0.00 s  break: "Falling in love on the weekend."          block 8, beats 4-12
   3.58 s  hard cut on the bar line into build 2: the "Lo-" stutter, "love never looked better... with-"
-  8.72 s  drop 2 finishes the line, four bars                 block 12
- 15.58 s  end, on the next downbeat, so the reel loops on a bar line
+  8.72 s  drop 2 finishes the line                           block 12
+ 13.86 s  the last bar of the phrase: the end card comes up, and stays up for one more bar
+ 17.29 s  end, on the next downbeat, so the reel loops on a bar line
 
 Writes <out>/reel.wav (24-bit) and <out>/reel.json: the section times, every word's time (from the
 speech-to-text timings of the takes) and, per video frame, the kick, snare and level envelopes.
@@ -29,7 +30,7 @@ def at(block, beat):
 
 
 A0, A1 = at(8, 4) - PRE, at(8, 12)            # song times of segment A
-B0, B1 = at(11, 4), at(13, 0)                 # and segment B
+B0, B1 = at(11, 4), at(13, 4)                 # and segment B: five bars of drop, the last under the end card
 CUT = A1 - A0                                 # reel time of the cut
 END = CUT + (B1 - B0)
 

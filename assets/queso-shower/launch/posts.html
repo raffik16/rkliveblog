@@ -57,7 +57,7 @@ const TRACKS = [
 ];
 
 const posts = {
-  // 1 · Hello. The grid tile asks the question the whole act runs on.
+  // 2 · Hello. The grid tile asks the question the whole act runs on.
   'intro-1': () => `<div class="post night">${flecks(46, 1080, 1440, 260)}${drip(-640)}
     ${ball(540, 640, 250, 'symbol-colour', true)}
     <div class="c u" style="top:1040px;font-size:96px;color:${P.QUESO}">Who's behind<br>the shades?</div>
@@ -111,7 +111,7 @@ const posts = {
     <div class="c" style="top:1230px;font:600 34px Inter;opacity:.85">Friday 5:59 pm → Saturday 6:10 am</div>
     <div class="c" style="top:1320px"><span style="display:inline-block;background:${P.QUESO};color:${P.INK};border-radius:999px;padding:26px 50px;font:900 34px Unbounded;letter-spacing:.02em">FOLLOW FOR THE DROP</span></div></div>`,
 
-  // 2 · The reel's cover. The grid shows its middle 3:4.
+  // 1 · The reel's cover: the reel opens the launch. The grid shows its middle 3:4.
   'reel-cover': () => `<div class="post queso" style="height:1920px">
     <div class="c k" style="top:330px">Bite Size · Sat 2:00 am</div>
     ${ball(540, 800, 300, 'symbol-colour')}
@@ -130,7 +130,7 @@ const posts = {
         <b>Queso Shower | Masked DJ</b><br><span style="color:#777">DJ</span><br>
         Masked DJ 🧀 dance music made with AI tools<br>Album: Never Looked Better ↓<br>Bookings: DM<br>
         <span style="color:#00376b;font-weight:600">soundcloud.com/quesoshower</span></div>
-      <div style="display:flex;gap:6px">${tile('album-1.png')}${tile('reel-cover.png', true)}${tile('intro-1.png')}</div></div>`;
+      <div style="display:flex;gap:6px">${tile('album-1.png')}${tile('intro-1.png')}${tile('reel-cover.png', true)}</div></div>`;
   },
 };
 

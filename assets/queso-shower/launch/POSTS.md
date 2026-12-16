@@ -1,13 +1,14 @@
 # Queso Shower: Instagram launch
 
-Three posts make the first row of the grid. Instagram shows the newest post
-first, so post them in this order and the row reads **Album · Reel · Hello**
-(see `Grid preview.png`).
+Three posts make the first row of the grid. The reel opens the launch: it's
+the strongest first impression, and reels are what reach people who don't
+follow you yet. Instagram shows the newest post first, so the row reads
+**Album · Hello · Reel** (see `Grid preview.png`).
 
 | # | Post | When | Files |
 |---|---|---|---|
-| 1 | **Hello**: carousel, 3 slides | 2 days before the album | `1 Hello (post first)/1-3.jpg` |
-| 2 | **Reel**: Bite Size, 15 s | the day before | `2 Reel (post second)/Bite Size reel.mp4` and `Reel cover.jpg` |
+| 1 | **Reel**: Bite Size, 17 s | 2 days before the album | `1 Reel (post first)/Bite Size reel.mp4` and `Reel cover.jpg` |
+| 2 | **Hello**: carousel, 3 slides | the day before | `2 Hello (post second)/1-3.jpg` |
 | 3 | **Album**: carousel, 3 slides | release day, **Friday 5:59 pm**, the minute the album goes public on SoundCloud | `3 Album (post third)/1-3.jpg` |
 
 Post the album only once it's public on SoundCloud: it says "out now".
@@ -18,35 +19,15 @@ offers 4:5, that's fine: nothing important sits near the top or bottom edges.
 
 ---
 
-## 1 · Hello
-
-**Caption**
-```
-Who's behind the shades? Doesn't matter. The shades stay on. 🧀
-
-Queso Shower is a masked DJ making dance music with AI tools. First album, Never Looked Better: one weekend in seven songs, Friday 5:59 pm to Saturday 6:10 am.
-
-Follow for the drop.
-
-#dancemusic #newmusic #dj #edm #discoball
-```
-
-**Alt text** (Advanced settings, Accessibility)
-```
-A cartoon mirror ball in sunglasses with melted cheese dripping over it, hanging under a band of dripping queso. Text: Who's behind the shades?
-```
-
-No AI label is needed: the slides are cartoons and there's no audio.
-
-## 2 · Reel
+## 1 · Reel
 
 **Caption**
 ```
 Love never looked better… with— 🧀
 
-Bite Size, track 5 of Never Looked Better. Sat 2:00 am, the heaviest hour of the night.
+I'm Queso Shower, a masked DJ making dance music with AI tools. This is Bite Size, track 5 of my first album, Never Looked Better: Sat 2:00 am, the heaviest hour of the night. Out Friday 5:59 pm.
 
-Voices: elevenlabs.io · made with AI tools
+Voices: elevenlabs.io
 
 #dubstep #bassmusic #edm #newmusic #dancemusic
 ```
@@ -65,8 +46,28 @@ Voices: elevenlabs.io · made with AI tools
 
 **Alt text**
 ```
-Animated mirror ball in sunglasses, covered in dripping cheese, swinging over a dance floor. The lyrics appear word by word: Falling in love on the weekend. Love never looked better with. On the drop the screen floods with cheese and the word You fills the frame.
+Animated mirror ball in sunglasses, covered in dripping cheese, swinging over a dance floor. The lyrics appear word by word: Falling in love on the weekend. Love never looked better with. On the drop the screen floods with cheese, the word You fills the frame, and coloured lights sweep the room. It ends on the name Queso Shower and Link in bio.
 ```
+
+## 2 · Hello
+
+**Caption**
+```
+Who's behind the shades? Doesn't matter. The shades stay on. 🧀
+
+Queso Shower is a masked DJ making dance music with AI tools. First album, Never Looked Better: one weekend in seven songs, Friday 5:59 pm to Saturday 6:10 am.
+
+Follow for the drop.
+
+#dancemusic #newmusic #dj #edm #discoball
+```
+
+**Alt text** (Advanced settings, Accessibility)
+```
+A cartoon mirror ball in sunglasses with melted cheese dripping over it, hanging under a band of dripping queso. Text: Who's behind the shades?
+```
+
+No AI label is needed: the slides are cartoons and there's no audio.
 
 ## 3 · Album
 

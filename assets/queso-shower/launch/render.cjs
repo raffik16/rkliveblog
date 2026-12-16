@@ -2,7 +2,7 @@
 // usage: python3 reel_audio.py ... <reel dir>        (first: the reel's audio and timing)
 //        node render.cjs <identity build dir> <album art PNG dir> <reel dir> <out dir>
 const { chromium } = require('playwright');
-const { execFileSync } = require('child_process');
+const mux = require('./mux.cjs');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
@@ -12,7 +12,7 @@ const geo = JSON.parse(fs.readFileSync(path.join(build, 'geometry.json'), 'utf8'
 const reel = JSON.parse(fs.readFileSync(path.join(reelDir, 'reel.json'), 'utf8'));
 const url = (page, q) => 'file://' + path.join(__dirname, page) + '?' + new URLSearchParams(q);
 const dir = (...p) => { const d = path.join(out, ...p); fs.mkdirSync(d, { recursive: true }); return d; };
-const HELLO = '1 Hello (post first)', REEL = '2 Reel (post second)', ALBUM = '3 Album (post third)';
+const REEL = '1 Reel (post first)', HELLO = '2 Hello (post second)', ALBUM = '3 Album (post third)';
 
 (async () => {
   const browser = await chromium.launch();
@@ -58,10 +58,7 @@ const HELLO = '1 Hello (post first)', REEL = '2 Reel (post second)', ALBUM = '3 
   }
   await page.close();
   await browser.close();
-  execFileSync('ffmpeg', ['-v', 'error', '-y', '-framerate', String(reel.fps), '-i', path.join(frames, '%04d.jpg'),
-    '-i', path.join(reelDir, 'reel.wav'), '-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-pix_fmt', 'yuv420p',
-    '-profile:v', 'high', '-level', '4.2', '-r', String(reel.fps), '-c:a', 'aac', '-b:a', '256k', '-ar', '48000',
-    '-movflags', '+faststart', '-shortest', path.join(dir(REEL), 'Bite Size reel.mp4')]);
+  const m = mux(path.join(frames, '%04d.jpg'), reel.fps, path.join(reelDir, 'reel.wav'), path.join(dir(REEL), 'Bite Size reel.mp4'));
   fs.rmSync(work, { recursive: true, force: true });
-  console.log(`${n} frames;`, errs.length ? 'ERRORS ' + errs.join(' | ') : 'no page errors');
+  console.log(`${n} frames, audio ${m.gain.toFixed(1)} dB, true peak ${m.peak} dBTP;`, errs.length ? 'ERRORS ' + errs.join(' | ') : 'no page errors');
 })();
