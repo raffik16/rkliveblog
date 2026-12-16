@@ -1,0 +1,21 @@
+{
+ "voice_description": "Perfect audio quality. An American woman in her forties, an airline captain speaking over the cabin intercom. Calm, dry, warm, unhurried and quietly funny; a low, steady, reassuring voice with clear diction and natural pauses.",
+ "text": "Flight attendants, prepare for takeoff.\n\nWe've begun our final approach.\n\nSeatbelts on, everyone. It's going to be a good night.",
+ "previews": [
+  {
+   "preview": 0,
+   "generated_voice_id": "y7hOUkSyAdC4Gsz5Qkj5",
+   "seconds": 8.51775
+  },
+  {
+   "preview": 1,
+   "generated_voice_id": "UKX6d2JV6tXPC8QfEgPH",
+   "seconds": 9.719375
+  },
+  {
+   "preview": 2,
+   "generated_voice_id": "rqEXF5zIeq3geuKuRvWh",
+   "seconds": 9.327541666666667
+  }
+ ]
+}

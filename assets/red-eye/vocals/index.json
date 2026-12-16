@@ -1,0 +1,3430 @@
+[
+ {
+  "id": "her_00_tag.0",
+  "voice": "her",
+  "file": "her_00_tag.mp3",
+  "text": "Kay-so... Shower.",
+  "delivery": "whispers",
+  "t0": 0.14,
+  "t1": 2.08,
+  "words": [
+   {
+    "w": "Kay-so",
+    "t0": 0.14,
+    "t1": 0.72
+   },
+   {
+    "w": "Shower",
+    "t0": 0.96,
+    "t1": 1.98
+   }
+  ]
+ },
+ {
+  "id": "her_00_tag.1",
+  "voice": "her",
+  "file": "her_00_tag.mp3",
+  "text": "Kay-so... Shower.",
+  "delivery": "whispers",
+  "t0": 2.88,
+  "t1": 4.96,
+  "words": [
+   {
+    "w": "Kay-so",
+    "t0": 2.88,
+    "t1": 3.52
+   },
+   {
+    "w": "Shower",
+    "t0": 4.24,
+    "t1": 4.72
+   }
+  ]
+ },
+ {
+  "id": "her_00_tag.2",
+  "voice": "her",
+  "file": "her_00_tag.mp3",
+  "text": "Kay-so Shower.",
+  "delivery": "softly, close",
+  "t0": 5.6,
+  "t1": 6.88,
+  "words": [
+   {
+    "w": "Kay-so",
+    "t0": 5.6,
+    "t1": 6.0
+   },
+   {
+    "w": "Shower",
+    "t0": 6.08,
+    "t1": 6.56
+   }
+  ]
+ },
+ {
+  "id": "her_01_wheels_up.0",
+  "voice": "her",
+  "file": "her_01_wheels_up.mp3",
+  "text": "Top down to the runway, palm trees waving bye. Wheels up at midnight, we're leaving on the red eye. L.A. in the rear view, burning like a flare. Wheels up, wheels up, catch me in the air.",
+  "delivery": "smooth, confident",
+  "t0": 0.08,
+  "t1": 13.2,
+  "words": [
+   {
+    "w": "Top",
+    "t0": 0.08,
+    "t1": 0.32
+   },
+   {
+    "w": "down",
+    "t0": 0.4,
+    "t1": 0.56
+   },
+   {
+    "w": "to",
+    "t0": 0.64,
+    "t1": 0.72
+   },
+   {
+    "w": "the",
+    "t0": 0.76,
+    "t1": 0.8
+   },
+   {
+    "w": "runway",
+    "t0": 0.88,
+    "t1": 1.36
+   },
+   {
+    "w": "palm",
+    "t0": 1.68,
+    "t1": 1.92
+   },
+   {
+    "w": "trees",
+    "t0": 2.0,
+    "t1": 2.32
+   },
+   {
+    "w": "waving",
+    "t0": 2.4,
+    "t1": 2.72
+   },
+   {
+    "w": "bye",
+    "t0": 2.8,
+    "t1": 3.2
+   },
+   {
+    "w": "Wheels",
+    "t0": 3.76,
+    "t1": 4.0
+   },
+   {
+    "w": "up",
+    "t0": 4.08,
+    "t1": 4.16
+   },
+   {
+    "w": "at",
+    "t0": 4.2,
+    "t1": 4.24
+   },
+   {
+    "w": "midnight",
+    "t0": 4.32,
+    "t1": 4.8
+   },
+   {
+    "w": "we're",
+    "t0": 5.04,
+    "t1": 5.28
+   },
+   {
+    "w": "leaving",
+    "t0": 5.32,
+    "t1": 5.6
+   },
+   {
+    "w": "on",
+    "t0": 5.68,
+    "t1": 5.76
+   },
+   {
+    "w": "the",
+    "t0": 5.8,
+    "t1": 5.84
+   },
+   {
+    "w": "red",
+    "t0": 5.92,
+    "t1": 6.08
+   },
+   {
+    "w": "eye",
+    "t0": 6.16,
+    "t1": 6.4
+   },
+   {
+    "w": "L",
+    "t0": 7.04,
+    "t1": 7.12
+   },
+   {
+    "w": "A",
+    "t0": 7.2,
+    "t1": 7.28
+   },
+   {
+    "w": "in",
+    "t0": 7.32,
+    "t1": 7.36
+   },
+   {
+    "w": "the",
+    "t0": 7.44,
+    "t1": 7.52
+   },
+   {
+    "w": "rear",
+    "t0": 7.6,
+    "t1": 7.76
+   },
+   {
+    "w": "view",
+    "t0": 7.84,
+    "t1": 8.08
+   },
+   {
+    "w": "burning",
+    "t0": 8.48,
+    "t1": 8.8
+   },
+   {
+    "w": "like",
+    "t0": 8.88,
+    "t1": 8.96
+   },
+   {
+    "w": "a",
+    "t0": 9.04,
+    "t1": 9.12
+   },
+   {
+    "w": "flare",
+    "t0": 9.36,
+    "t1": 9.6
+   },
+   {
+    "w": "Wheels",
+    "t0": 10.16,
+    "t1": 10.4
+   },
+   {
+    "w": "up",
+    "t0": 10.48,
+    "t1": 10.72
+   },
+   {
+    "w": "wheels",
+    "t0": 10.96,
+    "t1": 11.28
+   },
+   {
+    "w": "up",
+    "t0": 11.36,
+    "t1": 11.6
+   },
+   {
+    "w": "catch",
+    "t0": 11.92,
+    "t1": 12.16
+   },
+   {
+    "w": "me",
+    "t0": 12.24,
+    "t1": 12.32
+   },
+   {
+    "w": "in",
+    "t0": 12.4,
+    "t1": 12.48
+   },
+   {
+    "w": "the",
+    "t0": 12.52,
+    "t1": 12.56
+   },
+   {
+    "w": "air",
+    "t0": 12.72,
+    "t1": 12.96
+   }
+  ]
+ },
+ {
+  "id": "her_01_wheels_up.1",
+  "voice": "her",
+  "file": "her_01_wheels_up.mp3",
+  "text": "Top down to the runway, palm trees waving bye. Wheels up at midnight, we're leaving on the red eye.",
+  "delivery": "sings",
+  "t0": 13.52,
+  "t1": 20.2,
+  "words": [
+   {
+    "w": "Top",
+    "t0": 13.52,
+    "t1": 13.76
+   },
+   {
+    "w": "down",
+    "t0": 13.84,
+    "t1": 14.08
+   },
+   {
+    "w": "to",
+    "t0": 14.12,
+    "t1": 14.16
+   },
+   {
+    "w": "the",
+    "t0": 14.24,
+    "t1": 14.32
+   },
+   {
+    "w": "runway",
+    "t0": 14.4,
+    "t1": 15.12
+   },
+   {
+    "w": "palm",
+    "t0": 15.2,
+    "t1": 15.52
+   },
+   {
+    "w": "trees",
+    "t0": 15.68,
+    "t1": 15.84
+   },
+   {
+    "w": "waving",
+    "t0": 15.92,
+    "t1": 16.24
+   },
+   {
+    "w": "bye",
+    "t0": 16.32,
+    "t1": 17.12
+   },
+   {
+    "w": "Wheels",
+    "t0": 17.2,
+    "t1": 17.44
+   },
+   {
+    "w": "up",
+    "t0": 17.52,
+    "t1": 17.6
+   },
+   {
+    "w": "at",
+    "t0": 17.68,
+    "t1": 17.76
+   },
+   {
+    "w": "midnight",
+    "t0": 17.88,
+    "t1": 18.4
+   },
+   {
+    "w": "we're",
+    "t0": 18.48,
+    "t1": 18.72
+   },
+   {
+    "w": "leaving",
+    "t0": 18.76,
+    "t1": 19.04
+   },
+   {
+    "w": "on",
+    "t0": 19.12,
+    "t1": 19.2
+   },
+   {
+    "w": "the",
+    "t0": 19.24,
+    "t1": 19.28
+   },
+   {
+    "w": "red",
+    "t0": 19.36,
+    "t1": 19.52
+   },
+   {
+    "w": "eye",
+    "t0": 19.6,
+    "t1": 19.84
+   }
+  ]
+ },
+ {
+  "id": "her_01_wheels_up.2",
+  "voice": "her",
+  "file": "her_01_wheels_up.mp3",
+  "text": "Wheels... up. Wheels... up. Catch me... in the air.",
+  "delivery": "",
+  "t0": 20.56,
+  "t1": 26.56,
+  "words": [
+   {
+    "w": "Wheels",
+    "t0": 20.56,
+    "t1": 21.12
+   },
+   {
+    "w": "up",
+    "t0": 21.68,
+    "t1": 21.84
+   },
+   {
+    "w": "Wheels",
+    "t0": 22.56,
+    "t1": 23.12
+   },
+   {
+    "w": "up",
+    "t0": 23.6,
+    "t1": 23.84
+   },
+   {
+    "w": "Catch",
+    "t0": 24.64,
+    "t1": 24.8
+   },
+   {
+    "w": "me",
+    "t0": 24.88,
+    "t1": 25.04
+   },
+   {
+    "w": "in",
+    "t0": 25.52,
+    "t1": 25.6
+   },
+   {
+    "w": "the",
+    "t0": 25.68,
+    "t1": 25.76
+   },
+   {
+    "w": "air",
+    "t0": 25.92,
+    "t1": 26.08
+   }
+  ]
+ },
+ {
+  "id": "her_01_wheels_up.3",
+  "voice": "her",
+  "file": "her_01_wheels_up.mp3",
+  "text": "Gate fifty-four.",
+  "delivery": "confident",
+  "t0": 26.64,
+  "t1": 28.08,
+  "words": [
+   {
+    "w": "Gate",
+    "t0": 26.64,
+    "t1": 26.8
+   },
+   {
+    "w": "fifty-four",
+    "t0": 26.96,
+    "t1": 27.6
+   }
+  ]
+ },
+ {
+  "id": "her_01_wheels_up.4",
+  "voice": "her",
+  "file": "her_01_wheels_up.mp3",
+  "text": "Midnight...",
+  "delivery": "whispers",
+  "t0": 28.16,
+  "t1": 29.04,
+  "words": [
+   {
+    "w": "Midnight",
+    "t0": 28.16,
+    "t1": 28.8
+   }
+  ]
+ },
+ {
+  "id": "her_02_map_of_lights.0",
+  "voice": "her",
+  "file": "her_02_map_of_lights.mp3",
+  "text": "Window seat, the city's just a map of lights. A million little windows, every one a life. From up here I see it, everything I chase. Getting smaller in the dark, still lighting up the place.",
+  "delivery": "cool, low",
+  "t0": 0.16,
+  "t1": 14.4,
+  "words": [
+   {
+    "w": "Window",
+    "t0": 0.16,
+    "t1": 0.48
+   },
+   {
+    "w": "seat",
+    "t0": 0.64,
+    "t1": 0.96
+   },
+   {
+    "w": "the",
+    "t0": 1.52,
+    "t1": 1.6
+   },
+   {
+    "w": "city's",
+    "t0": 1.68,
+    "t1": 2.08
+   },
+   {
+    "w": "just",
+    "t0": 2.16,
+    "t1": 2.32
+   },
+   {
+    "w": "a",
+    "t0": 2.4,
+    "t1": 2.48
+   },
+   {
+    "w": "map",
+    "t0": 2.6,
+    "t1": 2.72
+   },
+   {
+    "w": "of",
+    "t0": 2.8,
+    "t1": 2.88
+   },
+   {
+    "w": "lights",
+    "t0": 2.96,
+    "t1": 3.44
+   },
+   {
+    "w": "A",
+    "t0": 4.0,
+    "t1": 4.08
+   },
+   {
+    "w": "million",
+    "t0": 4.16,
+    "t1": 4.48
+   },
+   {
+    "w": "little",
+    "t0": 4.56,
+    "t1": 4.72
+   },
+   {
+    "w": "windows",
+    "t0": 4.8,
+    "t1": 5.44
+   },
+   {
+    "w": "every",
+    "t0": 5.84,
+    "t1": 6.08
+   },
+   {
+    "w": "one",
+    "t0": 6.16,
+    "t1": 6.24
+   },
+   {
+    "w": "a",
+    "t0": 6.32,
+    "t1": 6.4
+   },
+   {
+    "w": "life",
+    "t0": 6.64,
+    "t1": 6.88
+   },
+   {
+    "w": "From",
+    "t0": 7.52,
+    "t1": 7.6
+   },
+   {
+    "w": "up",
+    "t0": 7.68,
+    "t1": 7.76
+   },
+   {
+    "w": "here",
+    "t0": 7.84,
+    "t1": 8.0
+   },
+   {
+    "w": "I",
+    "t0": 8.16,
+    "t1": 8.2
+   },
+   {
+    "w": "see",
+    "t0": 8.24,
+    "t1": 8.4
+   },
+   {
+    "w": "it",
+    "t0": 8.52,
+    "t1": 8.64
+   },
+   {
+    "w": "everything",
+    "t0": 9.12,
+    "t1": 9.6
+   },
+   {
+    "w": "I",
+    "t0": 9.76,
+    "t1": 9.813
+   },
+   {
+    "w": "chase",
+    "t0": 9.867,
+    "t1": 10.24
+   },
+   {
+    "w": "Getting",
+    "t0": 10.8,
+    "t1": 10.96
+   },
+   {
+    "w": "smaller",
+    "t0": 11.04,
+    "t1": 11.44
+   },
+   {
+    "w": "in",
+    "t0": 11.48,
+    "t1": 11.52
+   },
+   {
+    "w": "the",
+    "t0": 11.6,
+    "t1": 11.68
+   },
+   {
+    "w": "dark",
+    "t0": 11.76,
+    "t1": 12.16
+   },
+   {
+    "w": "still",
+    "t0": 12.56,
+    "t1": 12.8
+   },
+   {
+    "w": "lighting",
+    "t0": 12.88,
+    "t1": 13.12
+   },
+   {
+    "w": "up",
+    "t0": 13.2,
+    "t1": 13.28
+   },
+   {
+    "w": "the",
+    "t0": 13.36,
+    "t1": 13.44
+   },
+   {
+    "w": "place",
+    "t0": 13.68,
+    "t1": 13.92
+   }
+  ]
+ },
+ {
+  "id": "her_02_map_of_lights.1",
+  "voice": "her",
+  "file": "her_02_map_of_lights.mp3",
+  "text": "Window seat, the city's just a map of lights. A million little windows, every one a life.",
+  "delivery": "sings",
+  "t0": 14.48,
+  "t1": 22.16,
+  "words": [
+   {
+    "w": "Window",
+    "t0": 14.48,
+    "t1": 14.88
+   },
+   {
+    "w": "seat",
+    "t0": 15.12,
+    "t1": 15.6
+   },
+   {
+    "w": "the",
+    "t0": 15.68,
+    "t1": 15.84
+   },
+   {
+    "w": "city's",
+    "t0": 16.0,
+    "t1": 16.32
+   },
+   {
+    "w": "just",
+    "t0": 16.4,
+    "t1": 16.64
+   },
+   {
+    "w": "a",
+    "t0": 16.72,
+    "t1": 16.8
+   },
+   {
+    "w": "map",
+    "t0": 16.88,
+    "t1": 17.12
+   },
+   {
+    "w": "of",
+    "t0": 17.2,
+    "t1": 17.36
+   },
+   {
+    "w": "lights",
+    "t0": 17.44,
+    "t1": 18.0
+   },
+   {
+    "w": "A",
+    "t0": 18.4,
+    "t1": 18.48
+   },
+   {
+    "w": "million",
+    "t0": 18.56,
+    "t1": 18.96
+   },
+   {
+    "w": "little",
+    "t0": 19.04,
+    "t1": 19.28
+   },
+   {
+    "w": "windows",
+    "t0": 19.36,
+    "t1": 20.08
+   },
+   {
+    "w": "every",
+    "t0": 20.4,
+    "t1": 20.72
+   },
+   {
+    "w": "one",
+    "t0": 20.8,
+    "t1": 21.04
+   },
+   {
+    "w": "a",
+    "t0": 21.08,
+    "t1": 21.12
+   },
+   {
+    "w": "life",
+    "t0": 21.2,
+    "t1": 21.76
+   }
+  ]
+ },
+ {
+  "id": "her_02_map_of_lights.2",
+  "voice": "her",
+  "file": "her_02_map_of_lights.mp3",
+  "text": "Look.",
+  "delivery": "cold",
+  "t0": 22.24,
+  "t1": 23.12,
+  "words": [
+   {
+    "w": "Look",
+    "t0": 22.24,
+    "t1": 22.64
+   }
+  ]
+ },
+ {
+  "id": "her_02_map_of_lights.3",
+  "voice": "her",
+  "file": "her_02_map_of_lights.mp3",
+  "text": "Look.",
+  "delivery": "cold",
+  "t0": 23.2,
+  "t1": 24.08,
+  "words": [
+   {
+    "w": "Look",
+    "t0": 23.2,
+    "t1": 23.6
+   }
+  ]
+ },
+ {
+  "id": "her_02_map_of_lights.4",
+  "voice": "her",
+  "file": "her_02_map_of_lights.mp3",
+  "text": "Look down.",
+  "delivery": "cold",
+  "t0": 24.16,
+  "t1": 25.2,
+  "words": [
+   {
+    "w": "Look",
+    "t0": 24.16,
+    "t1": 24.32
+   },
+   {
+    "w": "down",
+    "t0": 24.4,
+    "t1": 24.8
+   }
+  ]
+ },
+ {
+  "id": "her_02_map_of_lights.5",
+  "voice": "her",
+  "file": "her_02_map_of_lights.mp3",
+  "text": "Every one a life...",
+  "delivery": "whispers",
+  "t0": 25.28,
+  "t1": 26.8,
+  "words": [
+   {
+    "w": "Every",
+    "t0": 25.28,
+    "t1": 25.52
+   },
+   {
+    "w": "one",
+    "t0": 25.68,
+    "t1": 25.76
+   },
+   {
+    "w": "a",
+    "t0": 25.84,
+    "t1": 25.92
+   },
+   {
+    "w": "life",
+    "t0": 26.0,
+    "t1": 26.48
+   }
+  ]
+ },
+ {
+  "id": "her_03_altitude.0",
+  "voice": "her",
+  "file": "her_03_altitude.mp3",
+  "text": "How high?",
+  "delivery": "commanding",
+  "t0": 0.067,
+  "t1": 0.64,
+  "words": [
+   {
+    "w": "How",
+    "t0": 0.067,
+    "t1": 0.187
+   },
+   {
+    "w": "high",
+    "t0": 0.24,
+    "t1": 0.56
+   }
+  ]
+ },
+ {
+  "id": "her_03_altitude.1",
+  "voice": "her",
+  "file": "her_03_altitude.mp3",
+  "text": "How loud?",
+  "delivery": "",
+  "t0": 0.84,
+  "t1": 1.96,
+  "words": [
+   {
+    "w": "How",
+    "t0": 0.84,
+    "t1": 1.2
+   },
+   {
+    "w": "loud",
+    "t0": 1.28,
+    "t1": 1.76
+   }
+  ]
+ },
+ {
+  "id": "her_03_altitude.2",
+  "voice": "her",
+  "file": "her_03_altitude.mp3",
+  "text": "Thirty thousand feet, can you feel it in your seat? Cloud nine was the ground floor, now we're living on the beat.",
+  "delivery": "commanding",
+  "t0": 2.36,
+  "t1": 8.48,
+  "words": [
+   {
+    "w": "Thirty",
+    "t0": 2.36,
+    "t1": 2.4
+   },
+   {
+    "w": "thousand",
+    "t0": 2.56,
+    "t1": 2.88
+   },
+   {
+    "w": "feet",
+    "t0": 2.96,
+    "t1": 3.2
+   },
+   {
+    "w": "can",
+    "t0": 3.44,
+    "t1": 3.52
+   },
+   {
+    "w": "you",
+    "t0": 3.64,
+    "t1": 3.76
+   },
+   {
+    "w": "feel",
+    "t0": 3.84,
+    "t1": 3.92
+   },
+   {
+    "w": "it",
+    "t0": 4.0,
+    "t1": 4.08
+   },
+   {
+    "w": "in",
+    "t0": 4.12,
+    "t1": 4.16
+   },
+   {
+    "w": "your",
+    "t0": 4.24,
+    "t1": 4.4
+   },
+   {
+    "w": "seat",
+    "t0": 4.56,
+    "t1": 4.72
+   },
+   {
+    "w": "Cloud",
+    "t0": 5.2,
+    "t1": 5.44
+   },
+   {
+    "w": "nine",
+    "t0": 5.52,
+    "t1": 5.76
+   },
+   {
+    "w": "was",
+    "t0": 5.8,
+    "t1": 5.84
+   },
+   {
+    "w": "the",
+    "t0": 5.92,
+    "t1": 6.0
+   },
+   {
+    "w": "ground",
+    "t0": 6.16,
+    "t1": 6.32
+   },
+   {
+    "w": "floor",
+    "t0": 6.4,
+    "t1": 6.88
+   },
+   {
+    "w": "now",
+    "t0": 6.96,
+    "t1": 7.12
+   },
+   {
+    "w": "we're",
+    "t0": 7.2,
+    "t1": 7.36
+   },
+   {
+    "w": "living",
+    "t0": 7.52,
+    "t1": 7.68
+   },
+   {
+    "w": "on",
+    "t0": 7.72,
+    "t1": 7.76
+   },
+   {
+    "w": "the",
+    "t0": 7.84,
+    "t1": 8.0
+   },
+   {
+    "w": "beat",
+    "t0": 8.16,
+    "t1": 8.32
+   }
+  ]
+ },
+ {
+  "id": "her_03_altitude.3",
+  "voice": "her",
+  "file": "her_03_altitude.mp3",
+  "text": "How high?!",
+  "delivery": "shouting",
+  "t0": 8.72,
+  "t1": 9.611,
+  "words": [
+   {
+    "w": "How",
+    "t0": 8.72,
+    "t1": 8.88
+   },
+   {
+    "w": "high",
+    "t0": 8.96,
+    "t1": 9.6
+   }
+  ]
+ },
+ {
+  "id": "her_03_altitude.4",
+  "voice": "her",
+  "file": "her_03_altitude.mp3",
+  "text": "How loud?!",
+  "delivery": "shouting",
+  "t0": 9.68,
+  "t1": 10.68,
+  "words": [
+   {
+    "w": "How",
+    "t0": 9.68,
+    "t1": 9.92
+   },
+   {
+    "w": "loud",
+    "t0": 10.0,
+    "t1": 10.48
+   }
+  ]
+ },
+ {
+  "id": "her_03_altitude.5",
+  "voice": "her",
+  "file": "her_03_altitude.mp3",
+  "text": "Clouds!",
+  "delivery": "laughs",
+  "t0": 11.76,
+  "t1": 12.4,
+  "words": [
+   {
+    "w": "Clouds",
+    "t0": 11.76,
+    "t1": 12.16
+   }
+  ]
+ },
+ {
+  "id": "her_05_turbulence.0",
+  "voice": "her",
+  "file": "her_05_turbulence.mp3",
+  "text": "Shake, shake, the whole plane rocking. Hold tight, ain't nobody stopping. Lights flicker, the masks come down. Turbulence, we don't touch the ground.",
+  "delivery": "tense, clipped",
+  "t0": 0.24,
+  "t1": 11.2,
+  "words": [
+   {
+    "w": "Shake",
+    "t0": 0.24,
+    "t1": 0.56
+   },
+   {
+    "w": "shake",
+    "t0": 0.96,
+    "t1": 1.28
+   },
+   {
+    "w": "the",
+    "t0": 1.6,
+    "t1": 1.76
+   },
+   {
+    "w": "whole",
+    "t0": 1.88,
+    "t1": 2.0
+   },
+   {
+    "w": "plane",
+    "t0": 2.08,
+    "t1": 2.4
+   },
+   {
+    "w": "rocking",
+    "t0": 2.48,
+    "t1": 2.88
+   },
+   {
+    "w": "Hold",
+    "t0": 3.36,
+    "t1": 3.52
+   },
+   {
+    "w": "tight",
+    "t0": 3.6,
+    "t1": 3.84
+   },
+   {
+    "w": "ain't",
+    "t0": 4.16,
+    "t1": 4.4
+   },
+   {
+    "w": "nobody",
+    "t0": 4.533,
+    "t1": 4.8
+   },
+   {
+    "w": "stopping",
+    "t0": 4.88,
+    "t1": 5.28
+   },
+   {
+    "w": "Lights",
+    "t0": 5.92,
+    "t1": 6.16
+   },
+   {
+    "w": "flicker",
+    "t0": 6.24,
+    "t1": 6.64
+   },
+   {
+    "w": "the",
+    "t0": 6.96,
+    "t1": 7.04
+   },
+   {
+    "w": "masks",
+    "t0": 7.12,
+    "t1": 7.52
+   },
+   {
+    "w": "come",
+    "t0": 7.64,
+    "t1": 7.76
+   },
+   {
+    "w": "down",
+    "t0": 7.92,
+    "t1": 8.08
+   },
+   {
+    "w": "Turbulence",
+    "t0": 8.64,
+    "t1": 9.2
+   },
+   {
+    "w": "we",
+    "t0": 9.52,
+    "t1": 9.68
+   },
+   {
+    "w": "don't",
+    "t0": 9.72,
+    "t1": 9.92
+   },
+   {
+    "w": "touch",
+    "t0": 10.04,
+    "t1": 10.16
+   },
+   {
+    "w": "the",
+    "t0": 10.24,
+    "t1": 10.32
+   },
+   {
+    "w": "ground",
+    "t0": 10.52,
+    "t1": 10.72
+   }
+  ]
+ },
+ {
+  "id": "her_05_turbulence.1",
+  "voice": "her",
+  "file": "her_05_turbulence.mp3",
+  "text": "Brace.",
+  "delivery": "tense",
+  "t0": 11.333,
+  "t1": 12.16,
+  "words": [
+   {
+    "w": "Brace",
+    "t0": 11.333,
+    "t1": 11.68
+   }
+  ]
+ },
+ {
+  "id": "her_05_turbulence.2",
+  "voice": "her",
+  "file": "her_05_turbulence.mp3",
+  "text": "Brace.",
+  "delivery": "tense",
+  "t0": 12.293,
+  "t1": 13.12,
+  "words": [
+   {
+    "w": "Brace",
+    "t0": 12.293,
+    "t1": 12.72
+   }
+  ]
+ },
+ {
+  "id": "her_05_turbulence.3",
+  "voice": "her",
+  "file": "her_05_turbulence.mp3",
+  "text": "Brace.",
+  "delivery": "tense",
+  "t0": 13.32,
+  "t1": 14.24,
+  "words": [
+   {
+    "w": "Brace",
+    "t0": 13.32,
+    "t1": 13.68
+   }
+  ]
+ },
+ {
+  "id": "her_05_turbulence.4",
+  "voice": "her",
+  "file": "her_05_turbulence.mp3",
+  "text": "Breathe...",
+  "delivery": "whispers",
+  "t0": 14.309,
+  "t1": 15.36,
+  "words": [
+   {
+    "w": "Breathe",
+    "t0": 14.309,
+    "t1": 14.88
+   }
+  ]
+ },
+ {
+  "id": "her_06_closest_thing.0",
+  "voice": "her",
+  "file": "her_06_closest_thing.mp3",
+  "text": "Long distance, but you're the closest thing I know. Two time zones, and I'm still not letting go. If the night is long, then I'll fly it slow. Long distance, but you're the closest thing I know.",
+  "delivery": "tender",
+  "t0": 0.16,
+  "t1": 15.12,
+  "words": [
+   {
+    "w": "Long",
+    "t0": 0.16,
+    "t1": 0.32
+   },
+   {
+    "w": "distance",
+    "t0": 0.4,
+    "t1": 1.04
+   },
+   {
+    "w": "but",
+    "t0": 1.6,
+    "t1": 1.76
+   },
+   {
+    "w": "you're",
+    "t0": 1.8,
+    "t1": 1.92
+   },
+   {
+    "w": "the",
+    "t0": 2.0,
+    "t1": 2.08
+   },
+   {
+    "w": "closest",
+    "t0": 2.16,
+    "t1": 2.72
+   },
+   {
+    "w": "thing",
+    "t0": 2.84,
+    "t1": 2.96
+   },
+   {
+    "w": "I",
+    "t0": 3.04,
+    "t1": 3.12
+   },
+   {
+    "w": "know",
+    "t0": 3.2,
+    "t1": 3.44
+   },
+   {
+    "w": "Two",
+    "t0": 4.32,
+    "t1": 4.48
+   },
+   {
+    "w": "time",
+    "t0": 4.56,
+    "t1": 4.8
+   },
+   {
+    "w": "zones",
+    "t0": 4.96,
+    "t1": 5.44
+   },
+   {
+    "w": "and",
+    "t0": 5.68,
+    "t1": 5.76
+   },
+   {
+    "w": "I'm",
+    "t0": 5.8,
+    "t1": 6.0
+   },
+   {
+    "w": "still",
+    "t0": 6.08,
+    "t1": 6.4
+   },
+   {
+    "w": "not",
+    "t0": 6.48,
+    "t1": 6.56
+   },
+   {
+    "w": "letting",
+    "t0": 6.64,
+    "t1": 6.96
+   },
+   {
+    "w": "go",
+    "t0": 7.12,
+    "t1": 7.28
+   },
+   {
+    "w": "If",
+    "t0": 8.16,
+    "t1": 8.24
+   },
+   {
+    "w": "the",
+    "t0": 8.32,
+    "t1": 8.4
+   },
+   {
+    "w": "night",
+    "t0": 8.48,
+    "t1": 8.64
+   },
+   {
+    "w": "is",
+    "t0": 8.72,
+    "t1": 8.8
+   },
+   {
+    "w": "long",
+    "t0": 8.88,
+    "t1": 9.28
+   },
+   {
+    "w": "then",
+    "t0": 9.68,
+    "t1": 9.76
+   },
+   {
+    "w": "I'll",
+    "t0": 9.813,
+    "t1": 9.92
+   },
+   {
+    "w": "fly",
+    "t0": 10.04,
+    "t1": 10.16
+   },
+   {
+    "w": "it",
+    "t0": 10.24,
+    "t1": 10.32
+   },
+   {
+    "w": "slow",
+    "t0": 10.4,
+    "t1": 10.8
+   },
+   {
+    "w": "Long",
+    "t0": 11.76,
+    "t1": 11.84
+   },
+   {
+    "w": "distance",
+    "t0": 12.48,
+    "t1": 12.8
+   },
+   {
+    "w": "but",
+    "t0": 12.96,
+    "t1": 13.0
+   },
+   {
+    "w": "you're",
+    "t0": 13.04,
+    "t1": 13.2
+   },
+   {
+    "w": "the",
+    "t0": 13.28,
+    "t1": 13.36
+   },
+   {
+    "w": "closest",
+    "t0": 13.84,
+    "t1": 13.92
+   },
+   {
+    "w": "thing",
+    "t0": 14.08,
+    "t1": 14.16
+   },
+   {
+    "w": "I",
+    "t0": 14.24,
+    "t1": 14.32
+   },
+   {
+    "w": "know",
+    "t0": 14.56,
+    "t1": 14.84
+   }
+  ]
+ },
+ {
+  "id": "her_06_closest_thing.1",
+  "voice": "her",
+  "file": "her_06_closest_thing.mp3",
+  "text": "Long distance, but you're the closest thing I know. Two time zones, and I'm still not letting go.",
+  "delivery": "sings",
+  "t0": 15.52,
+  "t1": 22.133,
+  "words": [
+   {
+    "w": "Long",
+    "t0": 15.52,
+    "t1": 15.6
+   },
+   {
+    "w": "distance",
+    "t0": 16.24,
+    "t1": 16.32
+   },
+   {
+    "w": "but",
+    "t0": 16.56,
+    "t1": 16.6
+   },
+   {
+    "w": "you're",
+    "t0": 16.64,
+    "t1": 16.8
+   },
+   {
+    "w": "the",
+    "t0": 16.88,
+    "t1": 16.96
+   },
+   {
+    "w": "closest",
+    "t0": 17.52,
+    "t1": 17.6
+   },
+   {
+    "w": "thing",
+    "t0": 17.84,
+    "t1": 18.0
+   },
+   {
+    "w": "I",
+    "t0": 18.16,
+    "t1": 18.4
+   },
+   {
+    "w": "know",
+    "t0": 18.64,
+    "t1": 19.2
+   },
+   {
+    "w": "Two",
+    "t0": 19.44,
+    "t1": 19.52
+   },
+   {
+    "w": "time",
+    "t0": 19.76,
+    "t1": 19.84
+   },
+   {
+    "w": "zones",
+    "t0": 20.32,
+    "t1": 20.48
+   },
+   {
+    "w": "and",
+    "t0": 20.64,
+    "t1": 20.72
+   },
+   {
+    "w": "I'm",
+    "t0": 20.8,
+    "t1": 21.04
+   },
+   {
+    "w": "still",
+    "t0": 21.2,
+    "t1": 21.28
+   },
+   {
+    "w": "not",
+    "t0": 21.44,
+    "t1": 21.52
+   },
+   {
+    "w": "letting",
+    "t0": 21.6,
+    "t1": 21.92
+   },
+   {
+    "w": "go",
+    "t0": 22.08,
+    "t1": 22.107
+   }
+  ]
+ },
+ {
+  "id": "her_06_closest_thing.2",
+  "voice": "her",
+  "file": "her_06_closest_thing.mp3",
+  "text": "Still here...",
+  "delivery": "softly",
+  "t0": 23.2,
+  "t1": 24.253,
+  "words": [
+   {
+    "w": "Still",
+    "t0": 23.2,
+    "t1": 23.28
+   },
+   {
+    "w": "here",
+    "t0": 23.68,
+    "t1": 24.24
+   }
+  ]
+ },
+ {
+  "id": "her_06_closest_thing.3",
+  "voice": "her",
+  "file": "her_06_closest_thing.mp3",
+  "text": "Call me.",
+  "delivery": "whispers",
+  "t0": 24.56,
+  "t1": 25.2,
+  "words": [
+   {
+    "w": "Call",
+    "t0": 24.56,
+    "t1": 24.64
+   },
+   {
+    "w": "me",
+    "t0": 24.88,
+    "t1": 25.12
+   }
+  ]
+ },
+ {
+  "id": "her_07_red_eye.0",
+  "voice": "her",
+  "file": "her_07_red_eye.mp3",
+  "text": "Red eye, red eye, I been up all night. Chasing down the sunrise, holding on tight. Red eye, red eye, don't you close your eyes. We land in the morning, and the morning's mine.",
+  "delivery": "soulful",
+  "t0": 0.24,
+  "t1": 13.44,
+  "words": [
+   {
+    "w": "Red",
+    "t0": 0.24,
+    "t1": 0.48
+   },
+   {
+    "w": "eye",
+    "t0": 0.56,
+    "t1": 0.88
+   },
+   {
+    "w": "red",
+    "t0": 1.2,
+    "t1": 1.44
+   },
+   {
+    "w": "eye",
+    "t0": 1.6,
+    "t1": 1.76
+   },
+   {
+    "w": "I",
+    "t0": 2.08,
+    "t1": 2.16
+   },
+   {
+    "w": "been",
+    "t0": 2.24,
+    "t1": 2.4
+   },
+   {
+    "w": "up",
+    "t0": 2.48,
+    "t1": 2.72
+   },
+   {
+    "w": "all",
+    "t0": 2.84,
+    "t1": 2.96
+   },
+   {
+    "w": "night",
+    "t0": 3.16,
+    "t1": 3.36
+   },
+   {
+    "w": "Chasing",
+    "t0": 3.92,
+    "t1": 4.24
+   },
+   {
+    "w": "down",
+    "t0": 4.32,
+    "t1": 4.48
+   },
+   {
+    "w": "the",
+    "t0": 4.56,
+    "t1": 4.64
+   },
+   {
+    "w": "sunrise",
+    "t0": 4.72,
+    "t1": 5.44
+   },
+   {
+    "w": "holding",
+    "t0": 5.88,
+    "t1": 6.08
+   },
+   {
+    "w": "on",
+    "t0": 6.16,
+    "t1": 6.24
+   },
+   {
+    "w": "tight",
+    "t0": 6.32,
+    "t1": 6.72
+   },
+   {
+    "w": "Red",
+    "t0": 7.36,
+    "t1": 7.6
+   },
+   {
+    "w": "eye",
+    "t0": 7.68,
+    "t1": 7.92
+   },
+   {
+    "w": "red",
+    "t0": 8.28,
+    "t1": 8.4
+   },
+   {
+    "w": "eye",
+    "t0": 8.56,
+    "t1": 8.72
+   },
+   {
+    "w": "don't",
+    "t0": 9.0,
+    "t1": 9.2
+   },
+   {
+    "w": "you",
+    "t0": 9.28,
+    "t1": 9.36
+   },
+   {
+    "w": "close",
+    "t0": 9.44,
+    "t1": 9.76
+   },
+   {
+    "w": "your",
+    "t0": 9.84,
+    "t1": 9.92
+   },
+   {
+    "w": "eyes",
+    "t0": 10.0,
+    "t1": 10.4
+   },
+   {
+    "w": "We",
+    "t0": 10.88,
+    "t1": 10.96
+   },
+   {
+    "w": "land",
+    "t0": 11.08,
+    "t1": 11.2
+   },
+   {
+    "w": "in",
+    "t0": 11.28,
+    "t1": 11.36
+   },
+   {
+    "w": "the",
+    "t0": 11.4,
+    "t1": 11.44
+   },
+   {
+    "w": "morning",
+    "t0": 11.52,
+    "t1": 11.92
+   },
+   {
+    "w": "and",
+    "t0": 12.32,
+    "t1": 12.4
+   },
+   {
+    "w": "the",
+    "t0": 12.453,
+    "t1": 12.507
+   },
+   {
+    "w": "morning's",
+    "t0": 12.56,
+    "t1": 12.96
+   },
+   {
+    "w": "mine",
+    "t0": 13.04,
+    "t1": 13.36
+   }
+  ]
+ },
+ {
+  "id": "her_07_red_eye.1",
+  "voice": "her",
+  "file": "her_07_red_eye.mp3",
+  "text": "Red eye, red eye, I been up all night. Chasing down the sunrise, holding on tight.",
+  "delivery": "sings",
+  "t0": 14.16,
+  "t1": 20.56,
+  "words": [
+   {
+    "w": "Red",
+    "t0": 14.16,
+    "t1": 14.4
+   },
+   {
+    "w": "eye",
+    "t0": 14.48,
+    "t1": 14.72
+   },
+   {
+    "w": "red",
+    "t0": 15.0,
+    "t1": 15.12
+   },
+   {
+    "w": "eye",
+    "t0": 15.2,
+    "t1": 15.44
+   },
+   {
+    "w": "I",
+    "t0": 15.64,
+    "t1": 15.68
+   },
+   {
+    "w": "been",
+    "t0": 15.84,
+    "t1": 16.0
+   },
+   {
+    "w": "up",
+    "t0": 16.08,
+    "t1": 16.24
+   },
+   {
+    "w": "all",
+    "t0": 16.32,
+    "t1": 16.56
+   },
+   {
+    "w": "night",
+    "t0": 16.64,
+    "t1": 17.04
+   },
+   {
+    "w": "Chasing",
+    "t0": 17.44,
+    "t1": 17.84
+   },
+   {
+    "w": "down",
+    "t0": 17.92,
+    "t1": 18.0
+   },
+   {
+    "w": "the",
+    "t0": 18.08,
+    "t1": 18.16
+   },
+   {
+    "w": "sunrise",
+    "t0": 18.24,
+    "t1": 18.96
+   },
+   {
+    "w": "holding",
+    "t0": 19.28,
+    "t1": 19.44
+   },
+   {
+    "w": "on",
+    "t0": 19.52,
+    "t1": 19.68
+   },
+   {
+    "w": "tight",
+    "t0": 19.76,
+    "t1": 20.16
+   }
+  ]
+ },
+ {
+  "id": "her_07_red_eye.2",
+  "voice": "her",
+  "file": "her_07_red_eye.mp3",
+  "text": "Still up.",
+  "delivery": "confident",
+  "t0": 20.72,
+  "t1": 21.68,
+  "words": [
+   {
+    "w": "Still",
+    "t0": 20.72,
+    "t1": 20.96
+   },
+   {
+    "w": "up",
+    "t0": 21.04,
+    "t1": 21.28
+   }
+  ]
+ },
+ {
+  "id": "her_07_red_eye.3",
+  "voice": "her",
+  "file": "her_07_red_eye.mp3",
+  "text": "Ha!",
+  "delivery": "laughs",
+  "t0": 21.88,
+  "t1": 22.32,
+  "words": [
+   {
+    "w": "Ha",
+    "t0": 21.88,
+    "t1": 21.92
+   }
+  ]
+ },
+ {
+  "id": "her_08_final_approach.0",
+  "voice": "her",
+  "file": "her_08_final_approach.mp3",
+  "text": "Coming in hot! Tray tables up, seatbacks up, coming in hot! Sun on the river, give it everything you got. Hello, New York, we're coming in hot!",
+  "delivery": "excited",
+  "t0": 0.08,
+  "t1": 9.16,
+  "words": [
+   {
+    "w": "Coming",
+    "t0": 0.08,
+    "t1": 0.32
+   },
+   {
+    "w": "in",
+    "t0": 0.4,
+    "t1": 0.48
+   },
+   {
+    "w": "hot",
+    "t0": 0.56,
+    "t1": 0.88
+   },
+   {
+    "w": "Tray",
+    "t0": 1.2,
+    "t1": 1.36
+   },
+   {
+    "w": "tables",
+    "t0": 1.44,
+    "t1": 1.76
+   },
+   {
+    "w": "up",
+    "t0": 1.84,
+    "t1": 2.0
+   },
+   {
+    "w": "seatbacks",
+    "t0": 2.24,
+    "t1": 2.72
+   },
+   {
+    "w": "up",
+    "t0": 2.8,
+    "t1": 2.88
+   },
+   {
+    "w": "coming",
+    "t0": 3.12,
+    "t1": 3.36
+   },
+   {
+    "w": "in",
+    "t0": 3.44,
+    "t1": 3.52
+   },
+   {
+    "w": "hot",
+    "t0": 3.6,
+    "t1": 3.92
+   },
+   {
+    "w": "Sun",
+    "t0": 4.4,
+    "t1": 4.56
+   },
+   {
+    "w": "on",
+    "t0": 4.6,
+    "t1": 4.64
+   },
+   {
+    "w": "the",
+    "t0": 4.72,
+    "t1": 4.76
+   },
+   {
+    "w": "river",
+    "t0": 4.8,
+    "t1": 5.12
+   },
+   {
+    "w": "give",
+    "t0": 5.36,
+    "t1": 5.44
+   },
+   {
+    "w": "it",
+    "t0": 5.56,
+    "t1": 5.68
+   },
+   {
+    "w": "everything",
+    "t0": 5.76,
+    "t1": 6.16
+   },
+   {
+    "w": "you",
+    "t0": 6.24,
+    "t1": 6.32
+   },
+   {
+    "w": "got",
+    "t0": 6.4,
+    "t1": 6.64
+   },
+   {
+    "w": "Hello",
+    "t0": 7.04,
+    "t1": 7.28
+   },
+   {
+    "w": "New",
+    "t0": 7.36,
+    "t1": 7.44
+   },
+   {
+    "w": "York",
+    "t0": 7.52,
+    "t1": 7.84
+   },
+   {
+    "w": "we're",
+    "t0": 7.92,
+    "t1": 8.16
+   },
+   {
+    "w": "coming",
+    "t0": 8.28,
+    "t1": 8.4
+   },
+   {
+    "w": "in",
+    "t0": 8.48,
+    "t1": 8.56
+   },
+   {
+    "w": "hot",
+    "t0": 8.64,
+    "t1": 8.96
+   }
+  ]
+ },
+ {
+  "id": "her_08_final_approach.1",
+  "voice": "her",
+  "file": "her_08_final_approach.mp3",
+  "text": "Coming in...!",
+  "delivery": "shouting",
+  "t0": 9.627,
+  "t1": 10.32,
+  "words": [
+   {
+    "w": "Coming",
+    "t0": 9.627,
+    "t1": 9.68
+   },
+   {
+    "w": "in",
+    "t0": 9.84,
+    "t1": 10.08
+   }
+  ]
+ },
+ {
+  "id": "her_09_wheels_down.0",
+  "voice": "her",
+  "file": "her_09_wheels_down.mp3",
+  "text": "Touchdown! West coast night, east coast morning. Touchdown! Never slept a minute, never gave a warning. Wheels on the ground, and the sun coming through. Flew the whole night just to play it for you.",
+  "delivery": "triumphant",
+  "t0": 0.16,
+  "t1": 14.04,
+  "words": [
+   {
+    "w": "Touchdown",
+    "t0": 0.16,
+    "t1": 1.04
+   },
+   {
+    "w": "West",
+    "t0": 1.52,
+    "t1": 1.76
+   },
+   {
+    "w": "coast",
+    "t0": 1.84,
+    "t1": 2.08
+   },
+   {
+    "w": "night",
+    "t0": 2.16,
+    "t1": 2.48
+   },
+   {
+    "w": "east",
+    "t0": 2.72,
+    "t1": 2.96
+   },
+   {
+    "w": "coast",
+    "t0": 3.04,
+    "t1": 3.28
+   },
+   {
+    "w": "morning",
+    "t0": 3.36,
+    "t1": 3.76
+   },
+   {
+    "w": "Touchdown",
+    "t0": 4.16,
+    "t1": 4.88
+   },
+   {
+    "w": "Never",
+    "t0": 5.52,
+    "t1": 5.76
+   },
+   {
+    "w": "slept",
+    "t0": 5.84,
+    "t1": 6.08
+   },
+   {
+    "w": "a",
+    "t0": 6.16,
+    "t1": 6.24
+   },
+   {
+    "w": "minute",
+    "t0": 6.4,
+    "t1": 6.56
+   },
+   {
+    "w": "never",
+    "t0": 6.96,
+    "t1": 7.2
+   },
+   {
+    "w": "gave",
+    "t0": 7.28,
+    "t1": 7.44
+   },
+   {
+    "w": "a",
+    "t0": 7.52,
+    "t1": 7.56
+   },
+   {
+    "w": "warning",
+    "t0": 7.6,
+    "t1": 8.08
+   },
+   {
+    "w": "Wheels",
+    "t0": 8.64,
+    "t1": 8.96
+   },
+   {
+    "w": "on",
+    "t0": 9.0,
+    "t1": 9.04
+   },
+   {
+    "w": "the",
+    "t0": 9.12,
+    "t1": 9.16
+   },
+   {
+    "w": "ground",
+    "t0": 9.2,
+    "t1": 9.68
+   },
+   {
+    "w": "and",
+    "t0": 9.76,
+    "t1": 9.84
+   },
+   {
+    "w": "the",
+    "t0": 9.88,
+    "t1": 9.92
+   },
+   {
+    "w": "sun",
+    "t0": 10.08,
+    "t1": 10.32
+   },
+   {
+    "w": "coming",
+    "t0": 10.4,
+    "t1": 10.64
+   },
+   {
+    "w": "through",
+    "t0": 10.72,
+    "t1": 11.04
+   },
+   {
+    "w": "Flew",
+    "t0": 11.6,
+    "t1": 11.76
+   },
+   {
+    "w": "the",
+    "t0": 11.84,
+    "t1": 11.92
+   },
+   {
+    "w": "whole",
+    "t0": 12.0,
+    "t1": 12.24
+   },
+   {
+    "w": "night",
+    "t0": 12.32,
+    "t1": 12.64
+   },
+   {
+    "w": "just",
+    "t0": 12.72,
+    "t1": 12.88
+   },
+   {
+    "w": "to",
+    "t0": 12.96,
+    "t1": 13.04
+   },
+   {
+    "w": "play",
+    "t0": 13.16,
+    "t1": 13.28
+   },
+   {
+    "w": "it",
+    "t0": 13.36,
+    "t1": 13.44
+   },
+   {
+    "w": "for",
+    "t0": 13.52,
+    "t1": 13.6
+   },
+   {
+    "w": "you",
+    "t0": 13.68,
+    "t1": 13.84
+   }
+  ]
+ },
+ {
+  "id": "her_09_wheels_down.1",
+  "voice": "her",
+  "file": "her_09_wheels_down.mp3",
+  "text": "Good morning!",
+  "delivery": "excited",
+  "t0": 14.32,
+  "t1": 15.36,
+  "words": [
+   {
+    "w": "Good",
+    "t0": 14.32,
+    "t1": 14.48
+   },
+   {
+    "w": "morning",
+    "t0": 14.56,
+    "t1": 15.04
+   }
+  ]
+ },
+ {
+  "id": "design_crew_a_0.wheels_up",
+  "voice": "crew_a",
+  "file": "design_crew_a_0.mp3",
+  "text": "WHEELS UP!",
+  "t0": 0.07,
+  "t1": 0.99,
+  "preview": 0
+ },
+ {
+  "id": "design_crew_a_0.three",
+  "voice": "crew_a",
+  "file": "design_crew_a_0.mp3",
+  "text": "THREE!",
+  "t0": 1.5,
+  "t1": 2.04,
+  "preview": 0
+ },
+ {
+  "id": "design_crew_a_0.two",
+  "voice": "crew_a",
+  "file": "design_crew_a_0.mp3",
+  "text": "TWO!",
+  "t0": 2.65,
+  "t1": 3.16,
+  "preview": 0
+ },
+ {
+  "id": "design_crew_a_0.one",
+  "voice": "crew_a",
+  "file": "design_crew_a_0.mp3",
+  "text": "ONE!",
+  "t0": 3.65,
+  "t1": 4.26,
+  "preview": 0
+ },
+ {
+  "id": "design_crew_a_0.lift_off",
+  "voice": "crew_a",
+  "file": "design_crew_a_0.mp3",
+  "text": "LIFT OFF!",
+  "t0": 4.78,
+  "t1": 5.62,
+  "preview": 0
+ },
+ {
+  "id": "design_crew_a_0.look",
+  "voice": "crew_a",
+  "file": "design_crew_a_0.mp3",
+  "text": "LOOK!",
+  "t0": 6.08,
+  "t1": 6.56,
+  "preview": 0
+ },
+ {
+  "id": "design_crew_a_0.higher",
+  "voice": "crew_a",
+  "file": "design_crew_a_0.mp3",
+  "text": "HIGHER!",
+  "t0": 6.97,
+  "t1": 7.59,
+  "preview": 0
+ },
+ {
+  "id": "design_crew_a_0.altitude",
+  "voice": "crew_a",
+  "file": "design_crew_a_0.mp3",
+  "text": "ALTITUDE!",
+  "t0": 7.98,
+  "t1": 8.98,
+  "preview": 0
+ },
+ {
+  "id": "design_crew_a_0.up_up_up",
+  "voice": "crew_a",
+  "file": "design_crew_a_0.mp3",
+  "text": "UP! UP! UP!",
+  "t0": 9.42,
+  "t1": 11.03,
+  "preview": 0
+ },
+ {
+  "id": "design_crew_a_0.louder",
+  "voice": "crew_a",
+  "file": "design_crew_a_0.mp3",
+  "text": "LOUDER!",
+  "t0": 11.49,
+  "t1": 12.15,
+  "preview": 0
+ },
+ {
+  "id": "design_crew_a_0.hold_on",
+  "voice": "crew_a",
+  "file": "design_crew_a_0.mp3",
+  "text": "HOLD ON!",
+  "t0": 12.65,
+  "t1": 13.44,
+  "preview": 0
+ },
+ {
+  "id": "design_crew_a_0.shake",
+  "voice": "crew_a",
+  "file": "design_crew_a_0.mp3",
+  "text": "SHAKE!",
+  "t0": 13.85,
+  "t1": 14.53,
+  "preview": 0
+ },
+ {
+  "id": "design_crew_a_0.still_up",
+  "voice": "crew_a",
+  "file": "design_crew_a_0.mp3",
+  "text": "STILL UP!",
+  "t0": 14.92,
+  "t1": 15.75,
+  "preview": 0
+ },
+ {
+  "id": "design_crew_a_0.morning",
+  "voice": "crew_a",
+  "file": "design_crew_a_0.mp3",
+  "text": "MORNING!",
+  "t0": 16.14,
+  "t1": 16.82,
+  "preview": 0
+ },
+ {
+  "id": "design_crew_a_0.hot",
+  "voice": "crew_a",
+  "file": "design_crew_a_0.mp3",
+  "text": "HOT!",
+  "t0": 17.28,
+  "t1": 17.88,
+  "preview": 0
+ },
+ {
+  "id": "design_crew_a_0.final_approach",
+  "voice": "crew_a",
+  "file": "design_crew_a_0.mp3",
+  "text": "FINAL APPROACH!",
+  "t0": 18.3,
+  "t1": 19.41,
+  "preview": 0
+ },
+ {
+  "id": "design_crew_a_0.touchdown",
+  "voice": "crew_a",
+  "file": "design_crew_a_0.mp3",
+  "text": "TOUCHDOWN!",
+  "t0": 19.86,
+  "t1": 20.69,
+  "preview": 0
+ },
+ {
+  "id": "design_crew_a_0.wheels_down",
+  "voice": "crew_a",
+  "file": "design_crew_a_0.mp3",
+  "text": "WHEELS DOWN!",
+  "t0": 21.3,
+  "t1": 22.33,
+  "preview": 0
+ },
+ {
+  "id": "design_crew_a_0.east",
+  "voice": "crew_a",
+  "file": "design_crew_a_0.mp3",
+  "text": "EAST!",
+  "t0": 22.81,
+  "t1": 23.45,
+  "preview": 0
+ },
+ {
+  "id": "design_crew_a_0.say_cheese",
+  "voice": "crew_a",
+  "file": "design_crew_a_0.mp3",
+  "text": "SAY CHEESE!",
+  "t0": 23.88,
+  "t1": 25.02,
+  "preview": 0
+ },
+ {
+  "id": "design_crew_a_0.kay_so",
+  "voice": "crew_a",
+  "file": "design_crew_a_0.mp3",
+  "text": "KAY-SO!",
+  "t0": 25.47,
+  "t1": 26.22,
+  "preview": 0
+ },
+ {
+  "id": "design_crew_a_0.melt_it",
+  "voice": "crew_a",
+  "file": "design_crew_a_0.mp3",
+  "text": "MELT IT!",
+  "t0": 26.55,
+  "t1": 27.34,
+  "preview": 0
+ },
+ {
+  "id": "design_crew_a_0.uh",
+  "voice": "crew_a",
+  "file": "design_crew_a_0.mp3",
+  "text": "UH!",
+  "t0": 27.69,
+  "t1": 28.16,
+  "preview": 0
+ },
+ {
+  "id": "design_crew_a_1.wheels_up",
+  "voice": "crew_a",
+  "file": "design_crew_a_1.mp3",
+  "text": "WHEELS UP!",
+  "t0": 0.02,
+  "t1": 0.83,
+  "preview": 1
+ },
+ {
+  "id": "design_crew_a_1.three",
+  "voice": "crew_a",
+  "file": "design_crew_a_1.mp3",
+  "text": "THREE!",
+  "t0": 1.59,
+  "t1": 2.1,
+  "preview": 1
+ },
+ {
+  "id": "design_crew_a_1.two",
+  "voice": "crew_a",
+  "file": "design_crew_a_1.mp3",
+  "text": "TWO!",
+  "t0": 2.54,
+  "t1": 3.15,
+  "preview": 1
+ },
+ {
+  "id": "design_crew_a_1.one",
+  "voice": "crew_a",
+  "file": "design_crew_a_1.mp3",
+  "text": "ONE!",
+  "t0": 3.51,
+  "t1": 4.16,
+  "preview": 1
+ },
+ {
+  "id": "design_crew_a_1.lift_off",
+  "voice": "crew_a",
+  "file": "design_crew_a_1.mp3",
+  "text": "LIFT OFF!",
+  "t0": 4.54,
+  "t1": 5.54,
+  "preview": 1
+ },
+ {
+  "id": "design_crew_a_1.look",
+  "voice": "crew_a",
+  "file": "design_crew_a_1.mp3",
+  "text": "LOOK!",
+  "t0": 6.11,
+  "t1": 6.69,
+  "preview": 1
+ },
+ {
+  "id": "design_crew_a_1.higher",
+  "voice": "crew_a",
+  "file": "design_crew_a_1.mp3",
+  "text": "HIGHER!",
+  "t0": 7.06,
+  "t1": 7.8,
+  "preview": 1
+ },
+ {
+  "id": "design_crew_a_1.altitude",
+  "voice": "crew_a",
+  "file": "design_crew_a_1.mp3",
+  "text": "ALTITUDE!",
+  "t0": 7.99,
+  "t1": 9.27,
+  "preview": 1
+ },
+ {
+  "id": "design_crew_a_1.up_up_up",
+  "voice": "crew_a",
+  "file": "design_crew_a_1.mp3",
+  "text": "UP! UP! UP!",
+  "t0": 9.45,
+  "t1": 11.09,
+  "preview": 1
+ },
+ {
+  "id": "design_crew_a_1.louder",
+  "voice": "crew_a",
+  "file": "design_crew_a_1.mp3",
+  "text": "LOUDER!",
+  "t0": 11.47,
+  "t1": 12.26,
+  "preview": 1
+ },
+ {
+  "id": "design_crew_a_1.hold_on",
+  "voice": "crew_a",
+  "file": "design_crew_a_1.mp3",
+  "text": "HOLD ON!",
+  "t0": 12.55,
+  "t1": 13.47,
+  "preview": 1
+ },
+ {
+  "id": "design_crew_a_1.shake",
+  "voice": "crew_a",
+  "file": "design_crew_a_1.mp3",
+  "text": "SHAKE!",
+  "t0": 13.76,
+  "t1": 14.44,
+  "preview": 1
+ },
+ {
+  "id": "design_crew_a_1.still_up",
+  "voice": "crew_a",
+  "file": "design_crew_a_1.mp3",
+  "text": "STILL UP!",
+  "t0": 14.74,
+  "t1": 15.57,
+  "preview": 1
+ },
+ {
+  "id": "design_crew_a_1.morning",
+  "voice": "crew_a",
+  "file": "design_crew_a_1.mp3",
+  "text": "MORNING!",
+  "t0": 15.93,
+  "t1": 16.76,
+  "preview": 1
+ },
+ {
+  "id": "design_crew_a_1.hot",
+  "voice": "crew_a",
+  "file": "design_crew_a_1.mp3",
+  "text": "HOT!",
+  "t0": 17.16,
+  "t1": 17.58,
+  "preview": 1
+ },
+ {
+  "id": "design_crew_a_1.final_approach",
+  "voice": "crew_a",
+  "file": "design_crew_a_1.mp3",
+  "text": "FINAL APPROACH!",
+  "t0": 18.17,
+  "t1": 19.27,
+  "preview": 1
+ },
+ {
+  "id": "design_crew_a_1.touchdown",
+  "voice": "crew_a",
+  "file": "design_crew_a_1.mp3",
+  "text": "TOUCHDOWN!",
+  "t0": 19.62,
+  "t1": 20.55,
+  "preview": 1
+ },
+ {
+  "id": "design_crew_a_1.wheels_down",
+  "voice": "crew_a",
+  "file": "design_crew_a_1.mp3",
+  "text": "WHEELS DOWN!",
+  "t0": 21.05,
+  "t1": 22.15,
+  "preview": 1
+ },
+ {
+  "id": "design_crew_a_1.east",
+  "voice": "crew_a",
+  "file": "design_crew_a_1.mp3",
+  "text": "EAST!",
+  "t0": 22.59,
+  "t1": 23.23,
+  "preview": 1
+ },
+ {
+  "id": "design_crew_a_1.say_cheese",
+  "voice": "crew_a",
+  "file": "design_crew_a_1.mp3",
+  "text": "SAY CHEESE!",
+  "t0": 23.5,
+  "t1": 24.62,
+  "preview": 1
+ },
+ {
+  "id": "design_crew_a_1.kay_so",
+  "voice": "crew_a",
+  "file": "design_crew_a_1.mp3",
+  "text": "KAY-SO!",
+  "t0": 24.94,
+  "t1": 25.83,
+  "preview": 1
+ },
+ {
+  "id": "design_crew_a_1.melt_it",
+  "voice": "crew_a",
+  "file": "design_crew_a_1.mp3",
+  "text": "MELT IT!",
+  "t0": 26.09,
+  "t1": 26.79,
+  "preview": 1
+ },
+ {
+  "id": "design_crew_a_1.uh",
+  "voice": "crew_a",
+  "file": "design_crew_a_1.mp3",
+  "text": "UH!",
+  "t0": 27.25,
+  "t1": 27.77,
+  "preview": 1
+ },
+ {
+  "id": "design_crew_a_2.wheels_up",
+  "voice": "crew_a",
+  "file": "design_crew_a_2.mp3",
+  "text": "WHEELS UP!",
+  "t0": 0.02,
+  "t1": 1.06,
+  "preview": 2
+ },
+ {
+  "id": "design_crew_a_2.three",
+  "voice": "crew_a",
+  "file": "design_crew_a_2.mp3",
+  "text": "THREE!",
+  "t0": 1.68,
+  "t1": 2.33,
+  "preview": 2
+ },
+ {
+  "id": "design_crew_a_2.two",
+  "voice": "crew_a",
+  "file": "design_crew_a_2.mp3",
+  "text": "TWO!",
+  "t0": 2.97,
+  "t1": 3.79,
+  "preview": 2
+ },
+ {
+  "id": "design_crew_a_2.one",
+  "voice": "crew_a",
+  "file": "design_crew_a_2.mp3",
+  "text": "ONE!",
+  "t0": 4.36,
+  "t1": 5.24,
+  "preview": 2
+ },
+ {
+  "id": "design_crew_a_2.lift_off",
+  "voice": "crew_a",
+  "file": "design_crew_a_2.mp3",
+  "text": "LIFT OFF!",
+  "t0": 5.73,
+  "t1": 6.91,
+  "preview": 2
+ },
+ {
+  "id": "design_crew_a_2.look",
+  "voice": "crew_a",
+  "file": "design_crew_a_2.mp3",
+  "text": "LOOK!",
+  "t0": 8.22,
+  "t1": 8.9,
+  "preview": 2
+ },
+ {
+  "id": "design_crew_a_2.higher",
+  "voice": "crew_a",
+  "file": "design_crew_a_2.mp3",
+  "text": "HIGHER!",
+  "t0": 9.39,
+  "t1": 10.31,
+  "preview": 2
+ },
+ {
+  "id": "design_crew_a_2.altitude",
+  "voice": "crew_a",
+  "file": "design_crew_a_2.mp3",
+  "text": "ALTITUDE!",
+  "t0": 11.09,
+  "t1": 12.49,
+  "preview": 2
+ },
+ {
+  "id": "design_crew_a_2.up_up_up",
+  "voice": "crew_a",
+  "file": "design_crew_a_2.mp3",
+  "text": "UP! UP! UP!",
+  "t0": 13.08,
+  "t1": 15.87,
+  "preview": 2
+ },
+ {
+  "id": "design_crew_a_2.louder",
+  "voice": "crew_a",
+  "file": "design_crew_a_2.mp3",
+  "text": "LOUDER!",
+  "t0": 16.74,
+  "t1": 18.05,
+  "preview": 2
+ },
+ {
+  "id": "design_crew_a_2.hold_on",
+  "voice": "crew_a",
+  "file": "design_crew_a_2.mp3",
+  "text": "HOLD ON!",
+  "t0": 18.89,
+  "t1": 20.09,
+  "preview": 2
+ },
+ {
+  "id": "design_crew_a_2.shake",
+  "voice": "crew_a",
+  "file": "design_crew_a_2.mp3",
+  "text": "SHAKE!",
+  "t0": 20.86,
+  "t1": 21.79,
+  "preview": 2
+ },
+ {
+  "id": "design_crew_a_2.still_up",
+  "voice": "crew_a",
+  "file": "design_crew_a_2.mp3",
+  "text": "STILL UP!",
+  "t0": 22.59,
+  "t1": 23.77,
+  "preview": 2
+ },
+ {
+  "id": "design_crew_a_2.morning",
+  "voice": "crew_a",
+  "file": "design_crew_a_2.mp3",
+  "text": "MORNING!",
+  "t0": 24.63,
+  "t1": 25.85,
+  "preview": 2
+ },
+ {
+  "id": "design_crew_a_2.hot",
+  "voice": "crew_a",
+  "file": "design_crew_a_2.mp3",
+  "text": "HOT!",
+  "t0": 26.64,
+  "t1": 27.57,
+  "preview": 2
+ },
+ {
+  "id": "design_crew_a_2.final_approach",
+  "voice": "crew_a",
+  "file": "design_crew_a_2.mp3",
+  "text": "FINAL APPROACH!",
+  "t0": 28.49,
+  "t1": 30.01,
+  "preview": 2
+ },
+ {
+  "id": "design_crew_a_2.touchdown",
+  "voice": "crew_a",
+  "file": "design_crew_a_2.mp3",
+  "text": "TOUCHDOWN!",
+  "t0": 30.78,
+  "t1": 32.11,
+  "preview": 2
+ },
+ {
+  "id": "design_crew_a_2.wheels_down",
+  "voice": "crew_a",
+  "file": "design_crew_a_2.mp3",
+  "text": "WHEELS DOWN!",
+  "t0": 33.03,
+  "t1": 34.55,
+  "preview": 2
+ },
+ {
+  "id": "design_crew_a_2.east",
+  "voice": "crew_a",
+  "file": "design_crew_a_2.mp3",
+  "text": "EAST!",
+  "t0": 35.4,
+  "t1": 36.18,
+  "preview": 2
+ },
+ {
+  "id": "design_crew_a_2.say_cheese",
+  "voice": "crew_a",
+  "file": "design_crew_a_2.mp3",
+  "text": "SAY CHEESE!",
+  "t0": 37.11,
+  "t1": 38.51,
+  "preview": 2
+ },
+ {
+  "id": "design_crew_a_2.kay_so",
+  "voice": "crew_a",
+  "file": "design_crew_a_2.mp3",
+  "text": "KAY-SO!",
+  "t0": 39.23,
+  "t1": 40.35,
+  "preview": 2
+ },
+ {
+  "id": "design_crew_a_2.melt_it",
+  "voice": "crew_a",
+  "file": "design_crew_a_2.mp3",
+  "text": "MELT IT!",
+  "t0": 41.12,
+  "t1": 42.33,
+  "preview": 2
+ },
+ {
+  "id": "design_crew_a_2.uh",
+  "voice": "crew_a",
+  "file": "design_crew_a_2.mp3",
+  "text": "UH!",
+  "t0": 42.89,
+  "t1": 43.4,
+  "preview": 2
+ },
+ {
+  "id": "design_crew_b_0.top_down",
+  "voice": "crew_b",
+  "file": "design_crew_b_0.mp3",
+  "text": "TOP DOWN!",
+  "t0": 0.07,
+  "t1": 0.91,
+  "preview": 0
+ },
+ {
+  "id": "design_crew_b_0.red_eye",
+  "voice": "crew_b",
+  "file": "design_crew_b_0.mp3",
+  "text": "RED EYE!",
+  "t0": 1.73,
+  "t1": 2.52,
+  "preview": 0
+ },
+ {
+  "id": "design_crew_b_0.lights",
+  "voice": "crew_b",
+  "file": "design_crew_b_0.mp3",
+  "text": "LIGHTS!",
+  "t0": 3.4,
+  "t1": 4.05,
+  "preview": 0
+ },
+ {
+  "id": "design_crew_b_0.altitude",
+  "voice": "crew_b",
+  "file": "design_crew_b_0.mp3",
+  "text": "ALTITUDE!",
+  "t0": 4.92,
+  "t1": 5.67,
+  "preview": 0
+ },
+ {
+  "id": "design_crew_b_0.thirty_thousand",
+  "voice": "crew_b",
+  "file": "design_crew_b_0.mp3",
+  "text": "THIRTY THOUSAND!",
+  "t0": 6.64,
+  "t1": 7.67,
+  "preview": 0
+ },
+ {
+  "id": "design_crew_b_0.masks_down",
+  "voice": "crew_b",
+  "file": "design_crew_b_0.mp3",
+  "text": "MASKS DOWN!",
+  "t0": 8.59,
+  "t1": 9.59,
+  "preview": 0
+ },
+ {
+  "id": "design_crew_b_0.whoa",
+  "voice": "crew_b",
+  "file": "design_crew_b_0.mp3",
+  "text": "WHOA!",
+  "t0": 10.52,
+  "t1": 11.15,
+  "preview": 0
+ },
+ {
+  "id": "design_crew_b_0.up_all_night",
+  "voice": "crew_b",
+  "file": "design_crew_b_0.mp3",
+  "text": "UP ALL NIGHT!",
+  "t0": 12.05,
+  "t1": 12.89,
+  "preview": 0
+ },
+ {
+  "id": "design_crew_b_0.hot",
+  "voice": "crew_b",
+  "file": "design_crew_b_0.mp3",
+  "text": "HOT!",
+  "t0": 13.83,
+  "t1": 14.34,
+  "preview": 0
+ },
+ {
+  "id": "design_crew_b_0.melt_it",
+  "voice": "crew_b",
+  "file": "design_crew_b_0.mp3",
+  "text": "MELT IT!",
+  "t0": 15.21,
+  "t1": 15.86,
+  "preview": 0
+ },
+ {
+  "id": "design_crew_b_0.touchdown",
+  "voice": "crew_b",
+  "file": "design_crew_b_0.mp3",
+  "text": "TOUCHDOWN!",
+  "t0": 16.83,
+  "t1": 17.72,
+  "preview": 0
+ },
+ {
+  "id": "design_crew_b_0.west",
+  "voice": "crew_b",
+  "file": "design_crew_b_0.mp3",
+  "text": "WEST!",
+  "t0": 18.62,
+  "t1": 19.26,
+  "preview": 0
+ },
+ {
+  "id": "design_crew_b_0.extra_cheese",
+  "voice": "crew_b",
+  "file": "design_crew_b_0.mp3",
+  "text": "EXTRA CHEESE!",
+  "t0": 19.95,
+  "t1": 20.99,
+  "preview": 0
+ },
+ {
+  "id": "design_crew_b_0.kay_so",
+  "voice": "crew_b",
+  "file": "design_crew_b_0.mp3",
+  "text": "KAY-SO!",
+  "t0": 21.82,
+  "t1": 22.61,
+  "preview": 0
+ },
+ {
+  "id": "design_crew_b_0.drip",
+  "voice": "crew_b",
+  "file": "design_crew_b_0.mp3",
+  "text": "DRIP!",
+  "t0": 23.47,
+  "t1": 23.97,
+  "preview": 0
+ },
+ {
+  "id": "design_crew_b_0.come_on",
+  "voice": "crew_b",
+  "file": "design_crew_b_0.mp3",
+  "text": "COME ON!",
+  "t0": 24.84,
+  "t1": 25.54,
+  "preview": 0
+ },
+ {
+  "id": "design_crew_b_0.ha",
+  "voice": "crew_b",
+  "file": "design_crew_b_0.mp3",
+  "text": "HA!",
+  "t0": 26.43,
+  "t1": 27.31,
+  "preview": 0
+ },
+ {
+  "id": "design_crew_b_1.top_down",
+  "voice": "crew_b",
+  "file": "design_crew_b_1.mp3",
+  "text": "TOP DOWN!",
+  "t0": 0.06,
+  "t1": 0.94,
+  "preview": 1
+ },
+ {
+  "id": "design_crew_b_1.red_eye",
+  "voice": "crew_b",
+  "file": "design_crew_b_1.mp3",
+  "text": "RED EYE!",
+  "t0": 1.8,
+  "t1": 2.53,
+  "preview": 1
+ },
+ {
+  "id": "design_crew_b_1.lights",
+  "voice": "crew_b",
+  "file": "design_crew_b_1.mp3",
+  "text": "LIGHTS!",
+  "t0": 3.25,
+  "t1": 3.91,
+  "preview": 1
+ },
+ {
+  "id": "design_crew_b_1.altitude",
+  "voice": "crew_b",
+  "file": "design_crew_b_1.mp3",
+  "text": "ALTITUDE!",
+  "t0": 4.6,
+  "t1": 5.5,
+  "preview": 1
+ },
+ {
+  "id": "design_crew_b_1.thirty_thousand",
+  "voice": "crew_b",
+  "file": "design_crew_b_1.mp3",
+  "text": "THIRTY THOUSAND!",
+  "t0": 6.14,
+  "t1": 7.14,
+  "preview": 1
+ },
+ {
+  "id": "design_crew_b_1.masks_down",
+  "voice": "crew_b",
+  "file": "design_crew_b_1.mp3",
+  "text": "MASKS DOWN!",
+  "t0": 7.73,
+  "t1": 8.78,
+  "preview": 1
+ },
+ {
+  "id": "design_crew_b_1.whoa",
+  "voice": "crew_b",
+  "file": "design_crew_b_1.mp3",
+  "text": "WHOA!",
+  "t0": 9.4,
+  "t1": 10.07,
+  "preview": 1
+ },
+ {
+  "id": "design_crew_b_1.up_all_night",
+  "voice": "crew_b",
+  "file": "design_crew_b_1.mp3",
+  "text": "UP ALL NIGHT!",
+  "t0": 10.78,
+  "t1": 11.64,
+  "preview": 1
+ },
+ {
+  "id": "design_crew_b_1.hot",
+  "voice": "crew_b",
+  "file": "design_crew_b_1.mp3",
+  "text": "HOT!",
+  "t0": 12.4,
+  "t1": 12.76,
+  "preview": 1
+ },
+ {
+  "id": "design_crew_b_1.melt_it",
+  "voice": "crew_b",
+  "file": "design_crew_b_1.mp3",
+  "text": "MELT IT!",
+  "t0": 13.44,
+  "t1": 13.95,
+  "preview": 1
+ },
+ {
+  "id": "design_crew_b_1.touchdown",
+  "voice": "crew_b",
+  "file": "design_crew_b_1.mp3",
+  "text": "TOUCHDOWN!",
+  "t0": 14.58,
+  "t1": 15.42,
+  "preview": 1
+ },
+ {
+  "id": "design_crew_b_1.west",
+  "voice": "crew_b",
+  "file": "design_crew_b_1.mp3",
+  "text": "WEST!",
+  "t0": 16.11,
+  "t1": 16.78,
+  "preview": 1
+ },
+ {
+  "id": "design_crew_b_1.extra_cheese",
+  "voice": "crew_b",
+  "file": "design_crew_b_1.mp3",
+  "text": "EXTRA CHEESE!",
+  "t0": 17.4,
+  "t1": 18.61,
+  "preview": 1
+ },
+ {
+  "id": "design_crew_b_1.kay_so",
+  "voice": "crew_b",
+  "file": "design_crew_b_1.mp3",
+  "text": "KAY-SO!",
+  "t0": 19.24,
+  "t1": 20.01,
+  "preview": 1
+ },
+ {
+  "id": "design_crew_b_1.drip",
+  "voice": "crew_b",
+  "file": "design_crew_b_1.mp3",
+  "text": "DRIP!",
+  "t0": 20.64,
+  "t1": 21.04,
+  "preview": 1
+ },
+ {
+  "id": "design_crew_b_1.come_on",
+  "voice": "crew_b",
+  "file": "design_crew_b_1.mp3",
+  "text": "COME ON!",
+  "t0": 21.66,
+  "t1": 22.29,
+  "preview": 1
+ },
+ {
+  "id": "design_crew_b_1.ha",
+  "voice": "crew_b",
+  "file": "design_crew_b_1.mp3",
+  "text": "HA!",
+  "t0": 22.9,
+  "t1": 23.38,
+  "preview": 1
+ },
+ {
+  "id": "design_crew_b_2.top_down",
+  "voice": "crew_b",
+  "file": "design_crew_b_2.mp3",
+  "text": "TOP DOWN!",
+  "t0": 0.07,
+  "t1": 0.88,
+  "preview": 2
+ },
+ {
+  "id": "design_crew_b_2.red_eye",
+  "voice": "crew_b",
+  "file": "design_crew_b_2.mp3",
+  "text": "RED EYE!",
+  "t0": 1.77,
+  "t1": 2.49,
+  "preview": 2
+ },
+ {
+  "id": "design_crew_b_2.lights",
+  "voice": "crew_b",
+  "file": "design_crew_b_2.mp3",
+  "text": "LIGHTS!",
+  "t0": 3.38,
+  "t1": 4.11,
+  "preview": 2
+ },
+ {
+  "id": "design_crew_b_2.altitude",
+  "voice": "crew_b",
+  "file": "design_crew_b_2.mp3",
+  "text": "ALTITUDE!",
+  "t0": 4.97,
+  "t1": 5.89,
+  "preview": 2
+ },
+ {
+  "id": "design_crew_b_2.thirty_thousand",
+  "voice": "crew_b",
+  "file": "design_crew_b_2.mp3",
+  "text": "THIRTY THOUSAND!",
+  "t0": 6.81,
+  "t1": 7.81,
+  "preview": 2
+ },
+ {
+  "id": "design_crew_b_2.masks_down",
+  "voice": "crew_b",
+  "file": "design_crew_b_2.mp3",
+  "text": "MASKS DOWN!",
+  "t0": 8.67,
+  "t1": 9.83,
+  "preview": 2
+ },
+ {
+  "id": "design_crew_b_2.whoa",
+  "voice": "crew_b",
+  "file": "design_crew_b_2.mp3",
+  "text": "WHOA!",
+  "t0": 10.47,
+  "t1": 11.06,
+  "preview": 2
+ },
+ {
+  "id": "design_crew_b_2.up_all_night",
+  "voice": "crew_b",
+  "file": "design_crew_b_2.mp3",
+  "text": "UP ALL NIGHT!",
+  "t0": 11.76,
+  "t1": 12.89,
+  "preview": 2
+ },
+ {
+  "id": "design_crew_b_2.hot",
+  "voice": "crew_b",
+  "file": "design_crew_b_2.mp3",
+  "text": "HOT!",
+  "t0": 14.0,
+  "t1": 14.33,
+  "preview": 2
+ },
+ {
+  "id": "design_crew_b_2.melt_it",
+  "voice": "crew_b",
+  "file": "design_crew_b_2.mp3",
+  "text": "MELT IT!",
+  "t0": 15.45,
+  "t1": 16.07,
+  "preview": 2
+ },
+ {
+  "id": "design_crew_b_2.touchdown",
+  "voice": "crew_b",
+  "file": "design_crew_b_2.mp3",
+  "text": "TOUCHDOWN!",
+  "t0": 17.13,
+  "t1": 17.99,
+  "preview": 2
+ },
+ {
+  "id": "design_crew_b_2.west",
+  "voice": "crew_b",
+  "file": "design_crew_b_2.mp3",
+  "text": "WEST!",
+  "t0": 19.0,
+  "t1": 19.65,
+  "preview": 2
+ },
+ {
+  "id": "design_crew_b_2.extra_cheese",
+  "voice": "crew_b",
+  "file": "design_crew_b_2.mp3",
+  "text": "EXTRA CHEESE!",
+  "t0": 20.4,
+  "t1": 21.63,
+  "preview": 2
+ },
+ {
+  "id": "design_crew_b_2.kay_so",
+  "voice": "crew_b",
+  "file": "design_crew_b_2.mp3",
+  "text": "KAY-SO!",
+  "t0": 22.27,
+  "t1": 23.24,
+  "preview": 2
+ },
+ {
+  "id": "design_crew_b_2.drip",
+  "voice": "crew_b",
+  "file": "design_crew_b_2.mp3",
+  "text": "DRIP!",
+  "t0": 24.19,
+  "t1": 24.63,
+  "preview": 2
+ },
+ {
+  "id": "design_crew_b_2.come_on",
+  "voice": "crew_b",
+  "file": "design_crew_b_2.mp3",
+  "text": "COME ON!",
+  "t0": 25.87,
+  "t1": 26.5,
+  "preview": 2
+ },
+ {
+  "id": "design_crew_b_2.ha",
+  "voice": "crew_b",
+  "file": "design_crew_b_2.mp3",
+  "text": "HA!",
+  "t0": 27.66,
+  "t1": 28.1,
+  "preview": 2
+ },
+ {
+  "id": "design_captain_0.flight_attendants_prepare_for_takeoff",
+  "voice": "captain",
+  "file": "design_captain_0.mp3",
+  "text": "Flight attendants, prepare for takeoff.",
+  "t0": 0.07,
+  "t1": 2.42,
+  "preview": 0
+ },
+ {
+  "id": "design_captain_0.we_ve_begun_our_final_approach",
+  "voice": "captain",
+  "file": "design_captain_0.mp3",
+  "text": "We've begun our final approach.",
+  "t0": 2.83,
+  "t1": 4.59,
+  "preview": 0
+ },
+ {
+  "id": "design_captain_0.seatbelts_on_everyone_it_s_going_to_be_a",
+  "voice": "captain",
+  "file": "design_captain_0.mp3",
+  "text": "Seatbelts on, everyone. It's going to be a good night.",
+  "t0": 5.31,
+  "t1": 8.47,
+  "preview": 0
+ },
+ {
+  "id": "design_captain_1.flight_attendants_prepare_for_takeoff",
+  "voice": "captain",
+  "file": "design_captain_1.mp3",
+  "text": "Flight attendants, prepare for takeoff.",
+  "t0": 0.04,
+  "t1": 5.08,
+  "preview": 1
+ },
+ {
+  "id": "design_captain_1.we_ve_begun_our_final_approach",
+  "voice": "captain",
+  "file": "design_captain_1.mp3",
+  "text": "We've begun our final approach.",
+  "t0": 5.9,
+  "t1": 7.66,
+  "preview": 1
+ },
+ {
+  "id": "design_captain_1.seatbelts_on_everyone_it_s_going_to_be_a",
+  "voice": "captain",
+  "file": "design_captain_1.mp3",
+  "text": "Seatbelts on, everyone. It's going to be a good night.",
+  "t0": 8.16,
+  "t1": 9.69,
+  "preview": 1
+ },
+ {
+  "id": "design_captain_2.flight_attendants_prepare_for_takeoff",
+  "voice": "captain",
+  "file": "design_captain_2.mp3",
+  "text": "Flight attendants, prepare for takeoff.",
+  "t0": 0.02,
+  "t1": 2.63,
+  "preview": 2
+ },
+ {
+  "id": "design_captain_2.we_ve_begun_our_final_approach",
+  "voice": "captain",
+  "file": "design_captain_2.mp3",
+  "text": "We've begun our final approach.",
+  "t0": 3.15,
+  "t1": 5.18,
+  "preview": 2
+ },
+ {
+  "id": "design_captain_2.seatbelts_on_everyone_it_s_going_to_be_a",
+  "voice": "captain",
+  "file": "design_captain_2.mp3",
+  "text": "Seatbelts on, everyone. It's going to be a good night.",
+  "t0": 5.61,
+  "t1": 9.31,
+  "preview": 2
+ }
+]
