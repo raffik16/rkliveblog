@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Queso Shower: launch reel</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@900&family=Inter:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* The launch reel, 1080 x 1920, drawn one frame at a time: render.cjs calls frame(t) and screenshots.
+   ?dir=<identity build dir>. window.GEO (geometry.json) and window.REEL (reel.json) are passed in.
+   Everything that matters stays inside Instagram's safe area: x 80-920, y 220-1480. */
+html,body{margin:0;background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Unbounded,sans-serif}
+#bg{position:absolute;inset:0;background:radial-gradient(ellipse 90% 60% at 50% 36%, #4a1a78 0%, #2a0f4a 55%, #12051f 100%)}
+#flash{position:absolute;left:0;right:0;top:0;height:0;background:#ffc53d}
+.fleck{position:absolute;border-radius:22%}
+#string{position:absolute;width:12px;margin-left:-6px;top:0;background:#12061f}
+#ball{position:absolute;transform-origin:50% 0}
+#drip{position:absolute;left:-770px;top:0;width:2160px;transform-origin:50% 0}
+.line{position:absolute;left:80px;right:80px;text-align:center;font-weight:900;letter-spacing:-.01em;line-height:1;white-space:nowrap}
+.w{display:inline-block;margin:0 .14em}
+#kicker{position:absolute;left:0;right:0;top:250px;text-align:center;font:700 38px Inter;letter-spacing:.3em;color:#ffc53d}
+#endcard{position:absolute;left:80px;right:80px;top:1110px;text-align:center;opacity:0}
+#endcard .k{font:700 34px Inter;letter-spacing:.22em;color:#fff;opacity:.85;margin-top:36px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg"></div><div id="flecks"></div><div id="flash"></div>
+  <div id="kicker">SAT · 2:00 AM</div>
+  <div id="lyrics"></div>
+  <div id="you" class="line" style="top:1110px;font-size:250px;height:260px;opacity:0;color:#ffc53d">YOU.</div>
+  <div id="you2" class="line" style="top:1110px;font-size:250px;height:260px;opacity:0;color:#1b0d2a">YOU.</div>
+  <div id="string"></div><img id="ball">
+  <img id="drip">
+  <div id="endcard"><img id="word" style="width:900px;display:block;margin:0 auto">
+    <div class="k">NEW ALBUM · NEVER LOOKED BETTER</div><div class="k" style="color:#ffc53d;opacity:1;margin-top:16px;font-size:42px">LINK IN BIO</div></div>
+</div>
+<script>
+const q = new URLSearchParams(location.search), DIR = q.get('dir');
+const G = window.GEO, D = window.REEL, S = D.sections, B = D.beat;
+const QUESO = '#ffc53d', INK = '#1b0d2a';
+const $ = id => document.getElementById(id);
+const svg = n => `file://${DIR}/svg/${n}.svg`;
+$('ball').src = svg('symbol-colour'); $('drip').src = svg('drip-edge-colour'); $('word').src = svg('wordmark-queso');
+
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = x => 1 - (1 - clamp(x)) ** 3;
+const back = x => { x = clamp(x); const c = 1.9; return 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2; };
+const lerp = (a, b, x) => a + (b - a) * clamp(x);
+const env = (name, t) => D[name][clamp(Math.round(t * D.fps), 0, D[name].length - 1)];
+
+// mirror-ball light on the walls, fixed by a seed so every render matches
+let seed = 11; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const cols = ['#ffffff', '#ffffff', '#ffffff', '#cdc8ea', '#cdc8ea', '#ffe27a', '#ff5fa2'];
+const flecks = Array.from({ length: 90 }, () => ({
+  x: rnd() * 1180 - 50, y: 120 + rnd() * 1760, s: 5 + rnd() ** 2 * 16, c: cols[Math.floor(rnd() * cols.length)],
+  o: 0.25 + rnd() * 0.6, r: rnd() * 40 - 20, hot: rnd() < 0.35, depth: 0.6 + rnd() * 0.8,
+}));
+$('flecks').innerHTML = flecks.map((f, i) => `<div class="fleck" id="f${i}" style="width:${f.s}px;height:${f.s}px;background:${f.c};box-shadow:0 0 ${f.s * 1.8}px ${f.c}"></div>`).join('');
+
+// the lyric lines: words appear on the singer's own timing
+const W = D.words.map(w => ({ ...w, text: w.text.toUpperCase().replace(/[,.]$/, m => m === '.' ? '.' : '') }));
+const lines = [
+  { top: 1120, size: 96, words: [0, 1], until: S.cut }, { top: 1236, size: 96, words: [2, 3, 4], until: S.cut },
+  { top: 1352, size: 96, words: [5], until: S.cut },
+  { top: 1120, size: 92, words: [6, 7], until: S.drop }, { top: 1232, size: 92, words: [8, 9], until: S.drop },
+  { top: 1344, size: 92, words: [10], until: S.drop, dash: true },
+];
+$('lyrics').innerHTML = lines.map((l, i) => `<div class="line" id="l${i}" style="top:${l.top}px;font-size:${l.size}px;color:${QUESO}">` +
+  l.words.map(k => `<span class="w" id="w${k}">${W[k].text}${l.dash ? '—' : ''}</span>`).join('') + '</div>').join('') +
+  `<div class="line" id="lo" style="top:1150px;font-size:84px;color:#fff;white-space:normal;line-height:1.15"></div>`;
+// fit each line to the safe width (840 px), once the display face has loaded
+function fit() {
+  for (let i = 0; i < lines.length; i++) {
+    const el = $('l' + i); el.style.display = 'block'; el.style.fontSize = lines[i].size + 'px';
+    const w = [...el.children].reduce((a, c) => a + c.getBoundingClientRect().width, 0) * 1.08;
+    if (w > 840) el.style.fontSize = lines[i].size * 840 / w + 'px';
+  }
+}
+
+const sym = G.symbol, side = sym.side, [bx, by] = sym.ball, R = sym.R;
+
+window.frame = t => {
+  const drop = t - S.drop, beatInDrop = drop / B;
+  const kick = env('kick', t), snare = env('snare', t), level = env('level', t);
+
+  // the ball: hangs from the top edge, grows through the build, holds its breath in the gap, then bounces
+  let r = 190, cy = 620, sway = 2.5 * Math.sin(t * 1.4);
+  if (t >= S.cut) { r = lerp(190, 230, (t - S.cut) / 1.2); cy = 620; sway = 1.2 * Math.sin(t * 2.2); }
+  if (t >= S.with_) { const x = (t - S.with_) / (S.drop - S.with_); r = lerp(230, 290, x * x); cy = lerp(620, 680, x); sway = 0; }
+  if (drop >= 0) {
+    r = 300; cy = 690;
+    const swing = Math.exp(-drop * 1.2) * Math.sin(drop * 5.5);   // knocked by the drop, settles
+    sway = 6 * swing;
+    if (t >= S.drop + 12 * B) { const x = ease((t - S.drop - 12 * B) / 0.4); r = lerp(300, 250, x); cy = lerp(690, 640, x); }
+  }
+  if (t >= S.stutter && t < S.hook) {   // each "Lo-" kicks it
+    const hit = D.stutter.filter(h => h <= t).pop(); r *= 1 + 0.07 * Math.exp(-(t - hit) / 0.06);
+  }
+  const pump = drop >= 0 ? 1 + 0.07 * kick : t >= S.cut && t < S.with_ ? 1 + 0.035 * kick : 1;
+  const k = r * pump / R, w = side * k;
+  const shake = drop >= 0 ? [2, 6, 10, 14].map(b => b * B).reduce((s, tb) => s + (drop >= tb ? 14 * Math.exp(-(drop - tb) / 0.09) : 0), 0) : 0;
+  const sx = shake * Math.sin(t * 91), sy = shake * Math.cos(t * 77);
+  const ball = $('ball');
+  ball.style.width = w + 'px';
+  ball.style.left = 540 - bx * k + sx + 'px';
+  ball.style.top = cy - by * k + sy + 'px';
+  const pivotY = cy - by * k + sy;   // swing about the top of the frame, string and ball together
+  ball.style.transformOrigin = `${bx * k}px ${-pivotY}px`;
+  ball.style.transform = `rotate(${sway}deg)`;
+  const st = $('string');
+  st.style.left = 540 + sx + 'px'; st.style.height = cy - 1.3 * r + 'px';
+  st.style.transformOrigin = '50% 0'; st.style.transform = `rotate(${sway}deg)`;
+
+  // light: dim in the break, brighter in the build, gone in the gap, strobing (gently) in the drop
+  let speed = 22, bright = 0.45 + 0.5 * level;
+  if (t >= S.cut) { speed = 60; bright = 0.6 + 0.4 * level; }
+  if (t >= S.with_ && drop < 0) bright = lerp(0.6, 0.08, (t - S.with_) / 0.5);
+  if (drop >= 0) { speed = 150; bright = 0.75 + 0.25 * level; }
+  const travel = t < S.cut ? t * 22 : t < S.drop ? S.cut * 22 + (t - S.cut) * 60 : S.cut * 22 + (S.drop - S.cut) * 60 + drop * 150;
+  flecks.forEach((f, i) => {
+    const el = $('f' + i), x = ((f.x + travel * f.depth) % 1180 + 1180) % 1180 - 50;
+    const pop = f.hot && drop >= 0 ? snare : f.hot && t >= S.stutter && t < S.hook ? 0.8 * Math.exp(-(t - D.stutter.filter(h => h <= t).pop()) / 0.05) : 0;
+    el.style.transform = `translate(${x}px,${f.y}px) rotate(${f.r + travel * 0.05}deg) scale(${1 + pop})`;
+    el.style.opacity = clamp(f.o * bright + pop * 0.5);
+  });
+
+  // the drop: queso floods the frame, then drains up into the drip edge. One flood, never a strobe.
+  const drain = drop < 0 ? 0 : clamp((drop - 0.07) / 0.34) ** 2;     // 0 = full, 1 = drained
+  const curtain = drop < 0 ? 0 : 1920 * (1 - drain);
+  $('flash').style.height = curtain + 'px';
+  const flash = drop >= 0 && curtain > 1240 ? 1 : 0;                   // is YOU. under the queso?
+  $('bg').style.filter = drop < 0 && t >= S.with_ ? `brightness(${lerp(1, 0.55, (t - S.with_) / 0.6)})` : 'none';
+
+  // the drip edge comes down with the drop
+  const drip = $('drip');
+  drip.style.transform = `translateY(${drop < 0 ? -460 : Math.max(curtain - 20, 0) + 24 * (1 - back(drain))}px) scaleY(${drop >= 0 ? 1 + 0.05 * kick : 1})`;
+
+  // words
+  $('kicker').style.opacity = drop < 0 ? 1 : 0;
+  lines.forEach((l, i) => {
+    const el = $('l' + i), on = t < l.until && (i < 3 ? true : t >= S.hook);
+    el.style.display = on ? 'block' : 'none';
+    l.words.forEach(kw => {
+      const s = $('w' + kw), a = (t - W[kw].t + 0.03) / 0.12;
+      s.style.opacity = clamp(a);
+      s.style.transform = `translateY(${lerp(18, 0, ease(a))}px) scale(${lerp(1.12, 1, ease(a))})`;
+    });
+  });
+  const lo = $('lo');
+  if (t >= S.stutter && t < S.hook) {
+    const n = D.stutter.filter(h => h <= t).length;
+    lo.innerHTML = Array.from({ length: n }, (_, j) => `<span class="w" style="font-size:${j < 4 ? 92 : 64}px;color:${j === n - 1 ? QUESO : '#fff'}">LO</span>` + (j === 3 ? '<br>' : '')).join(' ');
+    lo.style.display = 'block';
+  } else lo.style.display = 'none';
+  // YOU. in ink where the queso still covers it, in queso where it has drained
+  const youOn = drop >= 0 && drop < 4 * B + 0.15;
+  const cut = clamp(curtain - 1110, 0, 260);
+  const youT = youOn ? `scale(${lerp(1.15, 1, ease(drop / 0.15))})` : 'none';
+  for (const [id, clip] of [['you', `inset(${cut}px 0 0 0)`], ['you2', `inset(0 0 ${260 - cut}px 0)`]]) {
+    const el = $(id); el.style.opacity = youOn ? 1 : 0; el.style.transform = youT; el.style.clipPath = clip;
+  }
+
+  // end card: the name and where to hear it
+  const e = (t - S.drop - 12 * B) / 0.35;
+  $('endcard').style.opacity = clamp(e);
+  $('endcard').style.transform = `translateY(${lerp(40, 0, ease(e))}px)`;
+};
+
+Promise.all([document.fonts.ready, ...[...document.images].map(i => i.complete ? 1 : new Promise(r => { i.onload = i.onerror = r; }))])
+  .then(() => { fit(); window.frame(0); document.body.dataset.ready = 1; });
+</script>
+</body>
+</html>

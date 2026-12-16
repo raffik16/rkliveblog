@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Queso Shower: launch posts</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* The launch posts. ?dir=<identity build dir>&art=<album art PNG dir>&post=<name>
+   Feed posts are 1080 x 1440 (3:4, the profile grid's shape): everything that matters sits inside
+   the 4:5 area too (45 px in from top and bottom), in case the app crops to 4:5.
+   The reel cover is 1080 x 1920; the grid shows its middle 3:4 (y 240-1680). */
+html,body{margin:0}
+.post{position:relative;width:1080px;height:1440px;overflow:hidden;font-family:Inter,sans-serif;color:#fff}
+.night{background:radial-gradient(ellipse 90% 70% at 50% 35%, #4a1a78 0%, #2a0f4a 55%, #12051f 100%)}
+.queso{background:#ffc53d;color:#1b0d2a}
+.u{font-family:Unbounded,sans-serif;font-weight:900;letter-spacing:-.01em;line-height:1;text-transform:uppercase}
+.k{font:700 30px Inter;letter-spacing:.26em;text-transform:uppercase}
+.c{position:absolute;left:0;right:0;text-align:center}
+.fleck{position:absolute;border-radius:22%}
+.swipe{position:absolute;right:64px;bottom:84px;font:700 26px Inter;letter-spacing:.2em;opacity:.7}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const q = new URLSearchParams(location.search);
+const DIR = q.get('dir'), ART = q.get('art'), POST = q.get('post');
+const G = window.GEO, P = G.palette;
+const svg = n => `file://${DIR}/svg/${n}.svg`;
+const art = n => `file://${ART}/${n}.png`;
+
+let seed = 5; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+function flecks(n, w, h, top = 0) {
+  const cols = ['#ffffff', '#ffffff', '#cdc8ea', '#cdc8ea', '#ffe27a', '#ff5fa2'];
+  return Array.from({ length: n }, () => {
+    const s = 5 + rnd() ** 2 * 14, c = cols[Math.floor(rnd() * cols.length)];
+    return `<div class="fleck" style="left:${rnd() * w}px;top:${top + rnd() * (h - top)}px;width:${s}px;height:${s}px;background:${c};
+      opacity:${(0.25 + rnd() * 0.55).toFixed(2)};transform:rotate(${(rnd() * 40 - 20).toFixed(0)}deg);box-shadow:0 0 ${s * 1.7}px ${c}"></div>`;
+  }).join('');
+}
+// the symbol placed by its ball: centre (cx, cy), ball radius r
+function ball(cx, cy, r, name = 'symbol-colour', string = false) {
+  const s = G.symbol, k = r / s.R;
+  const str = string ? `<div style="position:absolute;left:${cx - 6}px;top:0;width:12px;height:${cy - 1.3 * r}px;background:#12061f"></div>` : '';
+  return str + `<img src="${svg(name)}" style="position:absolute;width:${s.side * k}px;left:${cx - s.ball[0] * k}px;top:${cy - s.ball[1] * k}px">`;
+}
+const drip = (left = -770) => `<img src="${svg('drip-edge-colour')}" style="position:absolute;left:${left}px;top:0;width:2160px">`;
+const word = (w, top, tone = 'queso') => `<img src="${svg('wordmark-' + tone)}" style="position:absolute;width:${w}px;left:${540 - w / 2}px;top:${top}px">`;
+
+const TRACKS = [
+  ['Fri', '5:59 pm', 'Out of Office', 'tech house'], ['Fri', '7:40 pm', 'Golden Hour', 'moombahton'],
+  ['Fri', '11:20 pm', 'Plus One', 'UK garage'], ['Sat', '12:40 am', 'Can’t Hear You', 'drum & bass'],
+  ['Sat', '2:00 am', 'Bite Size', 'dubstep'], ['Sat', '4:30 am', 'Don’t Let It End', 'acid techno'],
+  ['Sat', '6:10 am', 'Say It Back', '2-step'],
+];
+
+const posts = {
+  // 1 · Hello. The grid tile asks the question the whole act runs on.
+  'intro-1': () => `<div class="post night">${flecks(46, 1080, 1440, 260)}${drip(-640)}
+    ${ball(540, 640, 250, 'symbol-colour', true)}
+    <div class="c u" style="top:1040px;font-size:96px;color:${P.QUESO}">Who's behind<br>the shades?</div>
+    <div class="swipe">SWIPE →</div></div>`,
+  'intro-2': () => `<div class="post queso">
+    ${ball(540, 300, 700)}
+    <div class="c u" style="top:1080px;font-size:108px">The shades<br>stay on.</div>
+    <div class="c" style="top:1318px;font:600 32px/1.35 Inter;opacity:.85">A masked DJ, making dance music with AI tools.</div></div>`,
+  'intro-3': () => `<div class="post night">${flecks(40, 1080, 1440)}
+    <div class="c k" style="top:120px;color:${P.QUESO}">First album</div>
+    <img src="${art('cover')}" style="position:absolute;left:250px;top:196px;width:580px;border-radius:6px;box-shadow:0 30px 80px rgba(0,0,0,.55)">
+    <div class="c u" style="top:860px;font-size:62px;color:${P.QUESO}">One weekend.<br>Seven songs.</div>
+    <div class="c" style="top:1020px;font:600 34px Inter;opacity:.85">Friday 5:59 pm → Saturday 6:10 am</div>
+    <div class="c" style="top:1150px"><span style="display:inline-block;background:${P.QUESO};color:${P.INK};border-radius:999px;padding:28px 54px;font:900 38px Unbounded;letter-spacing:.02em">FOLLOW FOR THE DROP</span></div></div>`,
+
+  // 3 · The album. Posted last, so it sits top left of the grid.
+  'album-1': () => `<div class="post night">${flecks(40, 1080, 1440)}
+    <div class="c k" style="top:104px;color:${P.QUESO}">New album · out now</div>
+    <img src="${art('cover')}" style="position:absolute;left:110px;top:176px;width:860px;border-radius:6px;box-shadow:0 36px 90px rgba(0,0,0,.6)">
+    ${word(620, 1080)}
+    <div class="c k" style="top:1296px;opacity:.85">Listen · link in bio</div></div>`,
+  'album-2': () => `<div class="post night">${flecks(30, 1080, 1440)}
+    <div class="c u" style="top:96px;font-size:58px;color:${P.QUESO}">One weekend,<br>seven songs</div>
+    <div style="position:absolute;left:96px;right:96px;top:268px">
+      ${TRACKS.map(([d, t, n, g], i) => `<div style="display:flex;align-items:center;gap:30px;height:150px;border-top:${i ? '1.5px solid rgba(255,255,255,.14)' : 'none'}">
+        <img src="${art('track-0' + (i + 1))}" style="width:112px;height:112px;border-radius:6px;flex:none">
+        <div style="width:200px;flex:none"><div class="k" style="font-size:22px;color:${P.QUESO};letter-spacing:.16em">${d} ${t}</div></div>
+        <div style="flex:1"><div style="font:900 38px Unbounded;letter-spacing:-.01em">${n}</div>
+          <div style="font:500 24px Inter;opacity:.7;margin-top:8px">${g}</div></div>
+        <div style="font:700 24px Inter;opacity:.5">0${i + 1}</div></div>`).join('')}
+    </div></div>`,
+  'album-3': () => `<div class="post queso">
+    <div class="c k" style="top:150px">Track 5 · Bite Size · Sat 2:00 am</div>
+    <div class="c u" style="top:300px;font-size:104px;line-height:1.08">Falling<br>in love<br>on the<br>weekend…</div>
+    <div class="c u" style="top:870px;font-size:62px;line-height:1.15">Love never<br>looked better…<br>with you.</div>
+    ${word(420, 1180, 'ink')}
+    <div class="c" style="top:1310px;font:600 26px Inter;opacity:.75">Made with AI tools · Voices: elevenlabs.io</div></div>`,
+
+  // 2 · The reel's cover. The grid shows its middle 3:4.
+  'reel-cover': () => `<div class="post queso" style="height:1920px">
+    <div class="c k" style="top:330px">Bite Size · Sat 2:00 am</div>
+    ${ball(540, 800, 300, 'symbol-colour')}
+    <div class="c u" style="top:1250px;font-size:92px;line-height:1.08">Love never<br>looked better<br>with—</div></div>`,
+
+  grid: () => {
+    const T = q.get('tiles'), tile = (f, crop) => `<div style="width:356px;height:475px;overflow:hidden;position:relative;background:#000">
+      <img src="file://${T}/${f}" style="position:absolute;width:356px;left:0;top:${crop ? -80 : 0}px"></div>`;
+    return `<div style="width:1080px;background:#fff;color:#111;font-family:Inter,sans-serif;padding-bottom:6px">
+      <div style="padding:40px 44px 30px;display:flex;gap:44px;align-items:center">
+        <div style="position:relative;width:190px;height:190px;border-radius:50%;overflow:hidden;flex:none;
+          background:radial-gradient(circle, #4a1a78 0%, ${P.NIGHT} 55%, #160726 100%)">${ball(95, 95, 47)}</div>
+        <div><div style="font:700 40px Inter">quesoshower</div>
+          <div style="font:500 28px Inter;margin-top:14px;color:#555">3 posts</div></div></div>
+      <div style="padding:0 44px 34px;font:500 28px/1.45 Inter">
+        <b>Queso Shower | Masked DJ</b><br><span style="color:#777">DJ</span><br>
+        Masked DJ 🧀 dance music made with AI tools<br>Album: Never Looked Better ↓<br>Bookings: DM<br>
+        <span style="color:#00376b;font-weight:600">soundcloud.com/quesoshower</span></div>
+      <div style="display:flex;gap:6px">${tile('album-1.png')}${tile('reel-cover.png', true)}${tile('intro-1.png')}</div></div>`;
+  },
+};
+
+root.innerHTML = `<div id="out">${posts[POST]()}</div>`;
+Promise.all([document.fonts.ready, ...[...document.images].map(i => i.complete ? 1 : new Promise(r => { i.onload = i.onerror = r; }))])
+  .then(() => document.body.dataset.ready = 1);
+</script>
+</body>
+</html>
