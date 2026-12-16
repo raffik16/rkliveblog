@@ -45,7 +45,10 @@ const STEPS_PER_BAR = 16
 const KIT_RATE = 48000
 // How long a drum lights its pad for
 const HIT_LIGHT = 0.11
-const SILENCE_URL = '/static/audio/silence.wav'
+// A second of silence for older iPhones (see openSession). MP3, because iOS keeps compressed
+// audio playing with the silent switch on but not uncompressed; a file, because the site's
+// Content-Security-Policy does not allow media from blob URLs.
+const SILENCE_URL = '/static/audio/silence.mp3'
 
 export interface Readout {
   /** The bass voice sounding now, or null between notes */
@@ -74,6 +77,10 @@ interface Played {
 }
 
 type AudioSessionNavigator = Navigator & { audioSession?: { type: string } }
+type AutoplayNavigator = Navigator & {
+  userActivation?: { hasBeenActive: boolean }
+  getAutoplayPolicy?: (type: 'audiocontext') => string
+}
 
 const isIOS = () =>
   /iP(hone|ad|od)/.test(navigator.userAgent) ||
@@ -101,6 +108,10 @@ export class DropEngine {
   private muted = new Set<Part>()
   private looping = false
   private playing = false
+  /** Play as soon as the browser allows sound (see autoplay) */
+  private waiting = false
+  /** There has been a click, tap or key press, and the page starts a waiting song after one */
+  private pressed = false
   /** Bumped by every play and stop, so a play still waiting for the kit knows it was cancelled */
   private token = 0
   private timer: ReturnType<typeof setInterval> | null = null
@@ -118,8 +129,8 @@ export class DropEngine {
 
   /** The block Play starts from */
   cursor = 0
-  /** Called when the song plays to its end */
-  onEnd: (() => void) | null = null
+  /** Called when the song starts, stops or ends, and when the browser starts or stops its sound */
+  onChange: (() => void) | null = null
 
   constructor(mix: Mix) {
     this.mix = mix
@@ -133,6 +144,11 @@ export class DropEngine {
     return this.playing
   }
 
+  /** The song will start as soon as the browser allows sound, which may need a tap first */
+  get isWaiting() {
+    return this.waiting
+  }
+
   private get beat() {
     return 60 / this.mix.tempo
   }
@@ -143,10 +159,19 @@ export class DropEngine {
 
   /** Render the drums. Call on arrival: it takes a moment, and needs no permission to make sound. */
   prepare() {
-    if (!this.kitPromise) {
-      this.kitPromise = renderKit(KIT_RATE, 60 / TEMPO).then((kit) => (this.kit = kit))
-    }
+    this.kitPromise ??= renderKit(KIT_RATE, 60 / TEMPO).then(
+      (kit) => (this.kit = kit),
+      (error) => {
+        // Not kept, so the next press of Play tries again
+        this.kitPromise = null
+        throw error
+      }
+    )
     return this.kitPromise
+  }
+
+  private changed() {
+    this.onChange?.()
   }
 
   // ---------------------------------------------------------------------- starting audio
@@ -163,6 +188,8 @@ export class DropEngine {
       }
       return
     }
+    // Older versions of iOS have no audioSession. There, an <audio> element that is playing
+    // puts the whole page in the playback category, so a loop of silence does the same job.
     if (!isIOS()) return
     const audio = new Audio(SILENCE_URL)
     audio.loop = true
@@ -172,37 +199,64 @@ export class DropEngine {
     this.silence = audio
   }
 
+  // Everything here can run inside the click, tap or key press that called it, which is what
+  // iOS needs: the context made and told to resume, and the silent track started, before
+  // anything waits for anything
   private start(): AudioContext | null {
-    if (this.ctx) {
-      if (this.ctx.state !== 'running') this.ctx.resume().catch(() => {})
-      return this.ctx
+    if (!this.ctx) {
+      const Ctor =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
+      if (!Ctor) return null
+      this.openSession()
+      try {
+        this.ctx = new Ctor()
+      } catch {
+        return null
+      }
+      this.ctx.addEventListener('statechange', this.stateChange)
+      this.room = roomImpulse(this.ctx, ROOM_SECONDS)
+      this.master = buildMaster(this.ctx, this.room, this.mix)
     }
-    const Ctor =
-      window.AudioContext ||
-      (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
-    if (!Ctor) return null
-    this.openSession()
-    let ctx: AudioContext
-    try {
-      ctx = new Ctor()
-    } catch {
-      return null
-    }
-    this.room = roomImpulse(ctx, ROOM_SECONDS)
-    this.master = buildMaster(ctx, this.room, this.mix)
-    this.ctx = ctx
-    return ctx
+    if (this.silence?.paused) this.silence.play().catch(() => {})
+    if (this.ctx.state !== 'running') this.ctx.resume().catch(() => {})
+    return this.ctx
   }
 
-  /** Call from any click, tap or key press: it is what lets the browser make sound */
+  // The browser started the sound, or stopped it (an iPhone does for a phone call). Started
+  // without a press, it allowed autoplay: play. After a press, the press starts the song
+  // itself (Drop.tsx), so a tap on PLAY is never taken as two.
+  private stateChange = () => {
+    if (this.waiting && !this.pressed && this.ctx?.state === 'running') this.play()
+    else this.changed()
+  }
+
+  /** Call from every click, tap and key press: it is what lets the browser make sound */
   unlock() {
+    this.pressed = true
     this.start()
-    if (this.silence?.paused) this.silence.play().catch(() => {})
+  }
+
+  /**
+   * Play as soon as the browser lets the page make sound. Most only do after a click, tap or
+   * key press on the page; the site's pages are one document, so a click on the way here
+   * counts, and then the song starts now. Otherwise it waits for the first press anywhere.
+   */
+  autoplay() {
+    if (this.playing) return
+    this.waiting = true
+    this.changed()
+    // No press yet, so the answer is no (unless the browser says otherwise): don't ask. The
+    // first tap makes the audio itself, the way iOS likes it.
+    const { userActivation, getAutoplayPolicy } = navigator as AutoplayNavigator
+    const allowed = getAutoplayPolicy?.call(navigator, 'audiocontext') === 'allowed'
+    if (!allowed && userActivation && !userActivation.hasBeenActive) return
+    if (this.start()?.state === 'running') this.play()
   }
 
   /** The tab is hidden. Playing, the song carries on (see HIDDEN_LOOKAHEAD); stopped, the clock rests. */
   sleep() {
-    if (this.playing) return
+    if (this.playing || !this.ctx) return
     this.silence?.pause()
     if (this.ctx?.state === 'running') this.ctx.suspend().catch(() => {})
   }
@@ -214,13 +268,28 @@ export class DropEngine {
   // --------------------------------------------------------------------------- transport
 
   /** Start from the cursor's block */
-  async play() {
+  play() {
+    this.waiting = false
     const ctx = this.start()
-    if (!ctx || this.playing) return
+    if (!ctx || this.playing) return this.changed()
     const token = ++this.token
     this.playing = true
-    if (!this.kit) await this.prepare()
-    if (token !== this.token) return
+    this.changed()
+    if (this.kit) return this.begin(ctx)
+    this.prepare().then(
+      () => {
+        if (token === this.token) this.begin(ctx)
+      },
+      () => {
+        // The drums could not be made: give the button back
+        if (token !== this.token) return
+        this.playing = false
+        this.changed()
+      }
+    )
+  }
+
+  private begin(ctx: AudioContext) {
     this.step = this.cursor * STEPS_PER_BLOCK
     this.nextTime = ctx.currentTime + 0.06
     this.ending = null
@@ -255,6 +324,7 @@ export class DropEngine {
       g.cancelScheduledValues(this.ctx.currentTime)
       g.setTargetAtTime(1, this.ctx.currentTime, 0.005)
     }
+    this.changed()
   }
 
   /** Go to a block: at the next bar line while playing, or straight away while stopped */
@@ -346,9 +416,8 @@ export class DropEngine {
   }
 
   private finish() {
-    this.halt()
     this.cursor = 0
-    this.onEnd?.()
+    this.halt()
   }
 
   private scheduleStep(step: number, time: number) {
@@ -503,9 +572,12 @@ export class DropEngine {
 
   dispose() {
     this.token++
+    this.waiting = false
+    this.pressed = false
     this.halt()
     this.silence?.pause()
     this.silence = null
+    this.ctx?.removeEventListener('statechange', this.stateChange)
     this.ctx?.close().catch(() => {})
     this.ctx = null
     this.master = null

@@ -591,6 +591,18 @@
   box-shadow: 0 0 14px 4px var(--ed-signal);
 }
 
+/* Waiting for the first press to start the song (engine.autoplay): PLAY's light breathes */
+.device[data-waiting] .button[data-tone='play']::before {
+  animation: invite 1.4s ease-in-out infinite;
+}
+
+@keyframes invite {
+  50% {
+    background: var(--ed-signal);
+    box-shadow: 0 0 12px 2px var(--ed-signal);
+  }
+}
+
 .button:focus-visible,
 .tab:focus-visible,
 .step:focus-visible,
@@ -1211,6 +1223,11 @@
   .step[data-queued] .stepLed {
     animation: none;
     background: #fff;
+  }
+
+  .device[data-waiting] .button[data-tone='play']::before {
+    animation: none;
+    background: var(--ed-signal);
   }
 
   .cap,

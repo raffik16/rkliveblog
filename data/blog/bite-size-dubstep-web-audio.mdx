@@ -12,7 +12,7 @@ layout: PostLayout
 
 [**Play Bite Size**](/drop)
 
-Press **Play** on that page and wait for the drop at 0:27. There is no audio file anywhere: the track is written out as notes in a TypeScript file, and the browser plays it the way the [Pocket Synth](/blog/pocket-synth-web-audio) plays its sixteen-step pattern, with oscillators, filters and noise, scheduled a few milliseconds ahead on the audio clock.
+The song starts as that page opens (if your browser wants a tap first, tap anywhere on it), and the drop lands at 0:27. There is no audio file anywhere: the track is written out as notes in a TypeScript file, and the browser plays it the way the [Pocket Synth](/blog/pocket-synth-web-audio) plays its sixteen-step pattern, with oscillators, filters and noise, scheduled a few milliseconds ahead on the audio clock.
 
 The brief was heavy dubstep in the spirit of early-2010s Skrillex: 140 BPM, half-time drums, a long build with a snare roll that speeds up, two beats of near silence, and then a drop where the bass talks. Not a cover of anything. It is an original track in F minor, called Bite Size, and every sound in it is made in code as it plays.
 
@@ -166,6 +166,8 @@ The page is the Pocket Synth's hardware body with new controls:
 - **The screen** draws the sound as a scope over a spectrum, and over that, in pink, the shape of the bass voice's filter at that moment: the wobble's low-pass swinging open and shut, the growl's three formant peaks sliding between vowels. Along the bottom is the whole song, sixteen bars of loudness with a playhead.
 
 Unlike the Pocket Synth, Bite Size keeps playing when you switch tabs. A background tab's timers fire about once a second, so while the page is hidden the scheduler looks 1.6 seconds ahead instead of 120 ms.
+
+It also starts by itself. Browsers keep a page quiet until the visitor has clicked, tapped or pressed a key on it, and the link at the top of this post counts: the site's pages are one document, so the click that opens the player is the one that lets it play. Opened any other way, the screen says TAP ANYWHERE TO PLAY and the light on **Play** breathes. The first press anywhere starts the song, after that press has done its own job, so a tap on a block starts the song at that block. On an iPhone the audio is created and started inside that tap, before anything else waits for anything, which is what iOS asks for.
 
 ## Things to Try
 

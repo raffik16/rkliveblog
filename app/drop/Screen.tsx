@@ -19,6 +19,8 @@ import styles from './drop.module.css'
 export interface ScreenState {
   mix: Mix
   playing: boolean
+  /** The song starts as soon as the browser allows sound, which may need a press first */
+  waiting: boolean
   looping: boolean
   /** The control last moved and when (performance.now), so its page can be shown for a moment */
   focus: { key: MixKey; at: number } | null
@@ -228,7 +230,8 @@ export default function Screen({ engine, state }: Props) {
       g.stroke()
 
       if (!analyser || !data || !st.playing) {
-        const first = touch ? 'TAP PLAY' : 'PRESS PLAY'
+        let first = touch ? 'TAP PLAY' : 'PRESS PLAY'
+        if (st.waiting) first = touch ? 'TAP ANYWHERE TO PLAY' : 'CLICK OR PRESS A KEY TO PLAY'
         text(first, width / 2, mid - 8, 11, white(0.7), 'center', 600)
         if (half > 30) text('BEST ON HEADPHONES', width / 2, mid + 18, 8, white(0.55), 'center')
         if (!analyser || !data) return

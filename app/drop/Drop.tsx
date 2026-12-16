@@ -102,6 +102,7 @@ const Parts = memo(function Parts({ muted, onToggle }: PartsProps) {
 export default function Drop() {
   const [mix, setMix] = useState<Mix>(INITIAL_MIX)
   const [playing, setPlaying] = useState(false)
+  const [waiting, setWaiting] = useState(false)
   const [looping, setLooping] = useState(false)
   const [muted, setMuted] = useState<ReadonlySet<Part>>(NO_PARTS)
   const [colour, setColour] = useState<Colour>('raspberry')
@@ -121,18 +122,23 @@ export default function Drop() {
   renders.current++
 
   const screenState = useRef<ScreenState>(null!)
-  screenState.current = { mix, playing, looping, focus: focus.current }
+  screenState.current = { mix, playing, waiting, looping, focus: focus.current }
 
   useEffect(() => engine.setMix(mix), [engine, mix])
   useEffect(() => engine.setLoop(looping), [engine, looping])
 
   useEffect(() => {
-    engine.onEnd = () => setPlaying(false)
-    // The drums are drawn on arrival, a moment after the page is up, so PLAY starts at once
-    const id = window.setTimeout(() => engine.prepare(), 250)
+    engine.onChange = () => {
+      setPlaying(engine.isPlaying)
+      setWaiting(engine.isWaiting)
+    }
+    // The song starts by itself: now, if the browser already allows sound, or at the first
+    // click, tap or key press (below). The drums are drawn a moment after the page is up.
+    engine.autoplay()
+    const id = window.setTimeout(() => engine.prepare().catch(() => {}), 250)
     return () => {
       window.clearTimeout(id)
-      engine.onEnd = null
+      engine.onChange = null
       engine.dispose()
     }
   }, [engine])
@@ -234,16 +240,15 @@ export default function Drop() {
 
   // ---------------------------------------------------------------------------- transport
   const togglePlay = useCallback(() => {
-    if (live.current.playing) engine.stop()
+    if (engine.isPlaying) engine.stop()
     else engine.play()
-    setPlaying(!live.current.playing)
   }, [engine])
 
   const jump = useCallback(
     (block: number) => {
       engine.jump(block)
       // Stopped, the jump is immediate: draw it now rather than on the next frame
-      if (!live.current.playing) screenState.current = { ...screenState.current }
+      if (!engine.isPlaying) screenState.current = { ...screenState.current }
     },
     [engine]
   )
@@ -296,16 +301,29 @@ export default function Drop() {
     setMix((m) => ({ ...m, [def.key]: INITIAL_MIX[def.key] }))
   }, [])
 
-  // Any tap or click on the instrument makes sure audio is allowed and running, and the same
-  // touch handling as the Pocket Synth (Synth.tsx): buttons never take focus from a click, so
-  // Space stays PLAY, and a finger that shares the glass with another still presses what it
-  // lifts off
+  // Every click, tap and key press anywhere on the page lets it make sound (engine.unlock), on
+  // the way in, before anything else sees it. A song waiting for one (engine.autoplay) starts
+  // on the way out, once the press has done its own job: a tap on a block starts the song
+  // there, and a tap on PLAY starts it once rather than twice.
+  //
+  // Also the same touch handling as the Pocket Synth (Synth.tsx): buttons never take focus from
+  // a click, so Space stays PLAY, and a finger that shares the glass with another still presses
+  // what it lifts off.
   useEffect(() => {
     const stage = stageRef.current
     if (!stage) return
     const unlock = () => engine.unlock()
-    const events = ['pointerdown', 'pointerup', 'touchend', 'click'] as const
-    events.forEach((name) => stage.addEventListener(name, unlock, { capture: true, passive: true }))
+    // Not pointerdown: a finger touching the glass doesn't count as a press until it lifts
+    const events = ['pointerup', 'touchend', 'mousedown', 'click', 'keydown'] as const
+    events.forEach((name) =>
+      document.addEventListener(name, unlock, { capture: true, passive: true })
+    )
+    const start = (e: MouseEvent) => {
+      // A link leaves the page
+      if (!engine.isWaiting || (e.target instanceof Element && e.target.closest('a'))) return
+      engine.play()
+    }
+    window.addEventListener('click', start)
 
     const keepFocus = (e: MouseEvent) => {
       if (e.target instanceof Element && e.target.closest('button')) e.preventDefault()
@@ -351,7 +369,8 @@ export default function Drop() {
     stage.addEventListener('click', pressOnce, true)
 
     return () => {
-      events.forEach((name) => stage.removeEventListener(name, unlock, { capture: true }))
+      events.forEach((name) => document.removeEventListener(name, unlock, { capture: true }))
+      window.removeEventListener('click', start)
       stage.removeEventListener('mousedown', keepFocus)
       window.removeEventListener('pointerdown', touchDown, true)
       window.removeEventListener('pointerup', touchUp, true)
@@ -371,16 +390,24 @@ export default function Drop() {
       if (e.code === 'Space') {
         if (target?.closest('button, a')) return
         e.preventDefault()
-        engine.unlock()
         return togglePlay()
       }
       if (e.code === 'ArrowLeft' || e.code === 'ArrowRight') {
         e.preventDefault()
-        return step(e.code === 'ArrowLeft' ? -1 : 1)
+        step(e.code === 'ArrowLeft' ? -1 : 1)
+      } else if (e.code === 'KeyL') {
+        toggleLoop()
+      } else {
+        const digit = /^Digit([1-8])$/.exec(e.code)
+        if (digit) togglePart(PARTS[Number(digit[1]) - 1])
       }
-      if (e.code === 'KeyL') return toggleLoop()
-      const digit = /^Digit([1-8])$/.exec(e.code)
-      if (digit) togglePart(PARTS[Number(digit[1]) - 1])
+      // A song waiting for a key press starts after the key has done its own job, so an arrow
+      // starts it at a section and a number with that part muted. Not Escape or Tab, which are
+      // for getting away and which a browser doesn't count as a press, and not Enter on a
+      // button, which clicks it: the click starts the song (above).
+      const press = e.key.length === 1 || e.key.startsWith('Arrow') || e.key === 'Enter'
+      const clicks = e.key === 'Enter' && target?.closest('button, a')
+      if (engine.isWaiting && press && !clicks) engine.play()
     }
 
     // Unlike the Pocket Synth, a song keeps playing in a background tab (the engine looks
@@ -444,7 +471,13 @@ export default function Drop() {
       </header>
 
       <div className={styles.fit}>
-        <div className={styles.device} data-colour={colour} data-tab={tab} ref={deviceRef}>
+        <div
+          className={styles.device}
+          data-colour={colour}
+          data-tab={tab}
+          data-waiting={(waiting && !playing) || undefined}
+          ref={deviceRef}
+        >
           <div className={styles.bezel}>
             <Screen engine={engine} state={screenState} />
           </div>
