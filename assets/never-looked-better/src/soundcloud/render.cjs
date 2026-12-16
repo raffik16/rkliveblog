@@ -9,7 +9,7 @@ const jobs = [
   { kind: 'cover', w: 1000, h: 1000, dsf: 3, file: 'cover.png' },
   { kind: 'header', w: 1240, h: 260, dsf: 2, file: 'header.png' },
   { kind: 'avatar', w: 500, h: 500, dsf: 2, file: 'avatar.png' },
-  ...[0, 1, 2, 3, 4, 5].map(i => ({ kind: 'track', i, w: 1000, h: 1000, dsf: 3, file: `track-0${i + 1}.png` })),
+  ...[0, 1, 2, 3, 4, 5, 6].map(i => ({ kind: 'track', i, w: 1000, h: 1000, dsf: 3, file: `track-0${i + 1}.png` })),
 ];
 
 (async () => {

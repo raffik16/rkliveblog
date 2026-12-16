@@ -24,8 +24,9 @@ TRACKS = [
     (2, '02', 'Golden Hour', 'Moombahton'),
     (3, '03', 'Plus One', 'UK Garage'),
     (4, '04', "Can't Hear You", 'Drum & Bass'),
-    (5, '06', "Don't Let It End", 'Acid Techno'),
-    (6, '07', 'Say It Back', '2-Step'),
+    (5, '05', 'Bite Size', 'Dubstep'),
+    (6, '06', "Don't Let It End", 'Acid Techno'),
+    (7, '07', 'Say It Back', '2-Step'),
 ]
 
 

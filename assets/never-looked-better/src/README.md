@@ -6,9 +6,11 @@ Scripts that turn the one-take vocals in `../vocals` into the hook demos, the ho
 python3 -I demos.py            # all nine hook demos (or: demos.py 1 4 10)
 python3 -I reel.py bite.mp3    # the hook reel, in album order; the Bite Size excerpt is optional
 python3 -I songs.py            # the six full songs, mixed and mastered (or: songs.py 1 7)
+node bite/render.cjs "$NLB_SONGS/bite-size.instrumental.wav"   # Bite Size from the /drop engine, offline
+python3 -I bite.py             # Bite Size (track 5): her hook, the mix and the master, like the other six
 python3 -I export.py           # release files: 24-bit WAV masters, 320k MP3s, premasters, stems
 node soundcloud/render.cjs art # artwork PNGs: cover, six track images, profile picture and header
-python3 -I soundcloud/bundle.py "$NLB_SONGS/release" art bundle   # SoundCloud bundle: tagged FLACs and JPGs
+python3 -I soundcloud/bundle.py "$NLB_SONGS/release" art bundle   # SoundCloud bundle: seven tagged FLACs and JPGs
 ```
 
 Demos go to `$NLB_OUT` and songs to `$NLB_SONGS` (defaults: folders in the system temp folder). Set `NLB_STEMS` to a folder to also get each song's processed buses, which `export.py` groups into five stems. Needs Python 3 with numpy and ffmpeg built with rubberband and soxr.
@@ -42,6 +44,7 @@ All masters: true peak -1 dBTP or lower (decoded MP3s too), L/R correlation 1.00
 - `lib/vt.py`: reading audio, pitch tracking, timing helpers
 - `demos.py`: one function per hook demo, with tempo, key, arrangement and where every vocal line lands
 - `reel.py`: joins the demos, evens the loudness and encodes one MP3
+- `bite.py`, `bite/`: Bite Size, the song /drop plays live, as track 5. `bite/render.cjs` renders `app/drop/engine` in Chromium's OfflineAudioContext to a float WAV; `bite.py` adds her vocal (the mix sent before, unchanged), ducks the music under it and masters it with the album's chain
 - `songs.py`: songs 1, 2, 3, 4, 6 and 7 in 8-bar sections, using only the saved takes, with each song's mix settings
 - `export.py`: trims and fades, writes 24-bit WAV masters, tagged 320k MP3s (turned down if the decoded MP3 would pass -1 dBTP), 192k web copies, premasters peaking at -6 dBFS with no limiter, and stems that sum back to the premaster
 - `tools/mixreport.py`: loudness, true peak, PLR, band balance against 500 Hz-2 kHz, stereo width and correlation per band, spectral slope

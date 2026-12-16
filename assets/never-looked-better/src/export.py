@@ -1,6 +1,6 @@
 """Release files for the rendered songs (songs.py writes the masters, premasters and, with NLB_STEMS, the stems).
 
-python3 -I export.py            reads $NLB_SONGS, writes $NLB_SONGS/release/
+python3 -I export.py [names]    reads $NLB_SONGS, writes $NLB_SONGS/release/ (all songs, or e.g. 05-bite-size)
   NN Title.wav                  24-bit 44.1 kHz master (-1 dBTP)
   NN Title.mp3                  320k CBR, tagged; turned down if the decoded MP3 would pass -0.5 dBTP
   web/NN-name.mp3               192k copy for the album page
@@ -23,7 +23,7 @@ IN = os.environ.get('NLB_SONGS', os.path.join(tempfile.gettempdir(), 'never-look
 STEMS_IN = os.environ.get('NLB_STEMS')
 OUT = IN + 'release' + os.sep
 TITLES = {'01-out-of-office': (1, 'Out of Office'), '02-golden-hour': (2, 'Golden Hour'), '03-plus-one': (3, 'Plus One'),
-          '04-cant-hear-you': (4, "Can't Hear You"), '06-dont-let-it-end': (6, "Don't Let It End"), '07-say-it-back': (7, 'Say It Back')}
+          '04-cant-hear-you': (4, "Can't Hear You"), '05-bite-size': (5, 'Bite Size'), '06-dont-let-it-end': (6, "Don't Let It End"), '07-say-it-back': (7, 'Say It Back')}
 # the mixer's buses, grouped into the five stems a mix engineer expects
 GROUPS = {'Drums': ('kick', 'drums', 'tops'), 'Bass': ('sub', 'bass'), 'Music': ('music', 'mverb', 'lead', 'acid'),
           'Vocals': ('vox', 'vverb', 'vdelay'), 'FX': ('fx', 'amb')}
@@ -61,7 +61,7 @@ if __name__ == '__main__':
     for d in ('', 'web', 'premaster', 'stems'):
         os.makedirs(OUT + d, exist_ok=True)
     for name, (no, title) in TITLES.items():
-        if not os.path.exists(IN + name + '.wav'):
+        if not os.path.exists(IN + name + '.wav') or (sys.argv[1:] and name not in sys.argv[1:]):
             continue
         base = f'{no:02d} {title}'
         x = vt.read(IN + name + '.wav', SR, 2)
