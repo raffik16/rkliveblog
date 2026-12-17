@@ -22,7 +22,8 @@ and Cultured about 3,870.
 
 ## Spending less
 
-Red Eye's later rounds cost a third of the earlier ones for twice the lines. These are the rules that did it:
+Red Eye's third round of vocals cost a third of the round before it, for twice the lines. These are the rules
+that did it:
 
 - **Use `eleven_v4_turbo` for every take.** Its credit multiplier is half of v4's, and the tags deliver the
   same way.
@@ -38,8 +39,8 @@ Red Eye's later rounds cost a third of the earlier ones for twice the lines. The
 
 ## The roster
 
-The voices are saved in the account. Reuse them: the act keeps one sound, and saved voices cost nothing to
-keep.
+The voices are saved in the account. Reuse them: the act keeps one sound, and a saved voice costs no credits
+to use again.
 
 | Key | voice_id | Who | Used in |
 |---|---|---|---|

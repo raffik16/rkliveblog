@@ -247,7 +247,7 @@ python3 -I $S/overlaps.py OUT/*.cues.json      # vocal lines that cover each oth
 | Voice over band | +1.4 to +2.2 dB, so every word is heard |
 | Clicks | 0 in the stems and in the mix |
 | Level per section | builds rise, drops hit, and no section is quiet by accident |
-| Lines that collide | 0. A duet line, a harmony or a shout that starts with a line is allowed, and so is a gang over singing |
+| Lines that collide | 0. Allowed: lines that start together (a duet, a harmony, a shout on the downbeat), a gang over singing or over its own last shout, and a sung line's last note ringing up to 0.35 s under the next line |
 | Singing pitch | guides: `guides.py` prints the median and p90 cents per line (Cultured's: about 1 cent median, under 10 at p90). Sung results (`singer.pitch_error`): 4 to 16 cents median on Cultured. Look into any line well above that |
 | The MP3s | the loudness and true peak `export.py` prints after decoding: -1 dBTP or lower |
 
@@ -319,6 +319,10 @@ reference/video.md.
 - **A very quiet send can come back 100 dB too loud.** `studio.active_db` reads a send like the delay as
   -120 dB and turns it up by 100 dB. Cultured's `songs.py` patches this; keep the patch.
 - **`np.random.default_rng` won't take a float seed.** Use `int(seed + m)`.
+- **A song came out different when rendered after another in the same run.** Drum jitter, noise and strums
+  draw from shared generators (`gb.RNG`, `band.RNG`), so each song must start from the same random state.
+  Cultured's `render()` calls `fresh_random()` for this, as album 1 reseeds `gb.RNG` per song. Keep it in a
+  copy, or a full-album render won't match the masters you delivered.
 - **The dance genres buried the voice.** Set the voice bus to about -11.5 and check the voice-over-band
   number.
 

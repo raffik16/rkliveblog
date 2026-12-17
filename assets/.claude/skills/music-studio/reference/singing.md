@@ -31,10 +31,10 @@ MEL = {'p1.v1': ['G3:1 C4:.5 D4:.5 E4:1 D4:.5 C4:.5 D4:.5 E4:.5 C4:1', ...]}
 
 `VOICING[id] = (melody id, semitones, harmony)` says how a voice sings a melody:
 
-- `('p1.ch', -12, None)`: Nonno, an octave down.
-- `('e3.hook', -12, None)`: the Baron, an octave under her.
-- `('b4.ch', 0, (-2, 9, 'minor'))`: Marco, a diatonic third under her, in A minor. The tuple is (scale
-  steps, key pitch class, scale).
+- `'p1.ch': ('p1.ch', -12, None)`: Nonno sings the chorus an octave below where it's written.
+- `'e3.hookb': ('e3.hook', -12, None)`: the Baron sings her hook an octave under her.
+- `'b4.chm': ('b4.ch', 0, (-2, 9, 'minor'))`: Marco sings her chorus a diatonic third under her, in A minor.
+  The tuple is (scale steps, key pitch class, scale).
 
 Two voices on one melody need two sung ids (`b4.ch` her, `b4.chm` Marco), and each costs its own Voice
 Changer seconds.

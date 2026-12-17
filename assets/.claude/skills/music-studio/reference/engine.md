@@ -1,6 +1,7 @@
 # The engine: code map, arranging, mixing, genre recipes
 
-Everything renders offline in Python at 44.1 kHz from fixed seeds, so a song renders the same every time.
+Everything renders offline in Python at 44.1 kHz from fixed seeds, so a song renders the same every time,
+as long as each song starts from fresh random generators (`render()` resets them with `fresh_random()`).
 Re-rendering after a change is free; only ElevenLabs costs credits.
 
 ## Code map

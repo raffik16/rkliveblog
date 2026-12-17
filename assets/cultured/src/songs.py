@@ -12,6 +12,7 @@ The band is band.py (no samples); the voices are ../vocals: spoken lines as Elev
 moved onto their melodies (singer.py) and re-sung by Voice Changer v2 (voices.Takes.sung), then nudged onto
 their notes the way a vocal producer would (fix). Mixing and mastering is Never Looked Better's studio.
 """
+import copy
 import json
 import os
 import re
@@ -217,8 +218,16 @@ def chord_of(name, octave=4):
     return r, [base + t for t in tones]
 
 
+def fresh_random():
+    """Put the shared random generators (drum jitter, noise, strums) back where a fresh run starts them, so a
+    song renders the same alone or after others in one run"""
+    for m, state in RANDOM_AT_START.items():
+        m.RNG.bit_generator.state = copy.deepcopy(state)
+
+
 def render(fn, out):
     t = time.time()
+    fresh_random()
     s, cfg, name = fn()
     y = s.finish(studio.merge(BASE, cfg))
     path = os.path.join(out, name + '.wav')
@@ -1045,6 +1054,7 @@ def mimolette():
 
 
 SONGS = {1: parmigiano, 2: roquefort, 3: epoisses, 4: burrata, 5: mimolette}
+RANDOM_AT_START = {m: copy.deepcopy(m.RNG.bit_generator.state) for m in (gb, band)}
 
 if __name__ == '__main__':
     out = sys.argv[1]
