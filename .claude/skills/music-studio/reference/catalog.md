@@ -78,10 +78,20 @@ Five cheeses, five genres. Each song walks its cheese's real process in US units
 - **Videos:** Burrata's full video and its 24-second hook cut are in `assets/cultured/video`.
 - **Credits:** about 3,870, made up of the takes 1,340, singing 2,199, alignment 140 and tests 187.
 
+## Life Is a Fondue (single)
+
+Life is a fondue: keep the fire low, everybody in the same pot, nobody eats alone, drop your bread and you
+pay, and the best part (the crust at the bottom, *la religieuse*) only goes to the ones who stay. Red Eye's
+fire at 98 BPM with an Alpine twist (cows' bells, an alphorn, a Swiss accordion, a yodel) and seven fondue
+sound effects from ElevenLabs inside the beat. 2:12, -8.0 LUFS.
+
+- **Code** is in `assets/fondue/src`. Lyrics are in `LYRICS.md`, and the sounds and credits are in the README.
+- **Credits:** 723: sound effects 185, takes 294, alignment 33, singing 211.
+
 ## Credits so far
 
 The account started Red Eye with 38,000 credits on a promo plan. Since then it has spent about 2,850 on
-Red Eye and 3,870 on Cultured. The API key can't read the balance, so ask the user for it before a big
+Red Eye, 3,870 on Cultured and 723 on the fondue single. The API key can't read the balance, so ask the user for it before a big
 spend.
 
 ## What the user asked for, liked and cut
@@ -109,6 +119,8 @@ Read this before proposing anything. It's what their own messages said.
 - **They spot mistakes on screen.** They caught *KAY-SO*. Captions must spell things right.
 - **Videos use every best practice.** They post the full video first and wanted the caption ready to paste.
 - **Reduce ElevenLabs credit use** wherever possible, and research ways to spend less.
+- **Make it relatable.** The fondue single was asked to "invoke emotion and make a relatable life connection",
+  with real fondue sounds from ElevenLabs in the song.
 - **No Suno.** They want the same method every time: music in code, voices from ElevenLabs.
 - **References are for craft only.** They named big producers and rappers as references for album 1 and
   Red Eye. Take the craft (tempo, drums, sound design, arrangement), never names, samples or riffs. Red Eye's

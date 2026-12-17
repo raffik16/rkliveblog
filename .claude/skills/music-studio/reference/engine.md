@@ -105,6 +105,12 @@ Each song has its own signature on top:
 | Red Eye Lit | chipmunk soul | B♭ major | her line pitched up 5 semitones as the loop, horns |
 | Final Approach | the fire one | E♭ major | sliding 808, stadium drums, timpani, horns, choir, a roll call of 33 US cities |
 
+**Life Is a Fondue (single):** Red Eye's fire at 98 BPM on F minor, D♭, A♭, E♭ (the last hook up a tone),
+master -8.0 LUFS, voice bus -11.0. The Alpine parts are in `assets/fondue/src/alpine.py`: `cowbell`, `alphorn`, and
+the fondue sounds as instruments (`bed` loops the bubbling pot, `hits` cuts the forks into single clinks).
+Custom buses `foley` (-19) and `bells` (-25) get their own levels. `s.tape_stop` stops the music for the
+dropped bread.
+
 **Cultured: one genre per cheese, about 2:00 to 2:23.**
 
 | Song | Genre | BPM, key | Master | Voice bus | Signature |

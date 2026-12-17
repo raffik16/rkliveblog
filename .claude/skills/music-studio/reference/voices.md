@@ -1,6 +1,6 @@
 # Voices: ElevenLabs
 
-Every call goes through `assets/cultured/src/api.py`, which uses curl. The network proxy adds the key, so
+Every call goes through `api.py` (newest: `assets/fondue/src/api.py`, which adds sound effects), using curl. The network proxy adds the key, so
 the header is the literal `xi-api-key: proxy-injected`. Each call's cost comes back in the response's
 `character-cost` header, and the wrappers return it. Print it and add it to the ledger.
 
@@ -13,6 +13,7 @@ the header is the literal `xi-api-key: proxy-injected`. Each call's cost comes b
 | Voice Changer, singing | `POST /v1/voice-changer/{voice_id}?output_format=mp3_44100_128` | multipart: `audio=@guide.wav`, `model_id=eleven_voice_changer_v2`, `voice_changer_mode=singing`, `seed`, optional `pitch_shift_semitones` | `api.change(voice, wav, out_mp3, 'singing', seed=7)` | about 10 credits a second |
 | Voice design | `POST /v1/text-to-voice/design` | JSON `voice_description`, `text`, `model_id=eleven_ttv_v3`, `auto_generate_text=false` | `api.design(description, text, out_base)` writes three previews | not reported |
 | Save a designed voice | `POST /v1/text-to-voice` | JSON `voice_name`, `voice_description` (500 characters at most), `generated_voice_id` | `api.save_voice(...)` returns the `voice_id` | none |
+| Sound effect | `POST /v1/sound-generation?output_format=mp3_44100_128` | JSON `text`, `model_id=eleven_text_to_sound_v3`, `duration_seconds` (0.5 to 30), `prompt_influence` (0.6 used), `loop` | `api.sfx(text, out_mp3, seconds, loop)` in `assets/fondue/src/api.py` | 10 credits a second with a set duration (the price list says 40, or 200 a sound without one) |
 
 Send untrusted text to curl with `--form-string`, never `-F`. Only the file fields use `-F`.
 

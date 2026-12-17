@@ -1,19 +1,21 @@
 ---
 name: music-studio
-description: Makes Queso Shower music in this repo. The songs, EPs and albums are written in code, with no samples and no song generator, and ElevenLabs supplies only the voices. Use it to write or produce a new song, EP or album; write or fact-check lyrics; design a voice, generate vocals or estimate ElevenLabs credits; make spoken text to speech sing a melody (forced alignment, guides, Voice Changer singing mode); arrange, mix, master or check a track (loudness, clicks, overlapping lines, vocal level); export tagged MP3s; make an animated music or lyric video synced to a song for TikTok, Reels or Shorts; or write captions and posting notes. It holds the order of work, the credit rules, the commands, the QA targets and the mistakes already made on Never Looked Better, Red Eye and Cultured.
+description: Makes Queso Shower music in this repo. The songs, EPs and albums are written in code, with no samples and no song generator, and ElevenLabs supplies the voices and sound effects. Use it to write or produce a new song, EP or album; write or fact-check lyrics; design a voice, generate vocals or estimate ElevenLabs credits; make spoken text to speech sing a melody (forced alignment, guides, Voice Changer singing mode); arrange, mix, master or check a track (loudness, clicks, overlapping lines, vocal level); export tagged MP3s; make an animated music or lyric video synced to a song for TikTok, Reels or Shorts; or write captions and posting notes. It holds the order of work, the credit rules, the commands, the QA targets and the mistakes already made on Never Looked Better, Red Eye and Cultured.
 ---
 
 # Music studio: Queso Shower
 
 Queso Shower is the act: quesoshower.com, and @quesoshower on SoundCloud, Instagram and TikTok. Its music
 is made in this repo, all in code. Every drum, synth, string and room is synthesized in Python, and
-ElevenLabs supplies only the voices. Three releases are finished. Start the next one by copying the newest.
+ElevenLabs supplies the voices and, when a song needs a real-world sound, sound effects. Four releases are
+finished. Start the next one by copying the newest.
 
 | Release | Folder | What it added |
 |---|---|---|
 | Never Looked Better (album 1) | `assets/never-looked-better` | The studio: a groovebox, the mix and master chain, seven dance genres, release files and a SoundCloud bundle |
 | Red Eye (album 2) | `assets/red-eye` | Hip-hop at 98 BPM: ad-lib stacks, real-sounding crowds, a vocoder used as a talkbox, chipmunk soul, explicit and clean edits, Queso's TikTok music video |
 | Cultured (EP) | `assets/cultured` | Real singing from spoken takes, folk, chanson, funk, Italo disco and new wave, a duet, a gang of shouters, Burrata's TikTok video |
+| Life Is a Fondue (single) | `assets/fondue` | ElevenLabs sound effects woven into the beat, raps with their pauses trimmed instead of sped up, an Alpine twist on Red Eye's fire |
 
 Also in the repo: `app/drop`, which is Bite Size (track 5 of album 1) played live in the browser, and
 `assets/queso-shower`, which holds the identity kit, the launch posts and the landing page.
@@ -29,8 +31,10 @@ Read the reference file each step needs:
 ## Ground rules
 
 - **The music is code and the voices are ElevenLabs.** Don't use Suno, Eleven Music, any other song
-  generator or any samples. Use ElevenLabs for voices: text to speech, dialogue, voice design, Voice Changer,
-  forced alignment, and speech to text. Album 1's dawn ambience is the only sound effect it ever made.
+  generator or any samples. Use ElevenLabs for voices (text to speech, dialogue, voice design, Voice Changer,
+  forced alignment, speech to text) and for sound effects when a song needs a real-world sound. The fondue
+  single's seven (a match, a bubbling pot, forks, a cheese pull, a plop, a scrape, friends at a table) cost
+  185 credits in all.
 - **The API key:** the network proxy adds it to every request to api.elevenlabs.io, so `api.py` sends
   `xi-api-key: proxy-injected`.
   - Never open, print or cat `.env`.
@@ -88,7 +92,7 @@ has to sit there.
 ```
 assets/<project>/
   vocals.json   the script: voices, designs, pronunciation, songs and their lines, gang shouts
-  src/          copied from assets/cultured/src, then edited
+  src/          copied from the newest project's src (assets/fondue/src), then edited
   vocals/       takes (.mp3, .timing.json, .align.json), index.json, guides/, sung_*.mp3
   video/        one HTML page per video, its data script and its renderer
   README.md     tracklist, how it's made, credits, rebuild steps, sources
@@ -162,6 +166,8 @@ are ignored by git. Renders and exports go in the scratchpad and are sent to the
 
 ```sh
 cd assets/<project>/src
+python3 -I burn.py ../vocals sfx --dry       # sound effects (vocals.json "sfx"): seconds and credits
+python3 -I burn.py ../vocals sfx             # each with a set duration: about 10 credits a second
 python3 -I burn.py ../vocals design          # new voices only: three previews each
 python3 -I burn.py ../vocals save NAME K     # keep preview K in the account; writes its voice_id to vocals.json
 python3 -I burn.py ../vocals takes --dry     # requests and characters: credits ≈ 0.2 × characters
@@ -180,7 +186,8 @@ The tools need Python 3 with numpy, and ffmpeg with rubberband and soxr. The vid
 Playwright, which are already installed.
 
 **Credits are about 750 a song.** Cultured's average song had 1,300 characters of lines (260 credits),
-45 seconds of singing (450) and its alignment (25). The five songs cost about 3,870 credits in all.
+45 seconds of singing (450) and its alignment (25); the five songs cost about 3,870 credits in all. The fondue
+single cost 723: sound effects 185, takes 294, alignment 33, singing 211.
 
 ## Making a line sing
 
@@ -330,6 +337,10 @@ reference/video.md.
 
 - **Lines collided.** Give a line its own bar or lengthen the section instead of squeezing speech. Run
   `overlaps.py` after every arrangement change.
+- **Rap lines ran past their bar.** Trim the pauses between words instead (`tightened()` in the fondue
+  `songs.py`, from the forced alignment): the voice keeps its speed and every line fits its bar.
+- **A clip without a fade-in clicked,** and so did a bell whose buffer ended while it still rang. Fade every
+  clip in and let every sound decay to nothing; `clicks.py` on the stems finds both.
 
 **Screen text**
 

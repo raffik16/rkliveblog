@@ -1,0 +1,405 @@
+{
+  "single": "Life Is a Fondue",
+  "artist": "Queso Shower",
+  "note": "A single. Life is a fondue: keep the fire low, everybody in the same pot, nobody eats alone, drop your bread and you pay, and the best part (the crust at the bottom, la religieuse) only goes to the ones who stay. Final Approach's fire at 98 BPM with an Alpine twist, and real fondue sounds from ElevenLabs in the beat.",
+  "model_note": "eleven_v4_turbo for every line, one take each, one request per voice; the hook and the yodel are sung by Voice Changer v2 once each (the hook's repeats reuse the performance); seven short sound effects with set durations (eleven_text_to_sound_v3).",
+  "voices": {
+    "her": {
+      "voice_id": "P5ZLj1i7V9rAqWyeTKpj",
+      "who": "Her: the act's singer. Every line, the hook, the yodel."
+    },
+    "crew_a": {
+      "voice_id": "YJDcHRxECpzDeBML3S0l",
+      "who": "Crew A: raspy, loud. The friends at the table."
+    },
+    "crew_b": {
+      "voice_id": "ovs4ZBmFJbTZcEeRvRHn",
+      "who": "Crew B: bright, sharp. The friends at the table."
+    },
+    "marco": {
+      "voice_id": "ygwlkc4xb1zDS4eyZLY2",
+      "who": "Marco (Cultured): the friends at the table."
+    },
+    "baron": {
+      "voice_id": "bjvsBkrEecVdY5G3zfH7",
+      "who": "The Baron (Cultured): the friends at the table."
+    },
+    "nonno": {
+      "voice_id": "Y1oE2cmQTqOOmbh6aoUz",
+      "who": "Nonno (Cultured): the friends at the table."
+    }
+  },
+  "pronunciation": [
+    [
+      "Gruyère",
+      "Groo-yair"
+    ],
+    [
+      "Vacherin",
+      "Vash-ran"
+    ],
+    [
+      "kirsch",
+      "keersh"
+    ],
+    [
+      "la religieuse",
+      "la reh-lee-zhuhz"
+    ],
+    [
+      "Santé",
+      "Sahn-tay"
+    ]
+  ],
+  "sfx": [
+    {
+      "name": "burner",
+      "seconds": 2.0,
+      "loop": false,
+      "use": "Bar 0: the fire is lit",
+      "text": "A wooden match is struck and flares, then a small tabletop fondue burner catches with a soft whoosh of flame, close and dry"
+    },
+    {
+      "name": "bubble",
+      "seconds": 5.0,
+      "loop": true,
+      "use": "The pot, always on: the intro, under the verse and the bridge, the outro",
+      "text": "Thick melted cheese fondue slowly bubbling in a ceramic pot, heavy gooey blips and soft pops, close-up, warm, no music, no voices"
+    },
+    {
+      "name": "forks",
+      "seconds": 2.5,
+      "loop": false,
+      "use": "Clinks cut into a percussion part",
+      "text": "Long thin metal fondue forks clinking against the rim of a ceramic fondue pot, five separate bright clinks with space between them"
+    },
+    {
+      "name": "stretch",
+      "seconds": 2.0,
+      "loop": false,
+      "use": "The cheese pull: the riser into the drops",
+      "text": "A piece of bread on a fork pulled slowly out of thick stretchy melted cheese, a long sticky gooey stretching sound"
+    },
+    {
+      "name": "plop",
+      "seconds": 1.0,
+      "loop": false,
+      "use": "Build 2: somebody dropped their bread",
+      "text": "A small cube of bread slips off a fork and plops into a pot of thick melted cheese"
+    },
+    {
+      "name": "scrape",
+      "seconds": 2.0,
+      "loop": false,
+      "use": "The bridge: the crust at the bottom, la religieuse",
+      "text": "A fork scraping and lifting a crispy toasted cheese crust off the bottom of a ceramic pot, crackly"
+    },
+    {
+      "name": "table",
+      "seconds": 4.0,
+      "loop": false,
+      "use": "The outro, and the bridge after \"we laughed till we cried\"",
+      "text": "A few close friends around a dinner table laughing warmly together, then glasses clinking in a toast, cozy room"
+    }
+  ],
+  "songs": [
+    {
+      "n": 1,
+      "title": "Life Is a Fondue",
+      "subject": "Cheese fondue, and life",
+      "place": "Switzerland",
+      "style": "Fire hip-hop at 98 BPM on Final Approach's sound (stadium kit, sliding 808, horns, timpani, choir) with an Alpine twist (cowbells, an alphorn, a Swiss accordion, a yodel) and real fondue sounds",
+      "bpm": 98,
+      "key": "F minor, the hook in A flat major, the last hook up a tone",
+      "meter": "4/4",
+      "lines": [
+        {
+          "id": "f1.in",
+          "voice": "her",
+          "model": "eleven_v4_turbo",
+          "part": "spoken in time",
+          "lines": [
+            "[warmly] Rub the pot with garlic.",
+            "Groo-yair and Vash-ran, half and half.",
+            "White wine. A little keersh. Low heat.",
+            "Now stir."
+          ],
+          "text": "[warmly] Rub the pot with garlic. / Groo-yair and Vash-ran, half and half. / White wine. A little keersh. Low heat. / Now stir.",
+          "lyric": [
+            "Rub the pot with garlic.",
+            "Gruyère and Vacherin, half and half.",
+            "White wine. A little kirsch. Low heat.",
+            "Now stir."
+          ],
+          "use": "Intro, over the bubbling pot"
+        },
+        {
+          "id": "f1.hook",
+          "voice": "her",
+          "model": "eleven_v4_turbo",
+          "part": "sung",
+          "sing": [
+            "Life is a fon/due,",
+            "keep the fire low,",
+            "ev/ery/bo/dy in the same pot,",
+            "no/bo/dy eats a/lone.",
+            "drop your bread, you pay,",
+            "the best part's at the bot/tom,",
+            "so stay, stay, stay."
+          ],
+          "text": "Life is a fondue, / keep the fire low, / everybody in the same pot, / nobody eats alone. / drop your bread, you pay, / the best part's at the bottom, / so stay, stay, stay.",
+          "lyric": [
+            "Life is a fondue,",
+            "keep the fire low,",
+            "everybody in the same pot,",
+            "nobody eats alone.",
+            "drop your bread, you pay,",
+            "the best part's at the bottom,",
+            "so stay, stay, stay."
+          ],
+          "use": "The hook, sung (lines 1 and 5 are the same line; the crowd answers)"
+        },
+        {
+          "id": "f1.yo",
+          "voice": "her",
+          "model": "eleven_v4_turbo",
+          "part": "sung",
+          "sing": [
+            "Yo-de-lay-hee-hoo!"
+          ],
+          "text": "Yo-de-lay-hee-hoo!",
+          "lyric": [
+            "Yo-de-lay-hee-hoo!"
+          ],
+          "use": "The yodel: into the first drop and out of the bridge"
+        },
+        {
+          "id": "f1.v1",
+          "voice": "her",
+          "model": "eleven_v4_turbo",
+          "part": "rapped",
+          "lines": [
+            "[confident] Twenty-two, I ran it way too hot,",
+            "burned the bottom, lost the whole lot,",
+            "twenty-five, I let it go cold,",
+            "seized up, stuck, did what I was told.",
+            "Now I keep the fire low and slow,",
+            "splash of white wine, let it flow,",
+            "a little sour keeps it smooth,",
+            "that's chemistry, baby, that's the truth."
+          ],
+          "text": "[confident] Twenty-two, I ran it way too hot, / burned the bottom, lost the whole lot, / twenty-five, I let it go cold, / seized up, stuck, did what I was told. / Now I keep the fire low and slow, / splash of white wine, let it flow, / a little sour keeps it smooth, / that's chemistry, baby, that's the truth.",
+          "lyric": [
+            "Twenty-two, I ran it way too hot,",
+            "burned the bottom, lost the whole lot,",
+            "twenty-five, I let it go cold,",
+            "seized up, stuck, did what I was told.",
+            "Now I keep the fire low and slow,",
+            "splash of white wine, let it flow,",
+            "a little sour keeps it smooth,",
+            "that's chemistry, baby, that's the truth."
+          ],
+          "use": "Verse, rapped on the beat"
+        },
+        {
+          "id": "f1.b2",
+          "voice": "her",
+          "model": "eleven_v4_turbo",
+          "part": "spoken",
+          "lines": [
+            "[laughs] Rules are rules!",
+            "Buy a round, sing a song, or run through the snow!"
+          ],
+          "text": "[laughs] Rules are rules! / Buy a round, sing a song, or run through the snow!",
+          "lyric": [
+            "Rules are rules!",
+            "Buy a round, sing a song, or run through the snow!"
+          ],
+          "use": "Build 2, after the bread drops"
+        },
+        {
+          "id": "f1.br",
+          "voice": "her",
+          "model": "eleven_v4_turbo",
+          "part": "spoken",
+          "lines": [
+            "[softly] When we had nothing, we had one pot and five forks.",
+            "Somebody always dropped their bread.",
+            "We laughed till we cried.",
+            "And at the bottom, there's a crust. The Swiss call it la reh-lee-zhuhz.",
+            "It's the best part.",
+            "You only get it if you stay."
+          ],
+          "text": "[softly] When we had nothing, we had one pot and five forks. / Somebody always dropped their bread. / We laughed till we cried. / And at the bottom, there's a crust. The Swiss call it la reh-lee-zhuhz. / It's the best part. / You only get it if you stay.",
+          "lyric": [
+            "When we had nothing, we had one pot and five forks.",
+            "Somebody always dropped their bread.",
+            "We laughed till we cried.",
+            "And at the bottom, there's a crust. The Swiss call it la religieuse.",
+            "It's the best part.",
+            "You only get it if you stay."
+          ],
+          "use": "The bridge: drums out, the pot, the accordion"
+        },
+        {
+          "id": "f1.out",
+          "voice": "her",
+          "model": "eleven_v4_turbo",
+          "part": "spoken",
+          "lines": [
+            "[warmly] Sahn-tay.",
+            "[whispers] Life is a fondue."
+          ],
+          "text": "[warmly] Sahn-tay. / [whispers] Life is a fondue.",
+          "lyric": [
+            "Santé.",
+            "Life is a fondue."
+          ],
+          "use": "The last bars, at the table"
+        }
+      ]
+    }
+  ],
+  "gang": [
+    {
+      "id": "gang.crew_a",
+      "voice": "crew_a",
+      "model": "eleven_v4_turbo",
+      "part": "shouts",
+      "lines": [
+        "[shouting] FONDUE!",
+        "LOW!",
+        "SAME POT!",
+        "YOU PAY!",
+        "STAY!",
+        "WHO DROPPED THE BREAD?!",
+        "RUN!",
+        "SAHN-TAY!"
+      ],
+      "text": "[shouting] FONDUE! / LOW! / SAME POT! / YOU PAY! / STAY! / WHO DROPPED THE BREAD?! / RUN! / SAHN-TAY!",
+      "lyric": [
+        "FONDUE!",
+        "LOW!",
+        "SAME POT!",
+        "YOU PAY!",
+        "STAY!",
+        "WHO DROPPED THE BREAD?!",
+        "RUN!",
+        "SANTÉ!"
+      ],
+      "use": "The friends at the table: every voice shouts every line once, spread into a crowd"
+    },
+    {
+      "id": "gang.crew_b",
+      "voice": "crew_b",
+      "model": "eleven_v4_turbo",
+      "part": "shouts",
+      "lines": [
+        "[shouting] FONDUE!",
+        "LOW!",
+        "SAME POT!",
+        "YOU PAY!",
+        "STAY!",
+        "WHO DROPPED THE BREAD?!",
+        "RUN!",
+        "SAHN-TAY!"
+      ],
+      "text": "[shouting] FONDUE! / LOW! / SAME POT! / YOU PAY! / STAY! / WHO DROPPED THE BREAD?! / RUN! / SAHN-TAY!",
+      "lyric": [
+        "FONDUE!",
+        "LOW!",
+        "SAME POT!",
+        "YOU PAY!",
+        "STAY!",
+        "WHO DROPPED THE BREAD?!",
+        "RUN!",
+        "SANTÉ!"
+      ],
+      "use": "The friends at the table: every voice shouts every line once, spread into a crowd"
+    },
+    {
+      "id": "gang.marco",
+      "voice": "marco",
+      "model": "eleven_v4_turbo",
+      "part": "shouts",
+      "lines": [
+        "[shouting] FONDUE!",
+        "LOW!",
+        "SAME POT!",
+        "YOU PAY!",
+        "STAY!",
+        "WHO DROPPED THE BREAD?!",
+        "RUN!",
+        "SAHN-TAY!"
+      ],
+      "text": "[shouting] FONDUE! / LOW! / SAME POT! / YOU PAY! / STAY! / WHO DROPPED THE BREAD?! / RUN! / SAHN-TAY!",
+      "lyric": [
+        "FONDUE!",
+        "LOW!",
+        "SAME POT!",
+        "YOU PAY!",
+        "STAY!",
+        "WHO DROPPED THE BREAD?!",
+        "RUN!",
+        "SANTÉ!"
+      ],
+      "use": "The friends at the table: every voice shouts every line once, spread into a crowd"
+    },
+    {
+      "id": "gang.baron",
+      "voice": "baron",
+      "model": "eleven_v4_turbo",
+      "part": "shouts",
+      "lines": [
+        "[shouting] FONDUE!",
+        "LOW!",
+        "SAME POT!",
+        "YOU PAY!",
+        "STAY!",
+        "WHO DROPPED THE BREAD?!",
+        "RUN!",
+        "SAHN-TAY!"
+      ],
+      "text": "[shouting] FONDUE! / LOW! / SAME POT! / YOU PAY! / STAY! / WHO DROPPED THE BREAD?! / RUN! / SAHN-TAY!",
+      "lyric": [
+        "FONDUE!",
+        "LOW!",
+        "SAME POT!",
+        "YOU PAY!",
+        "STAY!",
+        "WHO DROPPED THE BREAD?!",
+        "RUN!",
+        "SANTÉ!"
+      ],
+      "use": "The friends at the table: every voice shouts every line once, spread into a crowd"
+    },
+    {
+      "id": "gang.nonno",
+      "voice": "nonno",
+      "model": "eleven_v4_turbo",
+      "part": "shouts",
+      "lines": [
+        "[shouting] FONDUE!",
+        "LOW!",
+        "SAME POT!",
+        "YOU PAY!",
+        "STAY!",
+        "WHO DROPPED THE BREAD?!",
+        "RUN!",
+        "SAHN-TAY!"
+      ],
+      "text": "[shouting] FONDUE! / LOW! / SAME POT! / YOU PAY! / STAY! / WHO DROPPED THE BREAD?! / RUN! / SAHN-TAY!",
+      "lyric": [
+        "FONDUE!",
+        "LOW!",
+        "SAME POT!",
+        "YOU PAY!",
+        "STAY!",
+        "WHO DROPPED THE BREAD?!",
+        "RUN!",
+        "SANTÉ!"
+      ],
+      "use": "The friends at the table: every voice shouts every line once, spread into a crowd"
+    }
+  ]
+}
