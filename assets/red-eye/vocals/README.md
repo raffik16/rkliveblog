@@ -18,6 +18,8 @@ real person's voice. `index.json` (written by `../src/cut.py`) says where each l
 | `her_x12_round3.mp3` | Round three: Queso's verse, break, whisper, outro, the cheese roll call, *¡Qué rico!*, and the 32-city roll call, one line per paragraph | eleven_v4_turbo (half the credits) |
 | `crew_a_x3.mp3` | Round three: the city roll call for the crowd, *New York!*, *¡Wepa!*, *¡Dale!* | eleven_v4_turbo |
 | `captain_x1.mp3` | Round three: the captain announcing the cheese cart | eleven_v4_turbo |
+| `her_x13_round4.mp3` | Round four: *Around the world!*, the world tour's cheese names (spelled for the voice), Camembert, Gorgonzola, and the clean Époisses line | eleven_v4_turbo, by `../src/burn_round4.py` |
+| `crew_a_x4.mp3`, `crew_b_x3.mp3` | Round four: the countries the crowd shouts back, and the clean sign-off *Say cheese, everybody!* | eleven_v4_turbo |
 
 `voices.json` holds the three voices saved from the designs (crew A preview 0, crew B preview 0, captain
 preview 0). `*.timing.json` holds the character times of each text-to-speech file. `design_*.json` holds each design's

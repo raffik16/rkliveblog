@@ -47,7 +47,7 @@ def her(path, name, voice='her', named=False):
             continue
         words, cur = [], []
         for i in [i for i in range(lo, hi) if not in_tag(text, i)] + [None]:
-            if i is not None and re.match(r"[A-Za-z0-9'\-]", chars[i]):
+            if i is not None and (chars[i].isalnum() or chars[i] in "'-"):     # accented letters too: Époisses, país
                 cur.append(i)
             elif cur:
                 words.append(dict(w=''.join(chars[j] for j in cur), t0=round(t0s[cur[0]], 3), t1=round(t1s[cur[-1]], 3)))

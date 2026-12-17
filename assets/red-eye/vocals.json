@@ -228,7 +228,7 @@
       "title": "Queso",
       "time": "2:40 am MT",
       "place": "over the Rockies",
-      "style": "Reggaeton on fire: dembow under the stadium drums, timbales and güiro, a sad pluck; a love song to cheese",
+      "style": "Reggaeton on fire: dembow under the stadium drums, timbales and güiro, a sad pluck; a love song to cheese, and a world tour of 34 of them",
       "bpm": 98,
       "key": "D minor",
       "was": "Turb",
@@ -307,6 +307,64 @@
           "model": "eleven_v4_turbo",
           "use": "After the hook",
           "text": "[excited] ¡Qué rico!"
+        },
+        {
+          "part": "adlib",
+          "voice": "her",
+          "takes": 1,
+          "round": 4,
+          "model": "eleven_v4_turbo",
+          "use": "Into the world tour, the last beat of drop 2",
+          "text": "[excited] Around the world!"
+        },
+        {
+          "part": "adlib",
+          "voice": "her",
+          "takes": 1,
+          "round": 4,
+          "model": "eleven_v4_turbo",
+          "split": true,
+          "use": "The world tour: she names the cheese, the crowd answers with where it is from (Halloumi and Feta reuse round three)",
+          "text": "[shouting] Kay-so fresco! Kay-so del país! Ko-ahl-yo! Wah-rah! Doh-mee-ah-tee! Raclette! Oss-tsi-pek! Broo-nost! Sool-goo-nee! Paneer! Chur-pee! Roo-bing! Keh-song poo-tee! Monterey Jack!"
+        },
+        {
+          "part": "adlib",
+          "voice": "crew_a",
+          "takes": 1,
+          "round": 4,
+          "model": "eleven_v4_turbo",
+          "split": true,
+          "use": "The world tour: the crowd answering with the country",
+          "text": "[shouting] Mexico! Puerto Rico! Brasil! Nigeria! Egypt! Cyprus! Greece! Switzerland! Poland! Norway! Georgia! India! Nepal! China! Philippines! California!"
+        },
+        {
+          "part": "adlib",
+          "voice": "crew_b",
+          "takes": 1,
+          "round": 4,
+          "model": "eleven_v4_turbo",
+          "split": true,
+          "use": "The world tour: second voice for the crowd",
+          "text": "[shouting] Mexico! Puerto Rico! Brasil! Nigeria! Egypt! Cyprus! Greece! Switzerland! Poland! Norway! Georgia! India! Nepal! China! Philippines! California!"
+        },
+        {
+          "part": "adlib",
+          "voice": "her",
+          "takes": 1,
+          "round": 4,
+          "model": "eleven_v4_turbo",
+          "split": true,
+          "use": "The roll call, in place of Feta and Halloumi (now in the world tour)",
+          "text": "[shouting] Camembert! Gorgonzola!"
+        },
+        {
+          "part": "bars",
+          "voice": "her",
+          "takes": 1,
+          "round": 4,
+          "model": "eleven_v4_turbo",
+          "use": "Clean edit (TikTok, radio): the Époisses line without \"hell\"",
+          "text": "[playful] Époisses stinks like a gym and tastes like heaven."
         }
       ]
     },
@@ -898,6 +956,24 @@
       "split": true,
       "text": "[shouting] ¡Wepa! ¡Dale!",
       "use": "Spanish hype for the reggaeton parts, any song"
+    },
+    {
+      "part": "adlib",
+      "voice": "crew_a",
+      "takes": 1,
+      "round": 4,
+      "model": "eleven_v4_turbo",
+      "text": "[shouting] Say cheese, everybody!",
+      "use": "The clean sign-off, for radio and TikTok edits"
+    },
+    {
+      "part": "adlib",
+      "voice": "crew_b",
+      "takes": 1,
+      "round": 4,
+      "model": "eleven_v4_turbo",
+      "text": "[shouting] Say cheese, everybody!",
+      "use": "The clean sign-off, for radio and TikTok edits"
     }
   ],
   "explicit": true,

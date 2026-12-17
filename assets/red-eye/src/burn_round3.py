@@ -31,18 +31,18 @@ def paragraphs(line):
     return [p for p in re.split(r'(?<=[.!?])\s+', line['text']) if p]
 
 
-def jobs(vocals):
+def jobs(vocals, rnd=3, files=FILES):
     d = json.load(open(vocals))
     lines = [l for t in d['tracks'] for l in t['lines']] + d['bank']
     out = {}
     for l in lines:
-        if l.get('round') == 3:
+        if l.get('round') == rnd:
             out.setdefault((l['voice'], l['model']), []).extend(paragraphs(l))
-    return [(FILES[k], d['voices'][k[0]]['voice_id'], k[1], '\n\n'.join(v)) for k, v in out.items()]
+    return [(files[k], d['voices'][k[0]]['voice_id'], k[1], '\n\n'.join(v)) for k, v in out.items()]
 
 
-def main(vdir, dry):
-    js = jobs(os.path.join(HERE, '..', 'vocals.json'))
+def main(vdir, dry, rnd=3, files=FILES):
+    js = jobs(os.path.join(HERE, '..', 'vocals.json'), rnd, files)
     est = sum(len(t) * (0.5 if m.endswith('turbo') else 1.0) for _, _, m, t in js)
     print(f'{len(js)} requests, {sum(len(t) for *_, t in js)} characters, about {est:.0f} credits')
     for name, _, model, text in js:

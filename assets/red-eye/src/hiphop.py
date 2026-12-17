@@ -21,7 +21,7 @@ from demos import onset  # noqa: E402
 
 SR, N = gb.SR, gb.note
 VOCALS = os.path.join(HERE, '..', 'vocals')
-WORD = re.compile(r"[A-Za-z0-9'\-]+")
+WORD = re.compile(r"[^\W_]+(?:['\-]+[^\W_]+)*['\-]?")        # as cut.py: letters (accented too), digits, ' and -
 
 
 # ------------------------------------------------------------------ the takes

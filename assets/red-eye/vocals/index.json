@@ -1348,6 +1348,293 @@
   ]
  },
  {
+  "id": "crew_a_x4.mexico.0",
+  "voice": "crew_a",
+  "file": "crew_a_x4.mp3",
+  "text": "Mexico!",
+  "delivery": "shouting",
+  "t0": 0.2,
+  "t1": 1.16,
+  "words": [
+   {
+    "w": "Mexico",
+    "t0": 0.2,
+    "t1": 0.96
+   }
+  ]
+ },
+ {
+  "id": "crew_a_x4.puerto_rico.0",
+  "voice": "crew_a",
+  "file": "crew_a_x4.mp3",
+  "text": "Puerto Rico!",
+  "delivery": "",
+  "t0": 1.36,
+  "t1": 2.52,
+  "words": [
+   {
+    "w": "Puerto",
+    "t0": 1.36,
+    "t1": 1.68
+   },
+   {
+    "w": "Rico",
+    "t0": 1.76,
+    "t1": 2.32
+   }
+  ]
+ },
+ {
+  "id": "crew_a_x4.brasil.0",
+  "voice": "crew_a",
+  "file": "crew_a_x4.mp3",
+  "text": "Brasil!",
+  "delivery": "",
+  "t0": 2.72,
+  "t1": 3.6,
+  "words": [
+   {
+    "w": "Brasil",
+    "t0": 2.72,
+    "t1": 3.36
+   }
+  ]
+ },
+ {
+  "id": "crew_a_x4.nigeria.0",
+  "voice": "crew_a",
+  "file": "crew_a_x4.mp3",
+  "text": "Nigeria!",
+  "delivery": "",
+  "t0": 3.84,
+  "t1": 4.72,
+  "words": [
+   {
+    "w": "Nigeria",
+    "t0": 3.84,
+    "t1": 4.64
+   }
+  ]
+ },
+ {
+  "id": "crew_a_x4.egypt.0",
+  "voice": "crew_a",
+  "file": "crew_a_x4.mp3",
+  "text": "Egypt!",
+  "delivery": "",
+  "t0": 5.2,
+  "t1": 5.96,
+  "words": [
+   {
+    "w": "Egypt",
+    "t0": 5.2,
+    "t1": 5.76
+   }
+  ]
+ },
+ {
+  "id": "crew_a_x4.cyprus.0",
+  "voice": "crew_a",
+  "file": "crew_a_x4.mp3",
+  "text": "Cyprus!",
+  "delivery": "",
+  "t0": 6.16,
+  "t1": 7.08,
+  "words": [
+   {
+    "w": "Cyprus",
+    "t0": 6.16,
+    "t1": 6.88
+   }
+  ]
+ },
+ {
+  "id": "crew_a_x4.greece.0",
+  "voice": "crew_a",
+  "file": "crew_a_x4.mp3",
+  "text": "Greece!",
+  "delivery": "",
+  "t0": 7.28,
+  "t1": 8.04,
+  "words": [
+   {
+    "w": "Greece",
+    "t0": 7.28,
+    "t1": 7.84
+   }
+  ]
+ },
+ {
+  "id": "crew_a_x4.switzerland.0",
+  "voice": "crew_a",
+  "file": "crew_a_x4.mp3",
+  "text": "Switzerland!",
+  "delivery": "",
+  "t0": 8.24,
+  "t1": 9.04,
+  "words": [
+   {
+    "w": "Switzerland",
+    "t0": 8.24,
+    "t1": 8.96
+   }
+  ]
+ },
+ {
+  "id": "crew_a_x4.poland.0",
+  "voice": "crew_a",
+  "file": "crew_a_x4.mp3",
+  "text": "Poland!",
+  "delivery": "",
+  "t0": 9.36,
+  "t1": 10.2,
+  "words": [
+   {
+    "w": "Poland",
+    "t0": 9.36,
+    "t1": 10.0
+   }
+  ]
+ },
+ {
+  "id": "crew_a_x4.norway.0",
+  "voice": "crew_a",
+  "file": "crew_a_x4.mp3",
+  "text": "Norway!",
+  "delivery": "",
+  "t0": 10.4,
+  "t1": 11.12,
+  "words": [
+   {
+    "w": "Norway",
+    "t0": 10.4,
+    "t1": 11.04
+   }
+  ]
+ },
+ {
+  "id": "crew_a_x4.georgia.0",
+  "voice": "crew_a",
+  "file": "crew_a_x4.mp3",
+  "text": "Georgia!",
+  "delivery": "",
+  "t0": 11.44,
+  "t1": 12.08,
+  "words": [
+   {
+    "w": "Georgia",
+    "t0": 11.44,
+    "t1": 12.0
+   }
+  ]
+ },
+ {
+  "id": "crew_a_x4.india.0",
+  "voice": "crew_a",
+  "file": "crew_a_x4.mp3",
+  "text": "India!",
+  "delivery": "",
+  "t0": 12.4,
+  "t1": 13.04,
+  "words": [
+   {
+    "w": "India",
+    "t0": 12.4,
+    "t1": 12.96
+   }
+  ]
+ },
+ {
+  "id": "crew_a_x4.nepal.0",
+  "voice": "crew_a",
+  "file": "crew_a_x4.mp3",
+  "text": "Nepal!",
+  "delivery": "",
+  "t0": 13.36,
+  "t1": 14.08,
+  "words": [
+   {
+    "w": "Nepal",
+    "t0": 13.36,
+    "t1": 14.0
+   }
+  ]
+ },
+ {
+  "id": "crew_a_x4.china.0",
+  "voice": "crew_a",
+  "file": "crew_a_x4.mp3",
+  "text": "China!",
+  "delivery": "",
+  "t0": 14.4,
+  "t1": 14.96,
+  "words": [
+   {
+    "w": "China",
+    "t0": 14.4,
+    "t1": 14.88
+   }
+  ]
+ },
+ {
+  "id": "crew_a_x4.philippines.0",
+  "voice": "crew_a",
+  "file": "crew_a_x4.mp3",
+  "text": "Philippines!",
+  "delivery": "",
+  "t0": 15.28,
+  "t1": 16.16,
+  "words": [
+   {
+    "w": "Philippines",
+    "t0": 15.28,
+    "t1": 16.08
+   }
+  ]
+ },
+ {
+  "id": "crew_a_x4.california.0",
+  "voice": "crew_a",
+  "file": "crew_a_x4.mp3",
+  "text": "California!",
+  "delivery": "",
+  "t0": 16.4,
+  "t1": 17.28,
+  "words": [
+   {
+    "w": "California",
+    "t0": 16.4,
+    "t1": 17.2
+   }
+  ]
+ },
+ {
+  "id": "crew_a_x4.say_cheese_everybody.0",
+  "voice": "crew_a",
+  "file": "crew_a_x4.mp3",
+  "text": "Say cheese, everybody!",
+  "delivery": "shouting",
+  "t0": 17.88,
+  "t1": 19.52,
+  "words": [
+   {
+    "w": "Say",
+    "t0": 17.88,
+    "t1": 17.92
+   },
+   {
+    "w": "cheese",
+    "t0": 18.08,
+    "t1": 18.4
+   },
+   {
+    "w": "everybody",
+    "t0": 18.48,
+    "t1": 19.12
+   }
+  ]
+ },
+ {
   "id": "crew_b_x.say_cheese_motherfuckers.0",
   "voice": "crew_b",
   "file": "crew_b_x.mp3",
@@ -1956,6 +2243,293 @@
     "w": "impact",
     "t0": 12.72,
     "t1": 13.28
+   }
+  ]
+ },
+ {
+  "id": "crew_b_x3.mexico.0",
+  "voice": "crew_b",
+  "file": "crew_b_x3.mp3",
+  "text": "Mexico!",
+  "delivery": "shouting",
+  "t0": 0.14,
+  "t1": 0.88,
+  "words": [
+   {
+    "w": "Mexico",
+    "t0": 0.14,
+    "t1": 0.8
+   }
+  ]
+ },
+ {
+  "id": "crew_b_x3.puerto_rico.0",
+  "voice": "crew_b",
+  "file": "crew_b_x3.mp3",
+  "text": "Puerto Rico!",
+  "delivery": "",
+  "t0": 1.2,
+  "t1": 2.32,
+  "words": [
+   {
+    "w": "Puerto",
+    "t0": 1.2,
+    "t1": 1.52
+   },
+   {
+    "w": "Rico",
+    "t0": 1.6,
+    "t1": 2.16
+   }
+  ]
+ },
+ {
+  "id": "crew_b_x3.brasil.0",
+  "voice": "crew_b",
+  "file": "crew_b_x3.mp3",
+  "text": "Brasil!",
+  "delivery": "",
+  "t0": 2.48,
+  "t1": 3.2,
+  "words": [
+   {
+    "w": "Brasil",
+    "t0": 2.48,
+    "t1": 3.12
+   }
+  ]
+ },
+ {
+  "id": "crew_b_x3.nigeria.0",
+  "voice": "crew_b",
+  "file": "crew_b_x3.mp3",
+  "text": "Nigeria!",
+  "delivery": "",
+  "t0": 3.52,
+  "t1": 4.4,
+  "words": [
+   {
+    "w": "Nigeria",
+    "t0": 3.52,
+    "t1": 4.32
+   }
+  ]
+ },
+ {
+  "id": "crew_b_x3.egypt.0",
+  "voice": "crew_b",
+  "file": "crew_b_x3.mp3",
+  "text": "Egypt!",
+  "delivery": "",
+  "t0": 4.8,
+  "t1": 5.6,
+  "words": [
+   {
+    "w": "Egypt",
+    "t0": 4.8,
+    "t1": 5.36
+   }
+  ]
+ },
+ {
+  "id": "crew_b_x3.cyprus.0",
+  "voice": "crew_b",
+  "file": "crew_b_x3.mp3",
+  "text": "Cyprus!",
+  "delivery": "",
+  "t0": 5.84,
+  "t1": 6.68,
+  "words": [
+   {
+    "w": "Cyprus",
+    "t0": 5.84,
+    "t1": 6.48
+   }
+  ]
+ },
+ {
+  "id": "crew_b_x3.greece.0",
+  "voice": "crew_b",
+  "file": "crew_b_x3.mp3",
+  "text": "Greece!",
+  "delivery": "",
+  "t0": 6.88,
+  "t1": 7.64,
+  "words": [
+   {
+    "w": "Greece",
+    "t0": 6.88,
+    "t1": 7.44
+   }
+  ]
+ },
+ {
+  "id": "crew_b_x3.switzerland.0",
+  "voice": "crew_b",
+  "file": "crew_b_x3.mp3",
+  "text": "Switzerland!",
+  "delivery": "",
+  "t0": 7.84,
+  "t1": 8.64,
+  "words": [
+   {
+    "w": "Switzerland",
+    "t0": 7.84,
+    "t1": 8.56
+   }
+  ]
+ },
+ {
+  "id": "crew_b_x3.poland.0",
+  "voice": "crew_b",
+  "file": "crew_b_x3.mp3",
+  "text": "Poland!",
+  "delivery": "",
+  "t0": 8.96,
+  "t1": 9.6,
+  "words": [
+   {
+    "w": "Poland",
+    "t0": 8.96,
+    "t1": 9.52
+   }
+  ]
+ },
+ {
+  "id": "crew_b_x3.norway.0",
+  "voice": "crew_b",
+  "file": "crew_b_x3.mp3",
+  "text": "Norway!",
+  "delivery": "",
+  "t0": 10.0,
+  "t1": 10.84,
+  "words": [
+   {
+    "w": "Norway",
+    "t0": 10.0,
+    "t1": 10.64
+   }
+  ]
+ },
+ {
+  "id": "crew_b_x3.georgia.0",
+  "voice": "crew_b",
+  "file": "crew_b_x3.mp3",
+  "text": "Georgia!",
+  "delivery": "",
+  "t0": 11.04,
+  "t1": 11.68,
+  "words": [
+   {
+    "w": "Georgia",
+    "t0": 11.04,
+    "t1": 11.6
+   }
+  ]
+ },
+ {
+  "id": "crew_b_x3.india.0",
+  "voice": "crew_b",
+  "file": "crew_b_x3.mp3",
+  "text": "India!",
+  "delivery": "",
+  "t0": 12.0,
+  "t1": 12.76,
+  "words": [
+   {
+    "w": "India",
+    "t0": 12.0,
+    "t1": 12.56
+   }
+  ]
+ },
+ {
+  "id": "crew_b_x3.nepal.0",
+  "voice": "crew_b",
+  "file": "crew_b_x3.mp3",
+  "text": "Nepal!",
+  "delivery": "",
+  "t0": 12.96,
+  "t1": 13.8,
+  "words": [
+   {
+    "w": "Nepal",
+    "t0": 12.96,
+    "t1": 13.6
+   }
+  ]
+ },
+ {
+  "id": "crew_b_x3.china.0",
+  "voice": "crew_b",
+  "file": "crew_b_x3.mp3",
+  "text": "China!",
+  "delivery": "",
+  "t0": 14.0,
+  "t1": 14.68,
+  "words": [
+   {
+    "w": "China",
+    "t0": 14.0,
+    "t1": 14.48
+   }
+  ]
+ },
+ {
+  "id": "crew_b_x3.philippines.0",
+  "voice": "crew_b",
+  "file": "crew_b_x3.mp3",
+  "text": "Philippines!",
+  "delivery": "",
+  "t0": 14.88,
+  "t1": 15.68,
+  "words": [
+   {
+    "w": "Philippines",
+    "t0": 14.88,
+    "t1": 15.6
+   }
+  ]
+ },
+ {
+  "id": "crew_b_x3.california.0",
+  "voice": "crew_b",
+  "file": "crew_b_x3.mp3",
+  "text": "California!",
+  "delivery": "",
+  "t0": 15.92,
+  "t1": 16.8,
+  "words": [
+   {
+    "w": "California",
+    "t0": 15.92,
+    "t1": 16.72
+   }
+  ]
+ },
+ {
+  "id": "crew_b_x3.say_cheese_everybody.0",
+  "voice": "crew_b",
+  "file": "crew_b_x3.mp3",
+  "text": "Say cheese, everybody!",
+  "delivery": "shouting",
+  "t0": 17.4,
+  "t1": 18.88,
+  "words": [
+   {
+    "w": "Say",
+    "t0": 17.4,
+    "t1": 17.44
+   },
+   {
+    "w": "cheese",
+    "t0": 17.52,
+    "t1": 17.92
+   },
+   {
+    "w": "everybody",
+    "t0": 18.0,
+    "t1": 18.56
    }
   ]
  },
@@ -6125,8 +6699,8 @@
   "t1": 17.6,
   "words": [
    {
-    "w": "poisses",
-    "t0": 14.16,
+    "w": "\u00c9poisses",
+    "t0": 14.0,
     "t1": 14.72
    },
    {
@@ -6421,13 +6995,8 @@
   "t1": 35.56,
   "words": [
    {
-    "w": "Gruy",
+    "w": "Gruy\u00e8re",
     "t0": 34.8,
-    "t1": 35.12
-   },
-   {
-    "w": "re",
-    "t0": 35.227,
     "t1": 35.44
    }
   ]
@@ -6442,9 +7011,9 @@
   "t1": 36.4,
   "words": [
    {
-    "w": "Comt",
+    "w": "Comt\u00e9",
     "t0": 35.68,
-    "t1": 36.08
+    "t1": 36.24
    }
   ]
  },
@@ -6586,9 +7155,9 @@
   "t1": 44.24,
   "words": [
    {
-    "w": "Qu",
+    "w": "Qu\u00e9",
     "t0": 43.406,
-    "t1": 43.429
+    "t1": 43.44
    },
    {
     "w": "rico",
@@ -7161,6 +7730,369 @@
     "w": "Boston",
     "t0": 70.16,
     "t1": 70.64
+   }
+  ]
+ },
+ {
+  "id": "her_x13_round4.0",
+  "voice": "her",
+  "file": "her_x13_round4.mp3",
+  "text": "Around the world!",
+  "delivery": "excited",
+  "t0": 0.411,
+  "t1": 1.52,
+  "words": [
+   {
+    "w": "Around",
+    "t0": 0.411,
+    "t1": 0.48
+   },
+   {
+    "w": "the",
+    "t0": 0.52,
+    "t1": 0.56
+   },
+   {
+    "w": "world",
+    "t0": 0.72,
+    "t1": 1.36
+   }
+  ]
+ },
+ {
+  "id": "her_x13_round4.1",
+  "voice": "her",
+  "file": "her_x13_round4.mp3",
+  "text": "Kay-so fresco!",
+  "delivery": "shouting",
+  "t0": 1.88,
+  "t1": 3.12,
+  "words": [
+   {
+    "w": "Kay-so",
+    "t0": 1.88,
+    "t1": 2.16
+   },
+   {
+    "w": "fresco",
+    "t0": 2.32,
+    "t1": 2.96
+   }
+  ]
+ },
+ {
+  "id": "her_x13_round4.2",
+  "voice": "her",
+  "file": "her_x13_round4.mp3",
+  "text": "Kay-so del pa\u00eds!",
+  "delivery": "",
+  "t0": 3.28,
+  "t1": 4.56,
+  "words": [
+   {
+    "w": "Kay-so",
+    "t0": 3.28,
+    "t1": 3.6
+   },
+   {
+    "w": "del",
+    "t0": 3.68,
+    "t1": 3.76
+   },
+   {
+    "w": "pa\u00eds",
+    "t0": 3.84,
+    "t1": 4.4
+   }
+  ]
+ },
+ {
+  "id": "her_x13_round4.3",
+  "voice": "her",
+  "file": "her_x13_round4.mp3",
+  "text": "Ko-ahl-yo!",
+  "delivery": "",
+  "t0": 4.72,
+  "t1": 5.64,
+  "words": [
+   {
+    "w": "Ko-ahl-yo",
+    "t0": 4.72,
+    "t1": 5.44
+   }
+  ]
+ },
+ {
+  "id": "her_x13_round4.4",
+  "voice": "her",
+  "file": "her_x13_round4.mp3",
+  "text": "Wah-rah!",
+  "delivery": "",
+  "t0": 5.84,
+  "t1": 6.56,
+  "words": [
+   {
+    "w": "Wah-rah",
+    "t0": 5.84,
+    "t1": 6.4
+   }
+  ]
+ },
+ {
+  "id": "her_x13_round4.5",
+  "voice": "her",
+  "file": "her_x13_round4.mp3",
+  "text": "Doh-mee-ah-tee!",
+  "delivery": "",
+  "t0": 6.72,
+  "t1": 7.6,
+  "words": [
+   {
+    "w": "Doh-mee-ah-tee",
+    "t0": 6.72,
+    "t1": 7.44
+   }
+  ]
+ },
+ {
+  "id": "her_x13_round4.6",
+  "voice": "her",
+  "file": "her_x13_round4.mp3",
+  "text": "Raclette!",
+  "delivery": "",
+  "t0": 7.76,
+  "t1": 8.64,
+  "words": [
+   {
+    "w": "Raclette",
+    "t0": 7.76,
+    "t1": 8.48
+   }
+  ]
+ },
+ {
+  "id": "her_x13_round4.7",
+  "voice": "her",
+  "file": "her_x13_round4.mp3",
+  "text": "Oss-tsi-pek!",
+  "delivery": "",
+  "t0": 8.8,
+  "t1": 9.68,
+  "words": [
+   {
+    "w": "Oss-tsi-pek",
+    "t0": 8.8,
+    "t1": 9.52
+   }
+  ]
+ },
+ {
+  "id": "her_x13_round4.8",
+  "voice": "her",
+  "file": "her_x13_round4.mp3",
+  "text": "Broo-nost!",
+  "delivery": "",
+  "t0": 9.84,
+  "t1": 10.72,
+  "words": [
+   {
+    "w": "Broo-nost",
+    "t0": 9.84,
+    "t1": 10.56
+   }
+  ]
+ },
+ {
+  "id": "her_x13_round4.9",
+  "voice": "her",
+  "file": "her_x13_round4.mp3",
+  "text": "Sool-goo-nee!",
+  "delivery": "",
+  "t0": 10.88,
+  "t1": 11.64,
+  "words": [
+   {
+    "w": "Sool-goo-nee",
+    "t0": 10.88,
+    "t1": 11.52
+   }
+  ]
+ },
+ {
+  "id": "her_x13_round4.10",
+  "voice": "her",
+  "file": "her_x13_round4.mp3",
+  "text": "Paneer!",
+  "delivery": "",
+  "t0": 11.76,
+  "t1": 12.48,
+  "words": [
+   {
+    "w": "Paneer",
+    "t0": 11.76,
+    "t1": 12.32
+   }
+  ]
+ },
+ {
+  "id": "her_x13_round4.11",
+  "voice": "her",
+  "file": "her_x13_round4.mp3",
+  "text": "Chur-pee!",
+  "delivery": "",
+  "t0": 12.64,
+  "t1": 13.32,
+  "words": [
+   {
+    "w": "Chur-pee",
+    "t0": 12.64,
+    "t1": 13.12
+   }
+  ]
+ },
+ {
+  "id": "her_x13_round4.12",
+  "voice": "her",
+  "file": "her_x13_round4.mp3",
+  "text": "Roo-bing!",
+  "delivery": "",
+  "t0": 13.52,
+  "t1": 14.2,
+  "words": [
+   {
+    "w": "Roo-bing",
+    "t0": 13.52,
+    "t1": 14.08
+   }
+  ]
+ },
+ {
+  "id": "her_x13_round4.13",
+  "voice": "her",
+  "file": "her_x13_round4.mp3",
+  "text": "Keh-song poo-tee!",
+  "delivery": "",
+  "t0": 14.32,
+  "t1": 15.28,
+  "words": [
+   {
+    "w": "Keh-song",
+    "t0": 14.32,
+    "t1": 14.64
+   },
+   {
+    "w": "poo-tee",
+    "t0": 14.72,
+    "t1": 15.12
+   }
+  ]
+ },
+ {
+  "id": "her_x13_round4.14",
+  "voice": "her",
+  "file": "her_x13_round4.mp3",
+  "text": "Monterey Jack!",
+  "delivery": "",
+  "t0": 15.44,
+  "t1": 16.6,
+  "words": [
+   {
+    "w": "Monterey",
+    "t0": 15.44,
+    "t1": 15.92
+   },
+   {
+    "w": "Jack",
+    "t0": 16.08,
+    "t1": 16.48
+   }
+  ]
+ },
+ {
+  "id": "her_x13_round4.15",
+  "voice": "her",
+  "file": "her_x13_round4.mp3",
+  "text": "Camembert!",
+  "delivery": "shouting",
+  "t0": 16.92,
+  "t1": 17.72,
+  "words": [
+   {
+    "w": "Camembert",
+    "t0": 16.92,
+    "t1": 17.6
+   }
+  ]
+ },
+ {
+  "id": "her_x13_round4.16",
+  "voice": "her",
+  "file": "her_x13_round4.mp3",
+  "text": "Gorgonzola!",
+  "delivery": "",
+  "t0": 17.84,
+  "t1": 19.0,
+  "words": [
+   {
+    "w": "Gorgonzola",
+    "t0": 17.84,
+    "t1": 18.88
+   }
+  ]
+ },
+ {
+  "id": "her_x13_round4.17",
+  "voice": "her",
+  "file": "her_x13_round4.mp3",
+  "text": "\u00c9poisses stinks like a gym and tastes like heaven.",
+  "delivery": "playful",
+  "t0": 19.253,
+  "t1": 22.4,
+  "words": [
+   {
+    "w": "\u00c9poisses",
+    "t0": 19.253,
+    "t1": 19.76
+   },
+   {
+    "w": "stinks",
+    "t0": 19.8,
+    "t1": 20.08
+   },
+   {
+    "w": "like",
+    "t0": 20.16,
+    "t1": 20.24
+   },
+   {
+    "w": "a",
+    "t0": 20.28,
+    "t1": 20.32
+   },
+   {
+    "w": "gym",
+    "t0": 20.4,
+    "t1": 20.8
+   },
+   {
+    "w": "and",
+    "t0": 20.88,
+    "t1": 21.12
+   },
+   {
+    "w": "tastes",
+    "t0": 21.16,
+    "t1": 21.44
+   },
+   {
+    "w": "like",
+    "t0": 21.52,
+    "t1": 21.68
+   },
+   {
+    "w": "heaven",
+    "t0": 21.76,
+    "t1": 22.16
    }
   ]
  },

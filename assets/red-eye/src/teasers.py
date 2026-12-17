@@ -91,8 +91,9 @@ def strings(s, beat, notes, beats, gain=0.5):
     s.add('music', beat, s._memo(('str', tuple(notes), round(beats, 3)), lambda: h.strings(notes, beats * s.beat)), gain)
 
 
-def ending(s, k, bar, chord=None, chord_fn=None):
-    """The last bar: a hit, then the album's sign-off from both crews, and the crowd answers with the name"""
+def ending(s, k, bar, chord=None, chord_fn=None, signoff='say_cheese_motherfuckers'):
+    """The last bar: a hit, then the album's sign-off from both crews, and the crowd answers with the name.
+    signoff='say_cheese_everybody' for the clean edits"""
     b = bar * 4
     s.add('kick', b, k['kick'], 1.1)
     s.kicks.append(s.time(b))
@@ -100,7 +101,7 @@ def ending(s, k, bar, chord=None, chord_fn=None):
     s.add('fx', b, s._memo('impact', studio.impact), 0.7)
     if chord_fn:
         chord_fn(b)
-    crew(s, b + 0.5, 'say_cheese_motherfuckers', ALL, 1.1)
+    crew(s, b + 0.5, signoff, ALL, 1.1)
     crew(s, b + 3.5, 'kay_so', ALL, 1.1, verb=0.25, dly=0.3)
 
 

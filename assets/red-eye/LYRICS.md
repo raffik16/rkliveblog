@@ -31,6 +31,8 @@ Short, hard and ours, shared by every track. Stacked crew A + crew B, doubled, w
 | Ad-lib | crew_a | [shouting] Fuck it!<br>*clean: [shouting] Forget it!* | Before a drop | 2 | 38 |
 | Ad-lib | crew_b | [shouting] Damn!<br>*clean: [shouting] Dang!* | After a punchline | 2 | 32 |
 | Ad-lib | crew_a | [shouting] ¡Wepa! ¡Dale! | Spanish hype for the reggaeton parts, any song | 1 | 12 |
+| Ad-lib | crew_a | [shouting] Say cheese, everybody! | The clean sign-off, for radio and TikTok edits | 1 | 16 |
+| Ad-lib | crew_b | [shouting] Say cheese, everybody! | The clean sign-off, for radio and TikTok edits | 1 | 16 |
 
 ## 01 · Wheels Up
 
@@ -77,7 +79,7 @@ Short, hard and ours, shared by every track. Stacked crew A + crew B, doubled, w
 
 ## 03 · Queso
 
-*2:40 am MT · over the Rockies* · Reggaeton on fire: dembow under the stadium drums, timbales and güiro, a sad pluck; a love song to cheese · 98 BPM · D minor
+*2:40 am MT · over the Rockies* · Reggaeton on fire: dembow under the stadium drums, timbales and güiro, a sad pluck; a love song to cheese, and a world tour of 34 of them · 98 BPM · D minor
 
 > Kay-so, Kay-so, aged in the dark.  
 > The longer you wait, the softer the heart.  
@@ -94,6 +96,12 @@ Short, hard and ours, shared by every track. Stacked crew A + crew B, doubled, w
 | Ad-lib | her | [softly] Some things only get better in the dark. | The outro, the last thing she says | 1 | 24 |
 | Ad-lib | her | [shouting] Brie! Gouda! Gruyère! Comté! Feta! Cheddar! Burrata! Halloumi! Stilton! Cotija! Pecorino! Mozzarella! | The roll call: drop 2 gaps and the escalation, the crowd answering KAY-SO! | 1 | 56 |
 | Ad-lib | her | [excited] ¡Qué rico! | After the hook | 1 | 10 |
+| Ad-lib | her | [excited] Around the world! | Into the world tour, the last beat of drop 2 | 1 | 14 |
+| Ad-lib | her | [shouting] Kay-so fresco! Kay-so del país! Ko-ahl-yo! Wah-rah! Doh-mee-ah-tee! Raclette! Oss-tsi-pek! Broo-nost! Sool-goo-nee! Paneer! Chur-pee! Roo-bing! Keh-song poo-tee! Monterey Jack! | The world tour: she names the cheese, the crowd answers with where it is from (Halloumi and Feta reuse round three) | 1 | 94 |
+| Ad-lib | crew_a | [shouting] Mexico! Puerto Rico! Brasil! Nigeria! Egypt! Cyprus! Greece! Switzerland! Poland! Norway! Georgia! India! Nepal! China! Philippines! California! | The world tour: the crowd answering with the country | 1 | 78 |
+| Ad-lib | crew_b | [shouting] Mexico! Puerto Rico! Brasil! Nigeria! Egypt! Cyprus! Greece! Switzerland! Poland! Norway! Georgia! India! Nepal! China! Philippines! California! | The world tour: second voice for the crowd | 1 | 78 |
+| Ad-lib | her | [shouting] Camembert! Gorgonzola! | The roll call, in place of Feta and Halloumi (now in the world tour) | 1 | 16 |
+| Bars | her | [playful] Époisses stinks like a gym and tastes like heaven. | Clean edit (TikTok, radio): the Époisses line without "hell" | 1 | 30 |
 
 ## 04 · Red Eye Lit
 
@@ -142,18 +150,20 @@ Short, hard and ours, shared by every track. Stacked crew A + crew B, doubled, w
 | Part | Credits |
 |---|---|
 | Hook | 2,157 |
-| Ad-lib | 1,753 |
+| Ad-lib | 2,065 |
 | Build | 508 |
 | Producer tag | 188 |
+| Bars | 144 |
 | Drop | 123 |
-| Bars | 114 |
 | Talkbox | 102 |
 | Skit | 41 |
-| **All takes** | **4,986** |
+| **All takes** | **5,328** |
 
 Round 3 on its own: **831** credits.
 
-With a 25% allowance for retakes: about **6,200** credits.
+Round 4 on its own: **342** credits.
+
+With a 25% allowance for retakes: about **6,700** credits.
 
 ## Checks
 

@@ -15,8 +15,8 @@ Album one told one weekend, Friday 5:59 pm to Saturday 6:10 am. Album two is one
 | 4 | Red Eye Lit | 5:20 am ET · over Ohio | Chipmunk soul: her line sped up as the loop, horns | 98 · B♭ major |
 | 5 | Final Approach | 6:50 am ET · descending over the river | The fire one the others are built on: sliding 808, stadium drums, timpani, horns, choir | 98 · E♭ major |
 
-Five songs, all under two minutes: four at 1:41, and Queso at 1:51 because its cheese verse gets eight bars of
-its own. All five run at Final Approach's 98 BPM on its sound (a layered stadium kit, a sliding 808, timpani
+Five songs: four at 1:41, and Queso at 2:20, the one allowed to run long so it can name 34 cheeses (its
+eight-bar cheese verse and a twelve-bar world tour). All five run at Final Approach's 98 BPM on its sound (a layered stadium kit, a sliding 808, timpani
 into the drops, horn stabs, strings, a choir under the second drop, stadium claps at the end), each with its
 own signature on top. Queso replaced Turb. Map of Lights, Closest Thing and Wheels Down were cut earlier, along
 with the two interludes; their lines, and Turb's, stay in vocals.json, marked cut.
@@ -27,9 +27,18 @@ in your eyes / queso, queso, stay with me tonight.* The verse is one cheese a li
 beautiful: Parmigiano's crunchy crystals, Roquefort's breathing caves, Manchego's braided rind, Oaxaca wound
 like yarn, Époisses that stinks like hell. In the break, Abuela's cheese with guava, which Brazil calls Romeo
 and Juliet; before the last drop, the holes in a Swiss are called eyes, and one without them is called blind.
-The escalation is a roll call of twelve cheeses with the crowd answering *KAY-SO!*, and it ends on *some things
-only get better in the dark*, at 2:40 am over the Rockies. Then the sign-off it was always heading for: *Say
-cheese, motherfuckers!*
+After the last drop, *around the world!*: a world tour, she names a cheese and the crowd shouts where it's from,
+a pair every three beats so they roll across the bar lines against the dembow (queso fresco, ¡México!; queso
+del país, ¡Puerto Rico!; coalho, Brasil; wara, Nigeria; domiati, Egypt; halloumi, Cyprus; feta, Greece;
+raclette, Switzerland; oscypek, Poland; brunost, Norway; sulguni, Georgia; paneer, India; chhurpi, Nepal;
+rubing, China; kesong puti, Philippines; Monterey Jack, California). The escalation is a roll call of twelve
+more with the crowd answering *KAY-SO!*, and it ends on *some things only get better in the dark*, at 2:40 am
+over the Rockies. Then the sign-off it was always heading for: *Say cheese, motherfuckers!* (*Say cheese,
+everybody!* in the clean edit, which the TikTok video uses). 34 cheeses from 20 countries on 5 continents.
+
+**The music video** (`video/`) teaches every one of them as she sings it: a sticker drawn in code, its flag,
+its milk and one fact, the world tour lighting up a map, a counter running to 34. Drawn frame by frame from
+the song's own timeline, so every word and card lands on the beat.
 
 **Final Approach** names every major US city, west to east as the plane flies: L.A. to O.K.C. one a beat in
 the groove, Minneapolis to Boston in the escalation, then *Hello, New York* to land. Thirty-three cities: all
@@ -119,7 +128,8 @@ frame, and each picks its own devices:
 | 37-38 | Outro | No kick: the signature alone |
 | 39 | Sign-off | The last hit, "Say cheese, motherfuckers!", then the crowd's "KAY-SO!" |
 
-40 bars is 1:38 at 98 BPM, 1:41 with the tail; nothing plays twice that doesn't have to. Queso alone runs 44: its groove is the eight-bar cheese verse, and its escalation the four-bar roll call. The devices, per song:
+40 bars is 1:38 at 98 BPM, 1:41 with the tail; nothing plays twice that doesn't have to. Queso alone runs 56: its groove is the eight-bar cheese verse, then a twelve-bar world tour before its
+four-bar roll call. The devices, per song:
 
 | Song | Build 1 into drop 1 | Build 2 into drop 2 |
 |---|---|---|
@@ -145,8 +155,9 @@ York voice and the steadiest captain are saved to the account, so new lines keep
 ## Credits
 
 **Spent so far:** about 2,700 credits of the 38,000: the teasers about 980 (plus the voice designs), the
-explicit lines 1,104, the renamed songs' shouts 250, and round three (Queso, the city roll call, the Spanish
-hype) **350**.
+explicit lines 1,104, the renamed songs' shouts 250, round three (Queso, the city roll call, the Spanish
+hype) **350**, and round four (Queso's world tour, two more cheeses, the clean lines for TikTok) **147**:
+about 2,850 in all.
 
 Round three cost a third of the round before it for twice the lines, from what the research turned up:
 

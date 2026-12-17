@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Queso: the music video</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Inter:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Queso, the music video: 1080 x 1920, drawn one frame at a time by frame(t) for the renderer (render.cjs).
+   window.Q is queso.json (video_data.py: the song's cues and beat envelopes), window.MAP is map.json (map.cjs);
+   ?id=<identity build dir> for the logo. Every word sits in TikTok's safe area: x 120-960, y 250-1420. */
+html,body{margin:0;background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Inter,sans-serif;color:#fff}
+#bg{position:absolute;inset:0}
+.layer{position:absolute;inset:0}
+#map{position:absolute;left:40px;top:360px;width:1000px;height:520px}
+#map path.c{fill:#3a1d66;stroke:#5a34a0;stroke-width:.8}
+#map path.c.v{fill:#ffc53d;stroke:#ffe27a}
+#map path.c.now{fill:#ff5fa2;stroke:#ffd0e6}
+#head{position:absolute;left:0;right:0;top:256px;text-align:center;font:700 30px Unbounded;letter-spacing:.14em;white-space:nowrap}
+#count{position:absolute;left:50%;top:304px;transform:translateX(-50%);font:800 30px Inter;padding:8px 22px 9px;border-radius:30px;
+  background:#1b0d2a;color:#ffc53d;white-space:nowrap;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+#card{position:absolute;inset:0}
+#card img.big{position:absolute;left:290px;top:352px;width:500px;height:500px}
+#card .txt{position:absolute;left:110px;right:110px;top:862px;height:362px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;overflow:hidden}
+#card .name{font:900 64px/1.02 Unbounded;letter-spacing:-.01em;text-wrap:balance}
+#card .where{font:800 36px Inter}
+#card .milk{display:inline-block;margin-left:12px;padding:3px 14px 5px;border-radius:22px;font:700 28px Inter;vertical-align:3px}
+#card .fact{font:700 36px/1.24 Inter;text-wrap:balance}
+#card .bonus{position:absolute;left:50%;top:812px;transform:translateX(-50%) rotate(-4deg);font:900 28px Unbounded;letter-spacing:.08em;
+  background:#ff5fa2;color:#1b0d2a;padding:7px 18px;border-radius:10px}
+#tour{position:absolute;left:110px;right:110px;top:930px;height:380px}
+#tour img{position:absolute;left:-10px;top:0;width:330px;height:330px}
+#tour .t{position:absolute;left:330px;right:0;top:28px}
+#tour .name{font:900 56px/1.02 Unbounded;letter-spacing:-.01em}
+#tour .where{margin-top:14px;font:800 38px Inter;color:#ffc53d}
+#tour .short{margin-top:12px;font:700 34px/1.22 Inter;color:#fff}
+#tour .milk{margin-top:12px;font:700 28px Inter;opacity:.8}
+#grid{position:absolute;left:120px;top:380px;width:840px;height:1000px}
+#grid .cell{position:absolute;width:280px;height:250px;text-align:center}
+#grid .cell img{width:200px;height:200px;display:block;margin:0 auto -6px}
+#grid .cell div{font:900 27px Unbounded;white-space:nowrap;text-shadow:0 3px 0 #1b0d2a,0 -2px 0 #1b0d2a,2px 0 0 #1b0d2a,-2px 0 0 #1b0d2a}
+#lyric{position:absolute;left:110px;right:110px;bottom:500px;text-align:center}
+#lyric .band{display:inline-block;padding:16px 26px 20px;border-radius:22px;background:rgba(27,13,42,.72);text-wrap:balance}
+#lyric span{display:inline-block;margin:0 .14em;transform-origin:50% 80%}
+#lyric .who{display:block;font:800 24px Inter;letter-spacing:.18em;color:#ff5fa2;margin-bottom:6px}
+#shout{position:absolute;left:60px;right:60px;top:0;text-align:center;font:900 140px/1 Unbounded;color:#fff;
+  -webkit-text-stroke:14px #1b0d2a;paint-order:stroke fill;white-space:nowrap;letter-spacing:-.02em}
+#stut{position:absolute;left:0;right:0;top:0;text-align:center;font:900 150px Unbounded;color:#ffc53d;-webkit-text-stroke:12px #1b0d2a;paint-order:stroke fill}
+#open{position:absolute;inset:0;color:#1b0d2a;text-align:center}
+#open .a{position:absolute;left:0;right:0;top:396px;font:900 74px Unbounded;letter-spacing:-.01em}
+#open .n{position:absolute;left:0;right:0;top:470px;font:900 400px/1 Unbounded;letter-spacing:-.04em}
+#open .c{position:absolute;left:0;right:0;top:880px;font:900 128px Unbounded;letter-spacing:-.02em}
+#open .s{position:absolute;left:0;right:0;top:1048px;font:800 46px Inter}
+#open .q{position:absolute;left:0;right:0;top:1112px;font:800 42px Inter;opacity:.75}
+#open img{position:absolute;left:290px;top:1236px;width:500px}
+#end{position:absolute;inset:0;color:#1b0d2a}
+#pol{position:absolute;left:140px;top:300px;width:800px;height:930px;background:#fffdf5;border-radius:10px;box-shadow:0 30px 70px rgba(27,13,42,.5);transform-origin:50% 40%}
+#photo{position:absolute;left:34px;top:34px;width:732px;height:732px;background:#2a0f4a;border-radius:4px;overflow:hidden}
+#photo img{position:absolute;width:118px;height:118px}
+#pol .cap{position:absolute;left:0;right:0;top:790px;text-align:center;font:900 44px Unbounded;letter-spacing:-.01em}
+#pol .sub{position:absolute;left:0;right:0;top:856px;text-align:center;font:800 30px Inter;opacity:.7;letter-spacing:.04em}
+#end .ask{position:absolute;left:0;right:0;top:1268px;text-align:center;font:800 48px Inter}
+#end .tag{position:absolute;left:0;right:0;top:1338px;text-align:center;font:700 30px Unbounded;letter-spacing:.12em}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+#black{position:absolute;inset:0;background:#0b0412;opacity:0}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="bg" width="1080" height="1920"></canvas>
+  <svg id="map" viewBox="0 0 1000 520"></svg>
+  <div id="card"></div>
+  <div id="tour"></div>
+  <div id="grid"></div>
+  <div id="open"></div>
+  <div id="end"></div>
+  <div id="head"></div><div id="count"></div>
+  <div id="lyric"></div>
+  <div id="black"></div>
+  <div id="stut"></div>
+  <div id="shout"></div>
+  <div id="flash"></div>
+</div>
+<script src="cheeses.js"></script>
+<script>
+'use strict';
+const Q = window.Q, MAP = window.MAP, PARAM = new URLSearchParams(location.search), ID = PARAM.get('id');
+const W = 1080, H = 1920, FPS = Q.fps, BEAT = Q.beat;
+const QUESO = '#ffc53d', QL = '#ffe27a', INK = '#1b0d2a', NIGHT = '#2a0f4a', GLOW = '#ff5fa2', VIOLET = '#7b3fe4';
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = x => 1 - (1 - clamp(x)) ** 3;
+const back = x => { x = clamp(x); const c = 1.9; return 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2; };
+const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+const env = (name, t) => Q[name][clamp(Math.round(t * FPS), 0, Q[name].length - 1)];
+const D = CHEESE.DATA;
+
+// ------------------------------------------------------------------ the timeline, from the song's cues
+const C = Q.cues;
+const SEC = Object.fromEntries(C.filter(c => c.kind === 'section').map(c => [c.name, c.t]));
+const ORDER = ['Tag', 'Build', 'Drop', 'Groove', 'Break', 'Build 2', 'Drop 2', 'World tour', 'Escalation', 'Outro', 'Sign-off'];
+const secAt = t => { let s = 'Tag'; for (const n of ORDER) if (t >= SEC[n] - 1e-6) s = n; return s; };
+const CH = C.filter(c => c.kind === 'cheese');
+const COUNTED = CH.filter(c => c.slot !== 'break');                 // the 34 the song names; Minas is the bonus
+const LINES = C.filter(c => c.words && ['captain', 'hook', 'verse', 'break', 'whisper', 'adlib', 'outro'].includes(c.kind));
+const CROWD = C.filter(c => c.kind === 'crowd');
+const STUT = C.filter(c => c.kind === 'stutter');
+const GAPS = C.filter(c => c.kind === 'gap');
+const HITS = C.filter(c => c.kind === 'hit');
+const TOUR = CH.filter(c => c.slot === 'tour');
+const ROLL = CH.filter(c => c.slot === 'roll');
+const HOOKS = C.filter(c => c.kind === 'hook');
+const last = (list, t) => { let r = null; for (const c of list) if (c.t <= t) r = c; return r; };
+const signoff = CROWD.find(c => c.signoff), finale = CROWD.find(c => c.final);
+const cartAt = (LINES.find(c => c.kind === 'captain').words.find(w => /cart/i.test(w.w)) || { t: 5.5 }).t;
+const blindAt = (() => { const l = LINES.find(c => c.kind === 'whisper'); const w = l.words.find(w => /without/i.test(w.w)); return w ? w.t : l.t + 2.4; })();
+
+// ------------------------------------------------------------------ the stickers, rasterised once
+const STK = {};
+async function raster(key, svg, size = 640) {
+  const im = new Image();
+  im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  await im.decode();
+  const cv = document.createElement('canvas'); cv.width = cv.height = size;
+  cv.getContext('2d').drawImage(im, 0, 0, size, size);
+  const out = new Image(); out.src = cv.toDataURL('image/png'); await out.decode();
+  STK[key] = out;
+}
+const logo = n => `file://${ID}/svg/${n}.svg`;
+const IMG = {};
+function loadImg(key, src) { const im = new Image(); im.src = src; IMG[key] = im; return im.decode().catch(() => {}); }
+
+// ------------------------------------------------------------------ canvas helpers
+const cv = $('bg'), ctx = cv.getContext('2d');
+function sticker(key, x, y, size, rot = 0, alpha = 1) {
+  const im = STK[key]; if (!im) return;
+  ctx.save(); ctx.globalAlpha = alpha; ctx.translate(x, y); ctx.rotate(rot); ctx.drawImage(im, -size / 2, -size / 2, size, size); ctx.restore();
+}
+function fill(c) { ctx.fillStyle = c; ctx.fillRect(0, 0, W, H); }
+function vgrad(stops) { const g = ctx.createLinearGradient(0, 0, 0, H); stops.forEach(([o, c]) => g.addColorStop(o, c)); return g; }
+function stars(t, n, y0, y1, seed = 0, alpha = 1) {
+  for (let i = 0; i < n; i++) {
+    const x = hash(i + seed) * W, y = y0 + hash(i + seed + 400) * (y1 - y0), a = 0.35 + 0.65 * Math.abs(Math.sin(t * (1 + hash(i + seed + 7) * 2) + i));
+    ctx.globalAlpha = a * alpha; ctx.fillStyle = '#fff8e6'; ctx.beginPath(); ctx.arc(x, y, 1.4 + 2.2 * hash(i + seed + 9), 0, 7); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+}
+function sparkle(x, y, s, color = '#fffdf2') {
+  ctx.fillStyle = color; ctx.beginPath(); ctx.moveTo(x, y - s);
+  ctx.quadraticCurveTo(x, y, x + s, y); ctx.quadraticCurveTo(x, y, x, y + s); ctx.quadraticCurveTo(x, y, x - s, y); ctx.quadraticCurveTo(x, y, x, y - s); ctx.fill();
+}
+function heart(x, y, s) {
+  ctx.beginPath(); ctx.moveTo(x, y + s * 0.35);
+  ctx.bezierCurveTo(x - s * 1.1, y - s * 0.35, x - s * 0.5, y - s * 1.05, x, y - s * 0.45);
+  ctx.bezierCurveTo(x + s * 0.5, y - s * 1.05, x + s * 1.1, y - s * 0.35, x, y + s * 0.35); ctx.closePath();
+}
+// the holes pattern: queso, drifting up
+function holes(t, base = QUESO, hole = '#f3b42b', speed = 1) {
+  fill(base);
+  ctx.fillStyle = hole;
+  for (let i = 0; i < 34; i++) {
+    const r = 26 + 74 * hash(i + 21), x = hash(i) * (W + 120) - 60;
+    const y = (((hash(i + 50) * 2300) - t * speed * (18 + 34 * hash(i + 9))) % 2300 + 2300) % 2300 - 190;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+  }
+}
+// rave: a new colour bursts from a point on every dembow snare (beats .75, 1.5, 2.75 and 3.5 of each bar)
+function rave(t, t0, palette, fast = false) {
+  const steps = fast ? [0, 0.5, 0.75, 1, 1.5, 2, 2.5, 2.75, 3, 3.5] : [0.75, 1.5, 2.75, 3.5];
+  const b = Math.max(0, (t - t0) / BEAT), bar = Math.floor(b / 4), w = b - bar * 4;
+  let k = steps.filter(s => s <= w + 1e-9).length, at = 0;
+  if (k) at = bar * 4 + steps[k - 1]; else { k = 0; at = (bar - 1) * 4 + steps[steps.length - 1]; }
+  const idx = bar * steps.length + k, dt = (b - at) * BEAT;
+  fill(palette[((idx - 1) % palette.length + palette.length) % palette.length]);
+  const x = 160 + 760 * hash(idx * 3.1), y = 420 + 900 * hash(idx * 7.7);
+  ctx.fillStyle = palette[idx % palette.length];
+  ctx.beginPath(); ctx.arc(x, y, ease(dt / 0.2) * 2300, 0, 7); ctx.fill();
+  const g = ctx.createRadialGradient(540, 860, 300, 540, 860, 1300);
+  g.addColorStop(0, 'rgba(27,13,42,0)'); g.addColorStop(1, 'rgba(27,13,42,.55)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+}
+
+// ------------------------------------------------------------------ the scenes behind the words
+function coldOpen(t) {
+  holes(t, QUESO, '#f6b52c', 1.5);
+  const k = env('kick', t);
+  [['parmigiano', 140, 240, -0.3], ['brie', 950, 250, 0.25], ['gouda', 120, 1330, 0.2], ['mozzarella', 960, 1320, -0.2], ['emmental', 880, 1640, 0.1], ['oaxaca', 200, 1660, -0.1]]
+    .forEach(([key, x, y, r], i) => sticker(key, x + 10 * Math.sin(t * 2 + i), y + 12 * Math.cos(t * 1.7 + i), 250 * (1 + 0.04 * k), r + 0.06 * Math.sin(t + i)));
+}
+function cabin(t) {
+  ctx.fillStyle = vgrad([[0, '#22163f'], [1, '#0b0616']]); ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = 'rgba(255,255,255,.04)'; ctx.lineWidth = 3;
+  for (let x = 60; x < W; x += 160) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  const X = 250, Y = 380, WW = 580, HH = 740;
+  ctx.save(); ctx.beginPath(); ctx.roundRect(X, Y, WW, HH, 240); ctx.clip();
+  ctx.fillStyle = (() => { const g = ctx.createLinearGradient(0, Y, 0, Y + HH); g.addColorStop(0, '#050c26'); g.addColorStop(0.65, '#1c1450'); g.addColorStop(1, '#46205f'); return g; })();
+  ctx.fillRect(X, Y, WW, HH);
+  stars(t, 70, Y, Y + 430, 3);
+  // the moon is a cheese
+  ctx.fillStyle = 'rgba(255,226,122,.18)'; ctx.beginPath(); ctx.arc(420, 560, 120, 0, 7); ctx.fill();
+  ctx.fillStyle = QL; ctx.beginPath(); ctx.arc(420, 560, 66, 0, 7); ctx.fill();
+  ctx.fillStyle = '#f0c54a'; [[400, 540, 14], [440, 580, 10], [430, 530, 7], [395, 585, 8]].forEach(([x, y, r]) => { ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); });
+  // the Rockies passing below, three layers, snow on the nearest
+  [[0.2, '#2c2160', 820, 140, 1], [0.45, '#22184a', 900, 170, 2], [0.9, '#140d2c', 990, 210, 3]].forEach(([sp, col, base, amp, seed]) => {
+    const dist = t * 60 * sp, shift = Math.floor(dist / 60), off = dist - shift * 60;      // scrolls left, seamlessly
+    ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(X - 10, Y + HH);
+    for (let i = -1; i < 12; i++) { const g = i + shift; ctx.lineTo(X + i * 60 - off, g % 2 ? base : base - amp * (0.4 + 0.6 * hash(g * 1.7 + seed * 37))); }
+    ctx.lineTo(X + WW + 10, Y + HH); ctx.closePath(); ctx.fill();
+    if (seed === 3) {                                                                      // snow on the nearest peaks
+      ctx.fillStyle = '#e8e4f5';
+      for (let i = -1; i < 12; i++) { const g = i + shift; if (g % 2) continue; const x = X + i * 60 - off, y = base - amp * (0.4 + 0.6 * hash(g * 1.7 + seed * 37));
+        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 18, y + (base - y) * 0.3); ctx.lineTo(x + 18, y + (base - y) * 0.3); ctx.closePath(); ctx.fill(); }
+    }
+  });
+  // the wing light, blinking
+  if ((t * 1.2) % 1 < 0.18) { ctx.fillStyle = '#ff3b5c'; ctx.beginPath(); ctx.arc(X + WW - 90, Y + HH - 120, 9, 0, 7); ctx.fill(); }
+  ctx.restore();
+  ctx.lineWidth = 36; ctx.strokeStyle = '#d8d2ea'; ctx.beginPath(); ctx.roundRect(X - 18, Y - 18, WW + 36, HH + 36, 258); ctx.stroke();
+  ctx.lineWidth = 8; ctx.strokeStyle = INK; ctx.beginPath(); ctx.roundRect(X - 36, Y - 36, WW + 72, HH + 72, 276); ctx.stroke();
+  ctx.beginPath(); ctx.roundRect(X, Y, WW, HH, 240); ctx.stroke();
+  // the cheese cart rolls in when the captain says so
+  const c = ease((t - cartAt) / 1.3);
+  if (c > 0) {
+    const x = 1300 - 760 * c, y = 1050;
+    ctx.fillStyle = '#cfc8de'; ctx.strokeStyle = INK; ctx.lineWidth = 8;
+    ctx.beginPath(); ctx.roundRect(x - 270, y, 540, 140, 18); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#b4abc9'; ctx.fillRect(x - 262, y + 60, 524, 10);
+    ctx.beginPath(); ctx.moveTo(x + 270, y + 20); ctx.lineTo(x + 330, y - 30); ctx.stroke();
+    [x - 200, x + 200].forEach(wx => { ctx.fillStyle = '#3d3354'; ctx.beginPath(); ctx.arc(wx, y + 158, 22, 0, 7); ctx.fill(); ctx.stroke(); });
+    sticker('parmigiano', x - 150, y - 40, 210, -0.05); sticker('brie', x + 10, y - 30, 190, 0.05); sticker('gouda', x + 160, y - 40, 200, 0.02);
+  }
+}
+function cave(t, wheels, beam = true) {
+  fill('#120710');
+  ctx.save();
+  ctx.beginPath(); ctx.moveTo(150, 1180); ctx.lineTo(150, 700); ctx.arc(540, 700, 390, Math.PI, 0); ctx.lineTo(930, 1180); ctx.closePath();
+  const g = ctx.createRadialGradient(540, 760, 60, 540, 820, 620); g.addColorStop(0, '#5a3020'); g.addColorStop(1, '#1d0c12');
+  ctx.fillStyle = g; ctx.fill(); ctx.lineWidth = 10; ctx.strokeStyle = INK; ctx.stroke(); ctx.clip();
+  ctx.fillStyle = '#7a4a26'; ctx.strokeStyle = INK; ctx.lineWidth = 7;
+  [880, 1110].forEach(y => { ctx.beginPath(); ctx.rect(170, y, 740, 26); ctx.fill(); ctx.stroke(); });
+  wheels.forEach(([k, x, y, s]) => sticker(k, x, y, s));
+  if (beam) {
+    const bx = 540 + 220 * Math.sin(t * 0.9);
+    const lg = ctx.createRadialGradient(bx, 520, 10, bx, 760, 520); lg.addColorStop(0, 'rgba(255,214,110,.55)'); lg.addColorStop(1, 'rgba(255,214,110,0)');
+    ctx.fillStyle = lg; ctx.fillRect(0, 0, W, H);
+  }
+  ctx.restore();
+}
+const VIGNETTE = [
+  (t, k) => cave(t, [['parmigiano', 330, 790, 230], ['comte', 560, 800, 220], ['gruyere', 770, 795, 220], ['manchego', 340, 1030, 220], ['gouda', 560, 1030, 220], ['pecorino', 770, 1030, 210]]),
+  (t, k) => { ctx.save(); ctx.translate(540, 760); ctx.scale(1 + 0.05 * k, 1 + 0.05 * k); heart(0, 40, 360); ctx.fillStyle = GLOW; ctx.fill(); ctx.lineWidth = 12; ctx.strokeStyle = INK; ctx.stroke(); ctx.restore(); sticker('brie', 540, 740, 560, -0.06); },
+  (t, k) => { sticker('roquefort', 380, 640, 470, -0.12); sticker('emmental', 700, 900, 470, 0.08);
+    for (let i = 0; i < 14; i++) { const a = 0.5 + 0.5 * Math.sin(t * 5 + i * 1.7); sparkle(160 + 760 * hash(i + 2), 420 + 760 * hash(i + 31), 14 + 26 * a); } },
+  (t, k) => { stars(t, 60, 300, 1200, 11); const r = 300 * (1 + 0.03 * k);
+    const g = ctx.createRadialGradient(540, 760, r * 0.6, 540, 760, r * 1.6); g.addColorStop(0, 'rgba(255,226,122,.45)'); g.addColorStop(1, 'rgba(255,226,122,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = QL; ctx.strokeStyle = INK; ctx.lineWidth = 12; ctx.beginPath(); ctx.arc(540, 760, r, 0, 7); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#efc04a'; [[430, 650, 60], [650, 700, 44], [560, 900, 70], [400, 850, 34], [700, 880, 28], [520, 600, 24]].forEach(([x, y, rr]) => { ctx.beginPath(); ctx.arc(540 + (x - 540) * r / 300, 760 + (y - 760) * r / 300, rr * r / 300, 0, 7); ctx.fill(); }); },
+];
+function rain(t, t0) {                  // a queso shower: every cheese falling
+  const keys = Object.keys(D);
+  for (let i = 0; i < 30; i++) {
+    const sp = 300 + 320 * hash(i + 1), size = 130 + 130 * hash(i + 7), x = 40 + 1000 * hash(i + 3);
+    const y = (((t - t0) * sp + hash(i + 11) * 2500) % 2500) - 300, rot = (hash(i + 5) - 0.5) * 2 + (t - t0) * (hash(i + 9) - 0.5) * 1.6;
+    sticker(keys[i % keys.length], x, y, size, rot, 0.92);
+  }
+}
+function kitchen(t) {
+  fill('#170812');
+  const g = ctx.createRadialGradient(540, 470, 40, 540, 640, 980); g.addColorStop(0, '#8a4a2c'); g.addColorStop(0.45, '#3f1a26'); g.addColorStop(1, '#12060d');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = '#000'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(540, 0); ctx.lineTo(540, 300); ctx.stroke();
+  ctx.fillStyle = '#2b1420'; ctx.beginPath(); ctx.moveTo(470, 330); ctx.lineTo(610, 330); ctx.lineTo(580, 290); ctx.lineTo(500, 290); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#ffe9a8'; ctx.beginPath(); ctx.arc(540, 338, 16, 0, 7); ctx.fill();
+  for (let i = 0; i < 10; i++) {
+    const p = ((t * 0.12 + hash(i)) % 1), x = 160 + 760 * hash(i + 4) + 30 * Math.sin(t + i), y = 1240 - p * 900;
+    ctx.globalAlpha = Math.sin(p * Math.PI) * 0.8; heart(x, y, 26 + 20 * hash(i + 8)); ctx.fillStyle = GLOW; ctx.fill(); ctx.globalAlpha = 1;
+  }
+}
+function spotlight(t) {
+  fill('#0d0618');
+  const g = ctx.createRadialGradient(540, 700, 40, 540, 760, 700); g.addColorStop(0, '#4b2a7a'); g.addColorStop(1, 'rgba(13,6,24,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); stars(t, 40, 0, H, 21, 0.5);
+}
+function worldBg(t) {
+  fill('#140827'); stars(t, 80, 0, H, 41, 0.6);
+  ctx.strokeStyle = 'rgba(255,255,255,.05)'; ctx.lineWidth = 2;
+  for (let y = 360; y <= 880; y += 52) { ctx.beginPath(); ctx.moveTo(40, y); ctx.lineTo(1040, y); ctx.stroke(); }
+  for (let x = 40; x <= 1040; x += 62.5) { ctx.beginPath(); ctx.moveTo(x, 360); ctx.lineTo(x, 880); ctx.stroke(); }
+}
+
+// ------------------------------------------------------------------ the DOM: built once, updated per frame
+const mapSvg = $('map');
+mapSvg.innerHTML = MAP.countries.map((c, i) => `<path class="c" data-n="${c.name}" d="${c.d}"/>`).join('') + '<g id="trail"></g><g id="pins"></g><g id="plane"></g>';
+const countryEls = {}; [...mapSvg.querySelectorAll('path.c')].forEach(p => (countryEls[p.dataset.n] = countryEls[p.dataset.n] || []).push(p));
+
+let shownCard = null, shownTour = null, shownLine = null, shownGrid = -1, shownEnd = false, shownPins = -1;
+function setCard(key, opts = {}) {
+  const id = key + (opts.variant || '');
+  if (shownCard === id) return; shownCard = id;
+  if (!key) { $('card').innerHTML = ''; return; }
+  const c = D[key], dark = opts.dark;
+  $('card').innerHTML = `<img class="big" src="${STK[opts.variant ? key + opts.variant : key].src}">` +
+    (c.bonus ? `<div class="bonus">BONUS</div>` : '') + `<div class="txt">` +
+    `<div class="name" style="color:${dark ? '#fff' : INK}">${c.name}</div>` +
+    `<div class="where" style="color:${dark ? QUESO : INK}">${c.flag} ${c.place}${c.region ? ' · ' + c.region : ''}<span class="milk" style="background:${dark ? QUESO : INK};color:${dark ? INK : QUESO}">${c.milk}</span></div>` +
+    `<div class="fact" style="color:${dark ? '#fff' : INK}">${c.fact || c.short || ''}</div></div>`;
+  const box = $('card').querySelector('.txt'), nm = box.querySelector('.name'), fc = box.querySelector('.fact');
+  for (let k = 0, ns = 64, fs = 36; k < 8 && box.scrollHeight > box.clientHeight + 1; k++) {   // shrink to fit above the words
+    ns *= 0.92; fs *= 0.95; nm.style.fontSize = ns + 'px'; fc.style.fontSize = fs + 'px';
+  }
+}
+function setTour(key) {
+  if (shownTour === key) return; shownTour = key;
+  if (!key) { $('tour').innerHTML = ''; return; }
+  const c = D[key];
+  $('tour').innerHTML = `<img src="${STK[key].src}"><div class="t"><div class="name">${c.name}</div><div class="where">${c.flag} ${c.place}</div>` +
+    `<div class="short">${c.short}</div><div class="milk">${c.milk} milk</div></div>`;
+}
+function setLine(line) {
+  if (shownLine === line) return; shownLine = line;
+  if (!line) { $('lyric').innerHTML = ''; return; }
+  const n = line.text.length, size = Math.round(clamp(2400 / n, 38, line.kind === 'hook' ? 64 : 54));
+  const who = line.kind === 'captain' ? '<span class="who">THE CAPTAIN</span>' : '';
+  $('lyric').innerHTML = `<div class="band" style="font:700 ${size}px/1.18 Unbounded">${who}${line.words.map(w => `<span>${w.w}</span>`).join(' ')}</div>`;
+}
+
+// ------------------------------------------------------------------ one frame
+let lastCount = -1;
+window.frame = t => {
+  const sec = secAt(t), k = env('kick', t);
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
+  const show = (id, on) => { $(id).style.display = on ? '' : 'none'; };
+  ['map', 'card', 'tour', 'grid', 'open', 'end'].forEach(id => show(id, false));
+
+  // the scene
+  let head = '', headInk = false;
+  if (sec === 'Tag') {
+    coldOpen(t); show('open', true);
+    $('open').querySelector('.n').style.transform = `scale(${1 + 0.04 * k})`;          // frame 0 is the cover: full size from the start
+  } else if (sec === 'Build') {
+    cabin(t); head = '✈ 2:40 AM · OVER THE ROCKIES';
+  } else if (sec === 'Drop' || sec === 'Drop 2') {
+    const t0 = SEC[sec];
+    rave(t, t0, sec === 'Drop' ? [QUESO, GLOW, VIOLET, NIGHT, '#ff8a3d'] : [NIGHT, QUESO, GLOW, '#1e7a8c', VIOLET]);
+    if (sec === 'Drop') {
+      const h = last(HOOKS.filter(c => c.t >= t0 - 0.1), t), i = h ? h.n : 0, since = h ? t - h.t : 1;
+      const s = 0.86 + 0.14 * back(since / 0.3);
+      ctx.save(); ctx.translate(540, 800); ctx.scale(s, s); ctx.translate(-540, -800);
+      VIGNETTE[i](t, k); ctx.restore();
+      head = '♪ QUESO';
+    } else {
+      rain(t, t0);
+      const sym = IMG.symbol;
+      if (sym && sym.complete) { const s = 560 * (1 + 0.06 * k); ctx.drawImage(sym, 540 - s / 2, 760 - s / 2 + 20 * Math.sin(t * 3), s, s * sym.naturalHeight / sym.naturalWidth); }
+      head = '♪ QUESO SHOWER';
+    }
+  } else if (sec === 'Groove' || sec === 'Build 2') {
+    if (sec === 'Groove') holes(t); else spotlight(t);
+    head = 'CHEESE SCHOOL'; headInk = sec === 'Groove';
+    const c = last(CH.filter(c => c.slot === 'verse' || c.slot === 'whisper'), t);
+    show('card', !!c);
+    if (c) {
+      const variant = c.key === 'emmental' ? (t < blindAt ? '-eyes' : '-blind') : '';
+      setCard(c.key, { dark: sec !== 'Groove', variant });
+      const since = t - c.t, img = $('card').querySelector('img.big');
+      $('card').style.opacity = 1;
+      $('card').style.transform = `translateX(${(1 - ease(since / 0.28)) * 900}px)`;
+      img.style.transform = `translateY(${12 * Math.sin(t * 2.2)}px) rotate(${2 * Math.sin(t * 1.3)}deg) scale(${1 + 0.035 * k})`;
+    }
+  } else if (sec === 'Break') {
+    kitchen(t); head = 'BONUS · ROMEO & JULIET';
+    show('card', true); setCard('minas', { dark: true });
+    const since = t - SEC['Break'];
+    $('card').style.transform = `translateY(${(1 - ease(since / 0.6)) * 120}px)`;
+    $('card').style.opacity = ease(since / 0.6);
+    $('card').querySelector('img.big').style.transform = `translateY(${10 * Math.sin(t * 1.6)}px)`;
+  } else if (sec === 'World tour') {
+    worldBg(t); head = 'WORLD TOUR 🌍';
+    show('map', true); show('tour', true);
+    const c = last(TOUR, t);
+    setTour(c && c.key);
+    const since = c ? t - c.t : 0;
+    $('tour').style.transform = `translateY(${(1 - ease(since / 0.22)) * 60}px)`;
+    $('tour').style.opacity = ease(since / 0.18);
+    $('tour').querySelector('img') && ($('tour').querySelector('img').style.transform = `rotate(${3 * Math.sin(t * 2)}deg) scale(${1 + 0.04 * k})`);
+  } else if (sec === 'Escalation') {
+    rave(t, SEC['Escalation'], [VIOLET, QUESO, GLOW, NIGHT, '#1e7a8c', '#ff8a3d'], true);
+    head = 'ROLL CALL'; show('grid', true);
+    const n = ROLL.filter(c => c.t <= t).length;
+    if (shownGrid !== n) {
+      shownGrid = n;
+      $('grid').innerHTML = ROLL.slice(0, n).map((c, i) => `<div class="cell" style="left:${(i % 3) * 280}px;top:${Math.floor(i / 3) * 250}px"><img src="${STK[c.key].src}"><div>${D[c.key].flag} ${D[c.key].name}</div></div>`).join('');
+    }
+    [...$('grid').children].forEach((el, i) => { const s = t - ROLL[i].t; el.style.transform = `scale(${1 + 0.6 * (1 - ease(s / 0.16))}) rotate(${(hash(i) - 0.5) * 8}deg)`; el.style.opacity = ease(s / 0.08); });
+  } else if (sec === 'Outro') {
+    cave(t, [['parmigiano', 540, 960, 420]], true); head = '2:40 AM · OVER THE ROCKIES';
+  } else {                                                   // the sign-off: a group photo
+    holes(t, QUESO, '#f6b52c', 1.2); show('end', true);
+    if (!shownEnd) {
+      shownEnd = true;
+      const keys = Object.keys(D);
+      $('end').innerHTML = `<div id="pol"><div id="photo">${keys.map((key, i) => `<img src="${STK[key].src}" style="left:${(i % 6) * 122 + 2}px;top:${Math.floor(i / 6) * 122 + 2}px">`).join('')}` +
+        `<img src="${logo('symbol-colour')}" style="left:${5 * 122 + 6}px;top:${5 * 122 + 6}px;width:110px;height:auto"></div>` +
+        `<div class="cap">QUESO 🧀 34 CHEESES</div><div class="sub">20 COUNTRIES · 5 CONTINENTS · 1 SONG</div></div>` +
+        `<div class="ask">how many have you tried? 👇</div><div class="tag">QUESO SHOWER · RED EYE</div>`;
+    }
+    const s = ease((t - (signoff ? signoff.t + 0.45 : SEC['Sign-off'])) / 0.4);
+    $('pol').style.transform = `rotate(${-3 + 3 * (1 - s)}deg) scale(${0.9 + 0.1 * s})`;
+    $('pol').style.opacity = s;
+  }
+
+  // the map: countries light up as their cheeses are named; the plane flies the tour
+  if (sec === 'World tour') {
+    const seen = CH.filter(c => c.t <= t), cur = last(TOUR, t);
+    const lit = new Set(seen.map(c => MAP.pins[c.key].country));
+    for (const [n, els] of Object.entries(countryEls)) els.forEach(el => el.setAttribute('class', 'c' + (cur && MAP.pins[cur.key].country === n ? ' now' : lit.has(n) ? ' v' : '')));
+    const tours = TOUR.filter(c => c.t <= t);
+    if (shownPins !== seen.length) {
+      shownPins = seen.length;
+      $('pins').innerHTML = seen.map(c => { const p = MAP.pins[c.key]; return `<circle cx="${p.x}" cy="${p.y}" r="6" fill="#fff" stroke="${INK}" stroke-width="3"/>`; }).join('');
+      $('trail').innerHTML = tours.length > 1 ? `<path d="M${tours.map(c => MAP.pins[c.key].x + ' ' + MAP.pins[c.key].y).join('L')}" fill="none" stroke="#ffe27a" stroke-width="3" stroke-dasharray="8 8" opacity=".8"/>` : '';
+    }
+    if (cur) {
+      const i = TOUR.indexOf(cur), a = MAP.pins[cur.key], b = i ? MAP.pins[TOUR[i - 1].key] : a, f = ease((t - cur.t) / 0.5);
+      const x = b.x + (a.x - b.x) * f, y = b.y + (a.y - b.y) * f - Math.sin(f * Math.PI) * 40;
+      const pulse = 14 + 10 * ((t - cur.t) * 2 % 1);
+      $('plane').innerHTML = `<circle cx="${a.x}" cy="${a.y}" r="${pulse}" fill="none" stroke="#ff5fa2" stroke-width="4" opacity="${1 - ((t - cur.t) * 2 % 1)}"/>` +
+        `<text x="${x}" y="${y}" font-size="44" text-anchor="middle" dominant-baseline="central" transform="rotate(${Math.atan2(a.y - b.y, a.x - b.x) * 57.3 + 45} ${x} ${y})">✈️</text>`;
+    }
+  }
+
+  // header and counter
+  $('head').textContent = head; $('head').style.color = headInk ? INK : '#fff'; show('head', !!head);
+  const n = COUNTED.filter(c => c.t <= t).length;
+  show('count', n > 0 && sec !== 'Sign-off' && sec !== 'Tag');
+  if (n !== lastCount) { lastCount = n; $('count').textContent = `🧀 ${n} / ${COUNTED.length}`; }
+  const lastC = last(COUNTED, t);
+  $('count').style.transform = `translateX(-50%) scale(${1 + 0.25 * (1 - ease(lastC ? (t - lastC.t) / 0.25 : 1))})`;
+
+  // the words: karaoke, sung words in queso
+  const line = last(LINES, t);
+  const lineOn = line && t < line.words[line.words.length - 1].e + 1.0 && sec !== 'Sign-off' && !(line.kind === 'adlib' && t > line.words[line.words.length - 1].e + 0.4);
+  setLine(lineOn ? line : null);
+  if (lineOn) {
+    [...$('lyric').querySelectorAll('.band > span:not(.who)')].forEach((el, i) => {
+      const w = line.words[i], on = t >= w.t, now = on && t < w.e + 0.05;
+      el.style.color = on ? QUESO : 'rgba(255,255,255,.5)';
+      el.style.transform = now ? 'scale(1.08)' : 'scale(1)';
+    });
+  }
+
+  // the stutter, the gap (silence: black), the crowd
+  const st = last(STUT, t);
+  if (st && t - st.t < 0.24) {
+    const s = t - st.t;
+    $('stut').style.display = ''; $('stut').textContent = 'KAY-';
+    $('stut').style.top = (560 + 120 * hash(st.t * 10)) + 'px';
+    $('stut').style.transform = `scale(${(0.7 + 0.12 * st.n) * back(s / 0.12)}) rotate(${(hash(st.t) - 0.5) * 16}deg)`;
+  } else $('stut').style.display = 'none';
+  const gap = GAPS.find(g => t >= g.t && t < g.until);
+  $('black').style.opacity = gap ? 1 : 0;
+  const sh = last(CROWD, t), shOn = sh && t - sh.t < (sh.final ? 3.5 : sh.signoff ? 0.9 : 0.85);
+  if (shOn) {
+    const s = t - sh.t, big = sh.loud > 0.75;
+    $('shout').style.display = '';
+    const txt = sh.key ? `${sh.text} ${D[sh.key].flag}` : sh.text;
+    if ($('shout').dataset.txt !== txt) {
+      const el = $('shout'); el.dataset.txt = txt; el.textContent = txt;
+      let size = sh.signoff ? 92 : sh.final ? 190 : big ? (sec === 'World tour' ? 112 : 140) : 86;
+      el.style.transform = 'none'; el.style.fontSize = size + 'px';
+      const wide = el.scrollWidth; if (wide > 940) size = Math.floor(size * 940 / wide);
+      el.style.fontSize = size + 'px'; el.style.webkitTextStrokeWidth = Math.round(size / 10) + 'px'; el.dataset.size = size;
+    }
+    const y = sh.signoff ? 640 : sh.final ? 540 : sec === 'World tour' ? 560 : sec === 'Escalation' ? 820 : gap ? 820 : 640;
+    $('shout').style.top = y + 'px';
+    $('shout').style.color = sh.final ? QUESO : big ? '#fff' : QL;
+    $('shout').style.opacity = sh.final || sh.signoff ? 1 : 1 - clamp((s - 0.55) / 0.3);
+    $('shout').style.transform = `scale(${back(s / 0.14) * (big ? 1 : 0.9)}) rotate(${(hash(sh.t) - 0.5) * 7}deg)`;
+  } else $('shout').style.display = 'none';
+
+  // the flash on every drop, and the camera flash on "cheese"
+  let fl = 0;
+  for (const h of HITS) if (t >= h.t) fl = Math.max(fl, 0.85 * (1 - clamp((t - h.t) / 0.25)));
+  if (signoff) { const ft = signoff.t + 0.45; if (t >= ft) fl = Math.max(fl, 1 - clamp((t - ft) / 0.35)); }
+  $('flash').style.opacity = fl;
+};
+
+// ------------------------------------------------------------------ load everything, then say ready
+$('open').innerHTML = `<div class="a">THIS SONG NAMES</div><div class="n">34</div><div class="c">CHEESES</div>` +
+  `<div class="s">from 20 countries 🌍</div><div class="q">how many have you tried?</div><img src="${logo('wordmark-ink')}">`;
+(async () => {
+  const keys = Object.keys(D);
+  await Promise.all(keys.map(k => raster(k, CHEESE.art(k))));
+  await raster('emmental-eyes', CHEESE.ART.emmental({ eyes: true }).svg());
+  await raster('emmental-blind', CHEESE.ART.emmental({ blind: true }).svg());
+  await loadImg('symbol', logo('symbol-colour'));
+  await Promise.all(['900 70px Unbounded', '700 30px Unbounded', '800 30px Inter', '700 30px Inter', '600 30px Inter'].map(f => document.fonts.load(f)));
+  await document.fonts.ready;
+  await Promise.all([...document.images].map(i => i.complete ? 1 : new Promise(r => { i.onload = i.onerror = r; })));
+  window.frame(0);
+  document.body.dataset.ready = 1;
+})();
+</script>
+</body>
+</html>

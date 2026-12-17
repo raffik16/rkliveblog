@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Queso: the cheeses</title>
+<style>
+/* Every cheese in the song on one sheet, to check the drawings: ?bg=<colour> */
+body{margin:0;background:#2a0f4a;font:600 18px Inter,sans-serif;color:#fff}
+#g{display:grid;grid-template-columns:repeat(6,300px);gap:8px;padding:16px}
+.c{background:#ffc53d;border-radius:14px;text-align:center;padding:6px 0 10px;color:#1b0d2a}
+.c img{width:280px;height:280px;display:block;margin:0 auto}
+</style></head><body><div id="g"></div>
+<script src="cheeses.js"></script>
+<script>
+const g = document.getElementById('g'), keys = Object.keys(CHEESE.DATA);
+const bg = new URLSearchParams(location.search).get('bg');
+let errs = [];
+for (const k of keys) {
+  let svg;
+  try { svg = CHEESE.art(k); } catch (e) { errs.push(k + ': ' + e.message); continue; }
+  const d = document.createElement('div'); d.className = 'c'; if (bg) d.style.background = bg;
+  d.innerHTML = `<img src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}"><div>${CHEESE.DATA[k].flag} ${CHEESE.DATA[k].name}</div>`;
+  g.appendChild(d);
+}
+if (errs.length) document.body.insertAdjacentHTML('afterbegin', '<pre>' + errs.join('\n') + '</pre>');
+Promise.all([...document.images].map(i => i.complete ? 1 : new Promise(r => { i.onload = i.onerror = r; }))).then(() => document.body.dataset.ready = 1);
+</script></body></html>

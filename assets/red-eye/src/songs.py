@@ -1,13 +1,14 @@
 """Red Eye: the five songs. Explicit; the clean lines stay in ../vocals.json for radio edits.
 
-usage: python3 -I songs.py <out dir> [track numbers...]
+usage: python3 -I songs.py <out dir> [track numbers...]     3c is Queso's clean edit (TikTok, radio)
+Queso also writes '03 Queso.cues.json': every word, cheese, crowd shout and section in seconds, for the video.
 
 All five at Final Approach's 98 BPM and built on its sound: a layered stadium kit, a sliding 808, timpani
 rolls into the drops, horn stabs, strings, a choir under the second drop, stadium claps at the end. Each keeps
 its own signature on top (the whine lead and talkbox, the piano stabs and the fans' LIFTED!, the reggaeton of
 Queso, the chipmunk chop, the horn riff and the city roll call). Every chant is a real crowd (hiphop.crowd), not
-a gang vocal. Every song runs on the same tight 40-bar map, about 1:41; Queso stretches it to 44 (1:51) for its
-eight-bar cheese verse:
+a gang vocal. Every song runs on the same tight 40-bar map, about 1:41; Queso stretches it to 56 (2:20) for its
+eight-bar cheese verse and its twelve-bar world tour of cheeses:
 
   bar 0       the producer tag                  bars 21-24  build 2
   bars 1-4    build 1                           bars 25-32  drop 2: the hook, everything in
@@ -15,6 +16,7 @@ eight-bar cheese verse:
   bars 13-16  groove: the signature and ad-libs bars 37-38  outro
   bars 17-20  break: drums out, the down        bar 39      the sign-off: "Say cheese, motherfuckers!", "KAY-SO!"
 """
+import json
 import os
 import sys
 import time
@@ -25,6 +27,7 @@ import numpy as np  # noqa: E402
 import hiphop as h  # noqa: E402
 from hiphop import N, SR, gb, studio, vox  # noqa: E402
 from cut import slug  # noqa: E402
+from hiphop import onset  # noqa: E402
 from teasers import (ALL, HIPHOP, T, crew, drop_hit, drums, ending, fills, hat_roll, her, horn, keys, pno,  # noqa: E402
                      strings, sub, tag, up_chop)
 
@@ -104,7 +107,7 @@ class Fire:
         self.s.build(bar0, 2, self.k['snare'], gap=1.0, hp=900, buses=('drums', 'tops', 'sub', 'bass', 'music', 'fx', 'lead'))
         gap_shout(bar0 * 4 + 7)
 
-    def finish(self, bar=39, extra=None):
+    def finish(self, bar=39, extra=None, signoff='say_cheese_motherfuckers'):
         s = self.s
         b = bar * 4
 
@@ -114,7 +117,7 @@ class Fire:
             sub(s, b, self.root(0), 3)
             if extra:
                 extra(b)
-        ending(s, self.k, bar, chord_fn=hit)
+        ending(s, self.k, bar, chord_fn=hit, signoff=signoff)
 
 
 def chant(s, beat, line, her_ids=(), gain=1.1):
@@ -159,9 +162,45 @@ def fans(s, beat, takes, loud=1.0, key='fans', seed=0, cheer=True):
         s.vocal(beat + 1.0, (r, 0.0), 0.45, 0.0, 0.1, processed=True)
 
 
-def her_line(text):
-    """One of her round-three lines, found by its first words"""
-    return next(i for i, e in T.ix.items() if i.startswith('her_x12_round3.') and e['text'].startswith(text))
+def her_line(text, files=('her_x13_round4.', 'her_x12_round3.')):
+    """One of her round-three or round-four lines, found by its first words"""
+    for f in files:
+        for i, e in T.ix.items():
+            if i.startswith(f) and e['text'].startswith(text):
+                return i
+    raise KeyError(text)
+
+
+# ------------------------------------------------------------------ cues: what the music video needs to know
+CUES = []
+SHOW = {'Kay-so': 'Queso'}          # her phonetic spellings, as the screen spells them
+
+
+def cue(s, beat, kind, **kw):
+    CUES.append(dict(t=round(float(s.time(beat)), 4), kind=kind, **kw))
+
+
+def said(s, beat, y, id_, sentence=None, pre=0.03, ratio=1.0, kind='line', **kw):
+    """Cue a line with every word's time in the song. y is the clip as it was placed (her() puts its onset on
+    the beat); it was cut from index entry id_ (one sentence of it, or all of it) starting `pre` seconds before
+    its first word, then time-stretched by `ratio`."""
+    e = T.ix[id_]
+    if sentence is None:
+        ws, first = e['words'], e['t0']
+    else:
+        sents = T.sentences(id_)
+        k = sum(len(h.WORD.findall(t)) for t, _, _ in sents[:sentence])
+        ws = e['words'][k:k + len(h.WORD.findall(sents[sentence][0]))]
+        first = ws[0]['t0']
+    cut0 = max(0.0, first - pre)
+    start = float(s.time(beat)) - onset(np.asarray(y, float))
+    words = [dict(w=SHOW.get(w['w'], w['w']), t=round(start + (w['t0'] - cut0) * ratio, 3),
+                  e=round(start + (w['t1'] - cut0) * ratio, 3)) for w in ws]
+    CUES.append(dict(t=words[0]['t'], kind=kind, text=' '.join(w['w'] for w in words), words=words, **kw))
+
+
+def shout(s, beat, text, loud=1.0, **kw):
+    cue(s, beat, 'crowd', text=text, loud=loud, **kw)
 
 
 # ------------------------------------------------------------------ the Latin side: reggaeton under the fire
@@ -398,18 +437,37 @@ def lifted():
 
 # ================================================================== 3 · Queso: reggaeton on fire, D minor
 QMAP = [('Tag', 0), ('Build', 1), ('Drop', 5), ('Groove', 13), ('Break', 21), ('Build 2', 25), ('Drop 2', 29),
-        ('Escalation', 37), ('Outro', 41), ('Sign-off', 43)]
-CHEESES = ['Brie', 'Gouda', 'Gruy', 'Comt', 'Feta', 'Cheddar', 'Burrata', 'Halloumi', 'Stilton', 'Cotija', 'Pecorino', 'Mozzarella']
+        ('World tour', 37), ('Escalation', 49), ('Outro', 53), ('Sign-off', 55)]
+VERSE = [('Parmigiano', 3.5, 'parmigiano'), ('Roquefort', None, 'roquefort'), ('Manchego', None, 'manchego'),
+         ('Oaxaca', None, 'oaxaca'), ('Époisses', 3.5, 'epoisses')]
+# the world tour, east from Mexico round the world and home to California: her line, the crowd's answer, the cheese
+TOUR = [('Kay-so fresco', 'mexico', 'queso-fresco'), ('Kay-so del', 'puerto_rico', 'queso-del-pais'),
+        ('Ko-ahl-yo', 'brasil', 'coalho'), ('Wah-rah', 'nigeria', 'wara'), ('Doh-mee', 'egypt', 'domiati'),
+        ('Halloumi', 'cyprus', 'halloumi'), ('Feta', 'greece', 'feta'), ('Raclette', 'switzerland', 'raclette'),
+        ('Oss-tsi', 'poland', 'oscypek'), ('Broo-nost', 'norway', 'brunost'), ('Sool-goo', 'georgia', 'sulguni'),
+        ('Paneer', 'india', 'paneer'), ('Chur-pee', 'nepal', 'chhurpi'), ('Roo-bing', 'china', 'rubing'),
+        ('Keh-song', 'philippines', 'kesong-puti'), ('Monterey', 'california', 'monterey-jack')]
+WHERE = {'mexico': '¡MÉXICO!', 'puerto_rico': '¡PUERTO RICO!', 'brasil': 'BRASIL!', 'nigeria': 'NIGERIA!',
+         'egypt': 'EGYPT!', 'cyprus': 'CYPRUS!', 'greece': 'GREECE!', 'switzerland': 'SWITZERLAND!', 'poland': 'POLAND!',
+         'norway': 'NORWAY!', 'georgia': 'GEORGIA!', 'india': 'INDIA!', 'nepal': 'NEPAL!', 'china': 'CHINA!',
+         'philippines': 'PHILIPPINES!', 'california': 'CALIFORNIA!'}
+ROLL = [('Brie', 'brie'), ('Gouda', 'gouda'), ('Gruy', 'gruyere'), ('Comt', 'comte'), ('Camembert', 'camembert'),
+        ('Cheddar', 'cheddar'), ('Burrata', 'burrata'), ('Gorgonzola', 'gorgonzola'), ('Stilton', 'stilton'),
+        ('Cotija', 'cotija'), ('Pecorino', 'pecorino'), ('Mozzarella', 'mozzarella')]
 
 
-def queso():
-    """A love song to cheese, and the one song at 44 bars (1:51): the cheese verse gets eight bars of its own.
-    Drop 1 is reggaeton (dembow, the 3-3-2 808, the sad pluck, guiro, congas, timbales); drop 2 is the fire on
-    top of it (the stadium backbeat, the sliding 808, the choir, the horn stabs); the escalation is the roll call
-    of cheeses, three and the crowd's KAY-SO!"""
-    s = song(0.06, 44, QMAP)
+def queso(clean=False):
+    """A love song to cheese and a world tour of 34 of them, 56 bars (2:20). Drop 1 is reggaeton (dembow, the
+    3-3-2 808, the sad pluck, guiro, congas, timbales); drop 2 is the fire on top of it (the stadium backbeat, the
+    sliding 808, the choir, the horn stabs). Then the world tour: she names a cheese, the crowd shouts where it's
+    from, a pair every three beats, so the pairs roll across the bar lines against the dembow (three against
+    four); the beat builds back to the fire under it. The escalation is the roll call, three cheeses a bar and the
+    crowd's KAY-SO!. clean: the TikTok and radio edit (the Époisses line and the sign-off)."""
+    s = song(0.06, 56, QMAP)
     f = Fire(s, [('D2', ['D4', 'F4', 'A4']), ('Bb1', ['D4', 'F4', 'Bb4']), ('F2', ['C4', 'F4', 'A4']), ('C2', ['C4', 'E4', 'G4'])])
-    d1, gr, br, b2, d2, esc, out = 20, 52, 84, 100, 116, 148, 164
+    d1, gr, br, b2, d2, wt, esc, out, end = 20, 52, 84, 100, 116, 148, 196, 212, 220
+    for name, bar in QMAP:
+        cue(s, bar * 4, 'section', name=name)
 
     def kay():
         return T.crew('kay_so')
@@ -417,30 +475,59 @@ def queso():
     def sung(i):   # up a fourth to sit on D, then the tuned reggaeton sound
         return s._memo(('qhook', i), lambda: h.sung(vox.shift(T.sentence('her_x11_queso.0', i), 5), 2, 'minor', 0.9))
 
-    def say(text, most=None):
-        y = T.clip(her_line(text), 0.02, 0.2)
-        return h.fit(y, most) if most and len(y) / SR > most else y
+    def line(beat, text, most=None, kind='line', gain=1.0, **kw):
+        """One of her round-three or round-four lines on the beat, fitted to `most` seconds if it runs longer"""
+        id_ = her_line(text)
+        y = T.clip(id_, 0.02, 0.2)
+        ratio = 1.0
+        if most and len(y) / SR > most:
+            ratio = most / (len(y) / SR)
+            y = h.fit(y, most)
+        her(s, beat, y, gain, **kw)
+        said(s, beat, y, id_, pre=0.02, ratio=ratio, kind=kind)
+
+    def gap(bar0):
+        cue(s, bar0 * 4 + 7, 'gap', until=round(float(s.time(bar0 * 4 + 8)), 4))
+
+    def stutters(beat):
+        stutter(s, beat, 'kay_so')
+        for j, b in enumerate((0, 0.5, 1, 1.25, 1.5, 1.75)):
+            cue(s, beat + b, 'stutter', text='KAY-', n=j)
 
     def hook(at, big=False):
         for i, b in enumerate((0, 8, 16, 24)):
-            her(s, at + b, sung(i), 1.0, verb=0.2, dly=0.12, dbl=0.45, octave=0.2)
+            y = sung(i)
+            her(s, at + b, y, 1.0, verb=0.2, dly=0.12, dbl=0.45, octave=0.2)
+            said(s, at + b, y, 'her_x11_queso.0', sentence=i, pre=0.04, kind='hook', n=i)
         fans(s, at + 6, kay, 0.5, 'kayso', 0)
-        her(s, at + 13, say('¡Qué rico'), 0.9, verb=0.15)
+        shout(s, at + 6, 'KAY-SO!', 0.5)
+        line(at + 13, '¡Qué rico', kind='adlib', gain=0.9, verb=0.15)
         if big:
             crew(s, at + 21, 'dale', ('crew_a',), 1.05)
+            shout(s, at + 21, '¡DALE!', 0.8)
+            line(at + 29.5, 'Around the world', kind='adlib', gain=1.05, verb=0.15, dbl=0.35)
+            r = s._memo(('roar', 9), lambda: gb.widen(h.roar(2.4, 9, whoas()), 20, 0.9))
+            s.vocal(at + 30, (r, 0.0), 0.4, 0.0, 0.1, processed=True)
         else:
             crew(s, at + 21, 'extra_cheese', ('crew_b',))
-        fans(s, at + 30, kay, 1.0, 'kayso', 1)
+            shout(s, at + 21, 'EXTRA CHEESE!', 0.8)
+            fans(s, at + 30, kay, 1.0, 'kayso', 1)
+            shout(s, at + 30, 'KAY-SO!', 1.0)
 
     # build 1: the pluck opening up, the captain, the timpani, KAY-SO stuttering, the gap, the crowd
     tag(s, 0.0)
+    said(s, 0.0, T.clip('her_00_tag.0', 0.02, 0.4), 'her_00_tag.0', pre=0.02, kind='tag')
     s.sweeps += [('music', 0, 18, 350, 9000, 'lp')]
     plucks(s, f, 1, 4, 0.5)
-    her(s, 4.5, T.clip('captain_x1.folks_we_re_over_the_rockies_the_cheese_.0'), 0.85, verb=0.2)
+    y = T.clip('captain_x1.folks_we_re_over_the_rockies_the_cheese_.0')
+    her(s, 4.5, y, 0.85, verb=0.2)
+    said(s, 4.5, y, 'captain_x1.folks_we_re_over_the_rockies_the_cheese_.0', kind='captain')
     latin(s, 3, 2, 0.6, congas=False)
     f.roll(12, 7)
-    stutter(s, 16, 'kay_so')
+    stutters(16)
     f.build(3, lambda b: fans(s, b, kay, 1.0, 'kayso', 2, cheer=False))
+    gap(3)
+    shout(s, 19, 'KAY-SO!', 1.0)
     # drop 1: reggaeton
     dembow(s, f, 5, 8)
     latin(s, 5, 8)
@@ -449,6 +536,7 @@ def queso():
     f.bed(5, 8, g=0.28)
     hook(d1)
     drop_hit(s, d1, f.root(0))
+    cue(s, d1, 'hit')
     for bar in (8, 12):
         timbales(s, bar)
     # groove: the cheese verse, a line every bar and a half
@@ -456,23 +544,30 @@ def queso():
     latin(s, 13, 8, 0.9)
     tresillo(s, f, 13, 8, 0.85)
     plucks(s, f, 13, 8, 0.38)
-    for j, (w, most) in enumerate((('Parmigiano', 3.5), ('Roquefort', None), ('Manchego', None), ('Oaxaca', None),
-                                   ('Époisses', 3.5))):
-        her(s, gr + 6 * j, say(w, most), 1.0, verb=0.1, dbl=0.3)
+    for j, (w, most, key) in enumerate(VERSE):
+        if key == 'epoisses':
+            w = 'Époisses stinks like a gym' if clean else 'Époisses stinks like hell'
+        line(gr + 6 * j, w, most, kind='verse', verb=0.1, dbl=0.3)
+        cue(s, gr + 6 * j, 'cheese', key=key, slot='verse')
     crew(s, gr + 30, 'wepa', ('crew_a',), 1.05)
+    shout(s, gr + 30, '¡WEPA!', 0.8)
     for bar in (16, 20):
         timbales(s, bar)
     # break: drums out, the down: the choir and strings, the pluck, Abuela
     f.bed(21, 4, choir=True, g=0.45)
     plucks(s, f, 21, 4, 0.32)
-    her(s, br + 0.5, say('Abuela'), 0.95, verb=0.45, dly=0.3)
+    line(br + 0.5, 'Abuela', kind='break', gain=0.95, verb=0.45, dly=0.3)
+    cue(s, br + 0.5, 'cheese', key='minas', slot='break')
     # build 2: her whisper about the holes, the timpani, the stutter, the gap, the crowd
     plucks(s, f, 25, 4, 0.42)
     latin(s, 25, 4, 0.6, congas=False)
-    her(s, b2 + 0.5, say('The holes'), 1.0, verb=0.25, dly=0.3)
+    line(b2 + 0.5, 'The holes', kind='whisper', verb=0.25, dly=0.3)
+    cue(s, b2 + 0.5, 'cheese', key='emmental', slot='whisper')
     f.roll(b2 + 8, 7)
-    stutter(s, b2 + 12, 'kay_so')
+    stutters(b2 + 12)
     f.build(27, lambda b: fans(s, b, kay, 1.0, 'kayso', 3, cheer=False))
+    gap(27)
+    shout(s, 115, 'KAY-SO!', 1.0)
     # drop 2: the fire on top of the reggaeton
     dembow(s, f, 29, 8, 1.0, backbeat=0.5)
     latin(s, 29, 8)
@@ -482,29 +577,57 @@ def queso():
     f.stabs(29, 8, 0.35)
     hook(d2, big=True)
     drop_hit(s, d2, f.root(0))
+    cue(s, d2, 'hit')
     for bar in (32, 36):
         timbales(s, bar)
+    # the world tour: the reggaeton groove again, building back to the fire by its last four bars
+    s.rev_crash(wt, 2.0, 0.45)
+    dembow(s, f, 37, 4, 0.95)
+    dembow(s, f, 41, 4, 1.0, backbeat=0.35)
+    dembow(s, f, 45, 4, 1.0, backbeat=0.55)
+    latin(s, 37, 12, 0.9)
+    tresillo(s, f, 37, 8, 0.85)
+    f.eightoeight(45, 4)
+    plucks(s, f, 37, 12, 0.36)
+    f.stabs(41, 8, 0.3)
+    f.bed(45, 4, choir=True, g=0.35)
+    for bar in (40, 44, 48):
+        timbales(s, bar)
+    for i, (who, where, key) in enumerate(TOUR):
+        b = wt + 3 * i
+        line(b, who, 1.0, kind='tour', gain=1.05, verb=0.08, dbl=0.3)
+        cue(s, b, 'cheese', key=key, slot='tour')
+        takes = lambda where=where: [h.fit(y, 0.8) if len(y) / SR > 0.8 else y for y in T.crew(where)]
+        fans(s, b + 1.75, takes, 0.8, 'where-' + where, i, cheer=False)
+        shout(s, b + 1.75, WHERE[where], 0.8, key=key)
     # escalation: the roll call of cheeses, three a bar, the crowd answering louder each time
-    dembow(s, f, 37, 4, 1.05, backbeat=0.6)
-    s.kit(37, 4, [(f.k['hat'], 'xxxxxxxxxxxxxxxx', 0.28, 0.25, None, 'tops')])
-    latin(s, 37, 4)
-    f.eightoeight(37, 4)
-    f.stabs(37, 4, 0.45)
-    f.bed(37, 4, choir=True)
+    dembow(s, f, 49, 4, 1.05, backbeat=0.6)
+    s.kit(49, 4, [(f.k['hat'], 'xxxxxxxxxxxxxxxx', 0.28, 0.25, None, 'tops')])
+    latin(s, 49, 4)
+    f.eightoeight(49, 4)
+    f.stabs(49, 4, 0.45)
+    f.bed(49, 4, choir=True)
     drop_hit(s, esc, f.root(0), impact=False)
-    for i, c in enumerate(CHEESES):
+    cue(s, esc, 'hit')
+    for i, (who, key) in enumerate(ROLL):
         bar, j = divmod(i, 3)
-        her(s, esc + bar * 4 + j, say(c, 0.6), 1.05, verb=0.08, dbl=0.35)
+        line(esc + bar * 4 + j, who, 0.6, kind='roll', gain=1.05, verb=0.08, dbl=0.35)
+        cue(s, esc + bar * 4 + j, 'cheese', key=key, slot='roll')
     for bar, loud in enumerate((0.5, 1.0, 0.5, 1.0)):
         fans(s, esc + bar * 4 + 3, kay, loud, 'kayso', 4 + bar, cheer=bar == 3)
+        shout(s, esc + bar * 4 + 3, 'KAY-SO!', loud)
     f.claps(esc + 8, out)
-    timbales(s, 40)
+    timbales(s, 52)
     # outro: no kick; the pluck and the dembow snare; the last thing she says
-    drums(s, f.k, 41, 2, '................', '...x..x....x..x.', 'x.x.x.x.x.x.x.x.')
-    plucks(s, f, 41, 2, 0.5)
-    latin(s, 41, 2, 0.7)
-    her(s, out + 0.5, say('Some things'), 1.0, verb=0.5, dly=0.35)
-    f.finish(bar=43)
+    drums(s, f.k, 53, 2, '................', '...x..x....x..x.', 'x.x.x.x.x.x.x.x.')
+    plucks(s, f, 53, 2, 0.5)
+    latin(s, 53, 2, 0.7)
+    line(out + 0.5, 'Some things', kind='outro', verb=0.5, dly=0.35)
+    signoff = 'say_cheese_everybody' if clean else 'say_cheese_motherfuckers'
+    f.finish(bar=55, signoff=signoff)
+    cue(s, end, 'hit')
+    shout(s, end + 0.5, 'SAY CHEESE, EVERYBODY!' if clean else 'SAY CHEESE, MOTHERF*CKERS!', 1.0, signoff=True)
+    shout(s, end + 3.5, 'KAY-SO!', 1.0, final=True)
     return s, dict(FIRE, levels=dict(FIRE['levels'], music=-20.0, tops=-25.0))
 
 
@@ -700,14 +823,20 @@ def final_approach():
 SONGS = {1: ('01 Wheels Up', wheels_up), 2: ('02 Lifted', lifted), 3: ('03 Queso', queso), 4: ('04 Red Eye Lit', red_eye_lit),
          5: ('05 Final Approach', final_approach)}
 
+CLEAN = {3: ('03 Queso (clean)', lambda: queso(clean=True))}   # the TikTok and radio edit
+
 if __name__ == '__main__':
     out = sys.argv[1]
     os.makedirs(out, exist_ok=True)
-    for n in [int(a) for a in sys.argv[2:]] or list(SONGS):
-        name, fn = SONGS[n]
+    for a in sys.argv[2:] or [str(n) for n in SONGS]:
+        name, fn = CLEAN[int(a[:-1])] if a.endswith('c') else SONGS[int(a)]
         gb.RNG = np.random.default_rng(11)
+        CUES.clear()
         t = time.time()
         s, cfg = fn()
         y = s.finish(studio.merge(HIPHOP, cfg))
         gb.write(os.path.join(out, name + '.wav'), y)
+        if CUES:                                   # the music video's timeline, in seconds
+            json.dump(dict(bpm=BPM, beat=s.beat, duration=y.shape[1] / SR, cues=sorted(CUES, key=lambda c: c['t'])),
+                      open(os.path.join(out, name + '.cues.json'), 'w'), indent=1, ensure_ascii=False)
         print(f'{name}: {int(y.shape[1] / SR // 60)}:{y.shape[1] / SR % 60:04.1f}, rendered in {time.time() - t:.0f} s', flush=True)
