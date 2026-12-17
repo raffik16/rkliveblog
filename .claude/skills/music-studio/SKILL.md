@@ -232,7 +232,7 @@ after every render and fix what fails. From `assets/<project>/src`:
 
 ```sh
 T=../../never-looked-better/src/tools          # album 1's mix tools
-S=../../.claude/skills/music-studio/scripts    # this skill's scripts (if the skill was installed elsewhere, its scripts/ folder)
+S=../../../.claude/skills/music-studio/scripts # this skill's scripts (if the skill was installed elsewhere, its scripts/ folder)
 python3 -I $T/mixreport.py OUT/*.wav           # loudness, true peak, PLR, band balance, stereo per band
 NLB_STEMS=STEMS4 python3 -I songs.py OUT 4     # one song with its stems: the buses land in STEMS4 itself
 python3 -I $T/voxratio.py STEMS4               # the voice against everything else

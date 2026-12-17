@@ -1,3 +1,8 @@
+---
+name: blog-post
+description: The rkRanched blog's standards for creating and managing posts in this repo, including posts dictated by voice. Covers file naming and location in data/blog, frontmatter fields and their validation, layouts, tags, how a post is structured, images, MDX components, code blocks and math, citations, authors, drafts and publishing, and the checklist to run before a post goes live. Use when creating, editing, reviewing or publishing a blog post, or when the user dictates one.
+---
+
 # rkRanched Blog - Claude Code Standards & Configuration
 
 This file defines the baseline standards for creating and managing blog posts in the rkRanched blog repository. All blog posts must adhere to these conventions to ensure consistency, proper SEO, and optimal user experience.

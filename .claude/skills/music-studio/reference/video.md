@@ -15,7 +15,7 @@ Copy the newest one (Burrata) for the next video.
 python3 -I ../src/songs.py OUT 4                      # the song and "OUT/04 <title>.cues.json"
 python3 -I video_data.py "OUT/04 <title>.wav" DATA name   # DATA/name.json: cues, tempo, kick/snare/level per frame; DATA/name.wav
 NODE_PATH=<scratchpad>/vnode/node_modules node italy.cjs DATA   # only if a map is drawn (d3-geo, topojson-client, world-atlas)
-node ../../.claude/skills/music-studio/scripts/stills.cjs name.html STILLS --data Q=DATA/name.json 0 2 16 40   # stills first
+node ../../../.claude/skills/music-studio/scripts/stills.cjs name.html STILLS --data Q=DATA/name.json 0 2 16 40   # stills first
 node render.cjs DATA "<Title> (music video).mp4" 4    # all frames, 4 pages in parallel, then the mux
 node render.cjs DATA "<Title> (hook, 24s).mp4" 4 32 56 hook   # a cut: seconds 32 to 56 with its own title card
 ```
