@@ -1,0 +1,72 @@
+{
+ "id": "p1.ch",
+ "voice": "nonno",
+ "seconds": 24.869,
+ "lines": [
+  {
+   "k": 0,
+   "start": 0.0,
+   "lead": 0.18,
+   "seconds": 2.9587,
+   "cents": 0.2,
+   "cents90": 3.2
+  },
+  {
+   "k": 1,
+   "start": 3.1087,
+   "lead": 0.18,
+   "seconds": 2.9587,
+   "cents": 2.5,
+   "cents90": 21.4
+  },
+  {
+   "k": 2,
+   "start": 6.2174,
+   "lead": 0.18,
+   "seconds": 2.9587,
+   "cents": 0.2,
+   "cents90": 4.2
+  },
+  {
+   "k": 3,
+   "start": 9.3261,
+   "lead": 0.18,
+   "seconds": 2.9587,
+   "cents": 3.0,
+   "cents90": 20.7
+  },
+  {
+   "k": 4,
+   "start": 12.4347,
+   "lead": 0.18,
+   "seconds": 2.9587,
+   "cents": 0.5,
+   "cents90": 16.3
+  },
+  {
+   "k": 5,
+   "start": 15.5434,
+   "lead": 0.18,
+   "seconds": 2.9587,
+   "cents": 1.1,
+   "cents90": 20.7
+  },
+  {
+   "k": 6,
+   "start": 18.6521,
+   "lead": 0.18,
+   "seconds": 2.9587,
+   "cents": 0.3,
+   "cents90": 14.2
+  },
+  {
+   "k": 7,
+   "start": 21.7608,
+   "lead": 0.18,
+   "seconds": 2.9587,
+   "cents": 0.4,
+   "cents90": 14.1
+  }
+ ],
+ "offset": 0
+}

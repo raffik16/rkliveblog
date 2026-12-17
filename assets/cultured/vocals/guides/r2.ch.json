@@ -1,0 +1,40 @@
+{
+ "id": "r2.ch",
+ "voice": "her",
+ "seconds": 13.429,
+ "lines": [
+  {
+   "k": 0,
+   "start": 0.0,
+   "lead": 0.18,
+   "seconds": 3.2071,
+   "cents": 0.8,
+   "cents90": 15.0
+  },
+  {
+   "k": 1,
+   "start": 3.3571,
+   "lead": 0.18,
+   "seconds": 3.2071,
+   "cents": 0.5,
+   "cents90": 13.6
+  },
+  {
+   "k": 2,
+   "start": 6.7143,
+   "lead": 0.18,
+   "seconds": 3.2071,
+   "cents": 0.4,
+   "cents90": 25.5
+  },
+  {
+   "k": 3,
+   "start": 10.0714,
+   "lead": 0.18,
+   "seconds": 3.2071,
+   "cents": 0.6,
+   "cents90": 4.6
+  }
+ ],
+ "offset": 0
+}

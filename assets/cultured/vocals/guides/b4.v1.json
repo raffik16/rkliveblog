@@ -1,0 +1,40 @@
+{
+ "id": "b4.v1",
+ "voice": "marco",
+ "seconds": 18.0,
+ "lines": [
+  {
+   "k": 0,
+   "start": 0.0,
+   "lead": 0.18,
+   "seconds": 4.35,
+   "cents": 1.1,
+   "cents90": 14.3
+  },
+  {
+   "k": 1,
+   "start": 4.5,
+   "lead": 0.18,
+   "seconds": 4.35,
+   "cents": 0.9,
+   "cents90": 9.0
+  },
+  {
+   "k": 2,
+   "start": 9.0,
+   "lead": 0.18,
+   "seconds": 4.35,
+   "cents": 1.4,
+   "cents90": 9.8
+  },
+  {
+   "k": 3,
+   "start": 13.5,
+   "lead": 0.18,
+   "seconds": 4.35,
+   "cents": 1.3,
+   "cents90": 9.9
+  }
+ ],
+ "offset": 0
+}
