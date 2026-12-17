@@ -1,13 +1,19 @@
 # Music videos for TikTok, Reels and Shorts
 
 Every video so far is drawn in code, one frame at a time, from the song's own timeline. The lyrics, mouths,
-steps and flashes therefore land on the music exactly. Three of them work this way:
+steps and flashes therefore land on the music exactly. Four of them work this way:
 
 - the Bite Size launch reel, in `assets/queso-shower/launch`;
 - the Queso video, in `assets/red-eye/video`;
-- the Burrata video, in `assets/cultured/video`.
+- the Burrata video, in `assets/cultured/video`;
+- the Life Is a Fondue video, in `assets/fondue/video`.
 
-Copy the newest one (Burrata) for the next video.
+Copy the newest one (Fondue) for the next video. It adds three things:
+
+- **Sound-effect cues:** `kind: 'sfx'` in the cues JSON, so the page can show each sound when it plays.
+- **A rule counter:** a numbered list stands in for steps.
+- **Emoji icons in the canvas:** `emoji()` draws with Noto Color Emoji, which is quicker than drawing every
+  prop.
 
 ## The pipeline
 

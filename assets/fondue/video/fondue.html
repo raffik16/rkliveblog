@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Life Is a Fondue: the video</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* Life Is a Fondue, the TikTok video: 1080 x 1920, drawn one frame at a time by frame(t) for render.cjs.
+   window.Q is fondue.json (video_data.py: the song's cues, words, syllables, shouts, fondue sounds and beat).
+   ?cut=hook for the short cut (its own title card). Every word stays inside TikTok's safe area,
+   x 120-960, y 250-1420, for the whole video. */
+html,body{margin:0;background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Inter,sans-serif;color:#fff}
+#bg{position:absolute;inset:0}
+#head{position:absolute;left:140px;right:140px;top:244px;padding:9px 0 34px;border-radius:26px;background:rgba(19,7,38,.72);text-align:center;
+  font:700 27px Unbounded;letter-spacing:.1em;white-space:nowrap;text-shadow:0 3px 0 #1b0d2a}
+#steps{position:absolute;left:280px;right:280px;top:292px;display:flex;gap:12px}
+#steps i{flex:1;height:14px;border-radius:7px;background:rgba(255,255,255,.2);box-shadow:0 3px 0 rgba(27,13,42,.5)}
+#steps i.done{background:#ffc53d}
+#steps i.now{background:#ff5fa2}
+#fact{position:absolute;left:110px;right:110px;top:1060px;text-align:center}
+#fact .big{font:900 80px/1 Unbounded;letter-spacing:-.01em;color:#fff;-webkit-text-stroke:11px #1b0d2a;paint-order:stroke fill;white-space:nowrap;display:inline-block}
+#fact .sub{display:block;margin-top:8px;font:800 31px/1.15 Inter;color:#ffe27a;text-shadow:0 3px 0 #1b0d2a,0 -2px 0 #1b0d2a,2px 0 0 #1b0d2a,-2px 0 0 #1b0d2a}
+#lyric{position:absolute;left:110px;right:110px;bottom:500px;text-align:center}
+#lyric .band{display:inline-block;padding:12px 26px 18px;border-radius:22px;background:rgba(27,13,42,.8);text-wrap:balance}
+#lyric .who{display:block;font:800 22px Inter;letter-spacing:.22em;margin-bottom:6px}
+#lyric span.w{display:inline-block;margin:0 .13em;transform-origin:50% 80%}
+#pop{position:absolute;left:60px;right:60px;top:0;text-align:center;font:900 110px/1 Unbounded;color:#fff;
+  -webkit-text-stroke:13px #1b0d2a;paint-order:stroke fill;white-space:nowrap;letter-spacing:-.02em}
+#cover{position:absolute;inset:0;text-align:center}
+#cover .a{position:absolute;left:0;right:0;top:318px;font:900 66px Unbounded;letter-spacing:-.01em;color:#fff;-webkit-text-stroke:10px #1b0d2a;paint-order:stroke fill}
+#cover .n{position:absolute;left:0;right:0;top:400px;font:900 150px/1 Unbounded;letter-spacing:-.04em;color:#ffc53d;-webkit-text-stroke:15px #1b0d2a;paint-order:stroke fill}
+#cover .c{position:absolute;left:0;right:0;top:1046px;font:900 84px Unbounded;letter-spacing:-.01em;color:#fff;-webkit-text-stroke:11px #1b0d2a;paint-order:stroke fill}
+#cover .s{position:absolute;left:120px;right:120px;top:1170px;font:800 44px/1.2 Inter;color:#fff;text-shadow:0 4px 0 #1b0d2a,0 -2px 0 #1b0d2a,2px 0 0 #1b0d2a,-2px 0 0 #1b0d2a}
+#cover .q{position:absolute;left:120px;right:120px;top:1334px;font:700 26px Unbounded;letter-spacing:.14em;color:#ffe27a;text-shadow:0 3px 0 #1b0d2a}
+#end{position:absolute;inset:0;text-align:center}
+#end .a{position:absolute;left:0;right:0;top:268px;font:900 60px Unbounded;color:#fff;-webkit-text-stroke:10px #1b0d2a;paint-order:stroke fill}
+#end .n{position:absolute;left:0;right:0;top:340px;font:900 130px/1 Unbounded;letter-spacing:-.03em;color:#ffc53d;-webkit-text-stroke:14px #1b0d2a;paint-order:stroke fill}
+#end .list{position:absolute;left:150px;right:130px;top:1000px;display:grid;grid-template-columns:1fr;gap:6px;text-align:left;
+  font:800 30px/1.22 Inter;color:#fff;text-shadow:0 3px 0 #1b0d2a,0 -2px 0 #1b0d2a,2px 0 0 #1b0d2a,-2px 0 0 #1b0d2a}
+#end .list b{color:#ffc53d;margin-right:12px}
+#end .ask{position:absolute;left:110px;right:110px;top:1262px;font:900 42px Inter;color:#fff;text-shadow:0 4px 0 #1b0d2a,0 -2px 0 #1b0d2a,2px 0 0 #1b0d2a,-2px 0 0 #1b0d2a}
+#end .tag{position:absolute;left:120px;right:120px;top:1338px;font:700 25px Unbounded;letter-spacing:.14em;color:#ffe27a;text-shadow:0 3px 0 #1b0d2a}
+#hook{position:absolute;left:0;right:0;top:300px;height:330px;text-align:center;background:linear-gradient(rgba(13,2,33,.86),rgba(13,2,33,.6) 80%,rgba(13,2,33,0))}
+#hook .a{margin-top:22px;font:900 54px Unbounded;color:#fff;-webkit-text-stroke:9px #1b0d2a;paint-order:stroke fill}
+#hook .n{margin-top:6px;font:900 112px/1 Unbounded;letter-spacing:-.02em;color:#ffc53d;-webkit-text-stroke:13px #1b0d2a;paint-order:stroke fill}
+#hook .s{margin-top:14px;font:800 38px Inter;color:#fff;text-shadow:0 3px 0 #1b0d2a}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="bg" width="1080" height="1920"></canvas>
+  <div id="cover"></div>
+  <div id="end"></div>
+  <div id="head"></div>
+  <div id="steps"></div>
+  <div id="fact"></div>
+  <div id="lyric"></div>
+  <div id="pop"></div>
+  <div id="hook"></div>
+  <div id="flash"></div>
+</div>
+<script>
+'use strict';
+const Q = window.Q, PARAM = new URLSearchParams(location.search), CUT = PARAM.get('cut');
+const W = 1080, H = 1920, FPS = Q.fps, BEAT = Q.beat, BAR = BEAT * Q.bpb;
+const INK = '#1b0d2a', NIGHT = '#2a0f4a', QUESO = '#ffc53d', QL = '#ffe27a', GLOW = '#ff5fa2', MIRROR = '#cdc8ea';
+const CYAN = '#3de0ff', VIOLET = '#9a6bff', GREEN = '#3fd27a', ORANGE = '#ff8a3d', RED = '#ff4a5a', ENAMEL = '#d8322e';
+const CRUST = '#c97b33', CRUMB = '#f7e2b5', CHEESE = '#ffcf4d', CHEESE2 = '#f2a93b', COPPER = '#c8743f', SNOW = '#f4f7ff';
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = x => 1 - (1 - clamp(x)) ** 3;
+const inout = x => { x = clamp(x); return x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2; };
+const back = x => { x = clamp(x); const c = 1.9; return 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2; };
+const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+const lerp = (a, b, u) => a + (b - a) * u;
+const env = (name, t) => Q[name][clamp(Math.round(t * FPS), 0, Q[name].length - 1)];
+const beatPhase = t => (((t % BEAT) + BEAT) % BEAT) / BEAT;
+
+// ------------------------------------------------------------------ the timeline, from the song's cues
+const C = Q.cues;
+const SEC = Object.fromEntries(C.filter(c => c.kind === 'section').map(c => [c.name, c.t]));
+const said = id => C.find(c => c.kind === 'line' && c.id === id);
+const HOOK = C.filter(c => c.kind === 'sung' && c.id === 'f1.hook').sort((a, b) => a.t - b.t);     // 3 hooks x 8 lines
+const YO = C.filter(c => c.kind === 'sung' && c.id === 'f1.yo').sort((a, b) => a.t - b.t);
+const GANG = C.filter(c => c.kind === 'gang').sort((a, b) => a.t - b.t);
+const SFX = name => C.filter(c => c.kind === 'sfx' && c.name === name).map(c => c.t);
+const [BURN0, BURN1] = SFX('burner'), PLOP = SFX('plop')[0], SCRAPE = SFX('scrape')[0], [LAUGH, TOAST] = SFX('table');
+const STRETCH = SFX('stretch');
+const MATCH = [BURN0 + 0.38, BURN1 + 0.38];                  // the match flares 0.38 s into the sound
+const CLINK = TOAST + 2.96;                                   // the glasses meet 2.96 s into the table sound
+const LINES = C.filter(c => c.words && (c.kind === 'line' || c.kind === 'sung')).sort((a, b) => a.t - b.t);
+const SOUND = [];                                             // when she is making a sound
+for (const c of LINES) {
+  if (c.syl) c.syl.forEach(([a, b]) => SOUND.push([a, b, 1]));
+  else c.words.forEach(w => SOUND.push([w.t, w.e, 0]));
+}
+function mouth(t) {
+  for (const [a, b, sungIt] of SOUND) {
+    if (t < a - 0.02 || t > b + 0.04) continue;
+    const u = (t - a) / Math.max(0.05, b - a);
+    if (sungIt) return clamp((t - a) / 0.05) * (b - t > 0.06 ? 0.85 + 0.15 * Math.sin(t * 34) : clamp((b + 0.04 - t) / 0.1));
+    return clamp(0.35 + 0.65 * Math.abs(Math.sin(u * Math.PI * Math.max(1, Math.round((b - a) / 0.16)))));
+  }
+  return 0;
+}
+const shout = t => { for (const g of GANG) if (t >= g.t - 0.02 && t < g.t + g.dur) return clamp((g.t + g.dur - t) / 0.15); return 0; };
+const last = (list, t) => { let r = null; for (const c of list) if (c.t <= t) r = c; return r; };
+
+// the scenes, in order
+const SC = [];
+const scene = (name, t, o = {}) => SC.push({ name, t, ...o });
+const HOOKSC = ['title', 'low', 'samepot', 'alone', 'title2', 'pay', 'crust', 'stay'];
+const VERSESC = ['hot', 'burned', 'cold', 'seized', 'lowslow', 'wine2', 'sour', 'chem'];
+scene('cover', 0);
+scene('garlic', said('f1.in.0').t - 0.1); scene('cheeses', said('f1.in.1').t - 0.1); scene('wine', said('f1.in.2').t - 0.1);
+scene('stir', said('f1.in.3').t - 0.1); scene('yodel', YO[0].t - 0.2);
+for (let h = 0; h < 3; h++) for (let i = 0; i < 8; i++) scene(HOOKSC[i], HOOK[h * 8 + i].t, { hook: h, line: i });
+for (let i = 0; i < 8; i++) scene(VERSESC[i], said(`f1.v1.${i}`).t - 0.05);
+scene('plop', PLOP); scene('who', GANG.find(g => g.text.startsWith('WHO')).t); scene('rules', said('f1.b2.0').t - 0.05);
+scene('forfeits', said('f1.b2.1').t - 0.05); scene('run', said('f1.b2.1').t + said('f1.b2.1').dur + 0.2);
+scene('nothing', SEC['Bridge']); scene('dropped', said('f1.br.1').t - 0.1); scene('laughed', said('f1.br.2').t - 0.1);
+scene('crustx', said('f1.br.3').t - 0.1); scene('scrape', SCRAPE); scene('best', said('f1.br.4').t - 0.1);
+scene('ifyoustay', said('f1.br.5').t - 0.1); scene('relight', BURN1);
+scene('table', SEC['At the table']); scene('end', said('f1.out.1').t - 0.1);
+SC.sort((a, b) => a.t - b.t);
+const sceneAt = t => { let s = SC[0]; for (const x of SC) if (t >= x.t - 1e-6) s = x; return s; };
+const HOOKS = new Set(HOOKSC);
+
+// the five rules, for the counter, the facts and the end card
+const RULES = [
+  { n: 1, title: 'KEEP THE FIRE LOW', short: 'keep the fire low 🔥', scene: 'low' },
+  { n: 2, title: 'SAME POT', short: 'everybody in the same pot', scene: 'samepot' },
+  { n: 3, title: 'NOBODY EATS ALONE', short: 'nobody eats alone', scene: 'alone' },
+  { n: 4, title: 'DROP YOUR BREAD, YOU PAY', short: 'drop your bread, you pay 🍻', scene: 'pay' },
+  { n: 5, title: 'STAY FOR THE CRUST', short: 'stay for the crust at the bottom ✨', scene: 'crust' },
+];
+const FACTS = {
+  garlic: ['RUB THE POT', 'with garlic 🧄'], cheeses: ['½ + ½', 'Gruyère + Vacherin: "moitié-moitié"'],
+  wine: ['WINE + KIRSCH', 'then low heat'], stir: ['NOW STIR', ''], yodel: ['', ''],
+  hot: ['AGE 22: TOO HOT', 'it burns 🔥'], burned: ['BURNED', 'lost the whole lot'], cold: ['AGE 25: TOO COLD', 'it seizes up 🧊'],
+  seized: ['STUCK', 'did what I was told'], lowslow: ['NOW: LOW & SLOW', 'a fondue likes about 150°F (65°C)'],
+  wine2: ['A SPLASH OF WINE', 'let it flow'], sour: ['A LITTLE SOUR', 'the acid keeps the cheese from splitting'],
+  chem: ['CHEMISTRY 🧪', 'that\'s the truth'],
+  plop: ['', ''], who: ['', ''], rules: ['RULE 4', 'drop your bread, you pay'], forfeits: ['', ''], run: ['RUN THROUGH THE SNOW', 'a real Swiss fondue forfeit ❄️'],
+  nothing: ['1 POT. 5 FORKS.', 'when we had nothing'], dropped: ['PLOP. 😅', 'somebody always did'],
+  laughed: ['😂😂😂', 'we laughed till we cried'], crustx: ['LA RELIGIEUSE', 'the crust at the bottom (French: "the nun")'],
+  scrape: ['THE CRUST ✨', ''], best: ['THE BEST PART', ''], ifyoustay: ['IF YOU STAY', ''], relight: ['', ''],
+  table: ['SANTÉ 🥂', 'to the ones who stay'],
+};
+
+// ------------------------------------------------------------------ drawing helpers (one ink, one light, thick outlines)
+const cv = $('bg'), ctx = cv.getContext('2d');
+const P = fn => { ctx.beginPath(); fn(); };
+function ink(lw = 8, c = INK) { ctx.lineWidth = lw; ctx.strokeStyle = c; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.stroke(); }
+function solid(c) { ctx.fillStyle = c; ctx.fill(); }
+function shade(on = true, blur = 22, dy = 12) { ctx.shadowColor = on ? 'rgba(8,1,18,.5)' : 'transparent'; ctx.shadowBlur = on ? blur : 0; ctx.shadowOffsetY = on ? dy : 0; }
+const ell = (x, y, rx, ry, r = 0) => ctx.ellipse(x, y, Math.max(0.1, rx), Math.max(0.1, ry), r, 0, Math.PI * 2);
+function radial(x, y, r, c0, c1, fx = -0.35, fy = -0.4) { const g = ctx.createRadialGradient(x + r * fx, y + r * fy, r * 0.05, x, y, r * 1.05); g.addColorStop(0, c0); g.addColorStop(1, c1); return g; }
+function label(s, x, y, size, color = '#fff', stroke = 0, font = 'Unbounded', weight = 900, align = 'center') {
+  ctx.font = `${weight} ${size}px ${font}`; ctx.textAlign = align; ctx.textBaseline = 'middle';
+  if (stroke) { ctx.lineWidth = stroke; ctx.strokeStyle = INK; ctx.lineJoin = 'round'; ctx.strokeText(s, x, y); }
+  ctx.fillStyle = color; ctx.fillText(s, x, y);
+}
+function emoji(s, x, y, size, rot = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.font = `${size}px "Noto Color Emoji"`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(s, 0, 0); ctx.restore();
+}
+function sparkle(x, y, s, color = '#fffdf2') {
+  P(() => { ctx.moveTo(x, y - s); ctx.quadraticCurveTo(x, y, x + s, y); ctx.quadraticCurveTo(x, y, x, y + s); ctx.quadraticCurveTo(x, y, x - s, y); ctx.quadraticCurveTo(x, y, x, y - s); });
+  solid(color);
+}
+function heart(x, y, s, color = GLOW) {
+  P(() => { ctx.moveTo(x, y + s * 0.35); ctx.bezierCurveTo(x - s * 1.1, y - s * 0.35, x - s * 0.5, y - s * 1.05, x, y - s * 0.45);
+    ctx.bezierCurveTo(x + s * 0.5, y - s * 1.05, x + s * 1.1, y - s * 0.35, x, y + s * 0.35); ctx.closePath(); });
+  solid(color); ink(6);
+}
+function check(x, y, s, a = 1) {
+  ctx.save(); ctx.globalAlpha = a; P(() => ctx.arc(x, y, s, 0, 7)); solid(GREEN); ink(8);
+  P(() => { ctx.moveTo(x - s * 0.45, y + s * 0.02); ctx.lineTo(x - s * 0.1, y + s * 0.38); ctx.lineTo(x + s * 0.5, y - s * 0.35); }); ink(s * 0.2, '#fff'); ctx.restore();
+}
+function cross(x, y, s, a = 1) {
+  ctx.save(); ctx.globalAlpha = a; P(() => ctx.arc(x, y, s, 0, 7)); solid(RED); ink(8);
+  P(() => { ctx.moveTo(x - s * 0.4, y - s * 0.4); ctx.lineTo(x + s * 0.4, y + s * 0.4); ctx.moveTo(x + s * 0.4, y - s * 0.4); ctx.lineTo(x - s * 0.4, y + s * 0.4); });
+  ink(s * 0.2, '#fff'); ctx.restore();
+}
+function steam(x, y, t, n = 3, h = 120, a = 0.6, col = '#fff') {
+  for (let i = 0; i < n; i++) {
+    const p = ((t * 0.6 + i / n) % 1), xx = x + (i - (n - 1) / 2) * 60;
+    ctx.globalAlpha = a * Math.sin(p * Math.PI);
+    P(() => { ctx.moveTo(xx, y - p * h); ctx.bezierCurveTo(xx - 24, y - p * h - 30, xx + 24, y - p * h - 60, xx, y - p * h - 95); });
+    ink(12, col);
+  }
+  ctx.globalAlpha = 1;
+}
+
+// ------------------------------------------------------------------ the world: the Alps at night
+const STARS = Array.from({ length: 90 }, (_, i) => [hash(i) * W, hash(i + 99) * 900, 1 + 2.5 * hash(i + 7)]);
+const FLAKES = Array.from({ length: 70 }, (_, i) => [hash(i + 300), hash(i + 400), 3 + 6 * hash(i + 500)]);
+let VIG = null;
+function sky(t, mood) {
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  const top = { fire: '#3a0b2e', cold: '#0c1f3d', cozy: '#2a140c', stop: '#24202b', night: '#130726' }[mood] || '#130726';
+  const mid = { fire: '#8a1f2c', cold: '#1d4a73', cozy: '#5a2a12', stop: '#3b3540', night: NIGHT }[mood] || NIGHT;
+  g.addColorStop(0, top); g.addColorStop(0.55, mid); g.addColorStop(1, '#0d0416');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  if (mood !== 'cozy') for (const [x, y, s] of STARS) { ctx.globalAlpha = 0.35 + 0.5 * Math.abs(Math.sin(t * 1.3 + x)); sparkle(x, y, s * (mood === 'fire' ? 0.8 : 1.2)); }
+  ctx.globalAlpha = 1;
+  if (mood !== 'cozy') {                                          // the moon, the mountains with their snow
+    P(() => ctx.arc(860, 200, 64, 0, 7)); solid(mood === 'fire' ? '#ffd9a8' : '#fff6dc');
+    P(() => ctx.arc(840, 188, 64, 0, 7)); solid(top);
+    const peaks = [[-60, 820], [150, 560], [330, 700], [520, 520], [720, 660], [900, 540], [1140, 780]];
+    P(() => { ctx.moveTo(-60, 1000); for (const [x, y] of peaks) ctx.lineTo(x, y); ctx.lineTo(1140, 1000); ctx.closePath(); });
+    solid(mood === 'fire' ? '#4a1530' : mood === 'cold' ? '#22456b' : '#2b1748');
+    for (const [x, y] of peaks.slice(1, -1)) {                     // snow caps
+      P(() => { ctx.moveTo(x - 70, y + 70); ctx.lineTo(x, y); ctx.lineTo(x + 70, y + 70); ctx.lineTo(x + 38, y + 58); ctx.lineTo(x + 14, y + 78); ctx.lineTo(x - 18, y + 56); ctx.closePath(); });
+      solid(mood === 'fire' ? '#ffb7a0' : SNOW);
+    }
+  } else {                                                          // the bridge: a warm room, a window with snow
+    ctx.fillStyle = 'rgba(255,190,110,.10)'; ctx.fillRect(0, 0, W, H);
+    P(() => ctx.roundRect(640, 330, 300, 260, 18)); solid('#10203f'); ink(14, '#6b3a1c');
+    P(() => { ctx.moveTo(790, 330); ctx.lineTo(790, 590); ctx.moveTo(640, 460); ctx.lineTo(940, 460); }); ink(10, '#6b3a1c');
+    for (const [fx, fy, s] of FLAKES.slice(0, 18)) { const y = 340 + ((fy * 250 + t * 40 * (0.6 + fx)) % 240); P(() => ctx.arc(650 + fx * 280, y, s * 0.5, 0, 7)); solid('#fff'); }
+    const lamp = ctx.createRadialGradient(540, 760, 50, 540, 760, 700); lamp.addColorStop(0, 'rgba(255,200,120,.35)'); lamp.addColorStop(1, 'rgba(255,200,120,0)');
+    ctx.fillStyle = lamp; ctx.fillRect(0, 0, W, H);
+  }
+  if (mood === 'fire') {                                            // embers rising
+    for (let i = 0; i < 40; i++) {
+      const p = (t * (0.15 + 0.2 * hash(i)) + hash(i + 50)) % 1, x = 80 + 920 * hash(i + 3) + 30 * Math.sin(t * 2 + i);
+      ctx.globalAlpha = 0.8 * Math.sin(p * Math.PI); P(() => ctx.arc(x, 1100 - p * 900, 3 + 4 * hash(i + 9), 0, 7)); solid(i % 3 ? ORANGE : QUESO);
+    }
+    ctx.globalAlpha = 1;
+  }
+  if (mood === 'cold' || mood === 'snow') snowfall(t, 1);
+  // the table under the pot
+  const tg = ctx.createLinearGradient(0, 940, 0, 1500); tg.addColorStop(0, '#7a4524'); tg.addColorStop(1, '#3a1d0e');
+  ctx.fillStyle = tg; ctx.fillRect(0, 960, W, 960);
+  P(() => { ctx.moveTo(0, 960); ctx.lineTo(W, 960); }); ink(10);
+  for (let i = 0; i < 5; i++) { P(() => { ctx.moveTo(0, 1010 + i * 90); ctx.lineTo(W, 1010 + i * 90); }); ink(3, 'rgba(27,13,42,.35)'); }
+}
+function snowfall(t, a = 1) {
+  ctx.globalAlpha = a;
+  for (const [fx, fy, s] of FLAKES) { const y = ((fy * H + t * 90 * (0.5 + fx)) % (H + 40)) - 20, x = fx * W + 20 * Math.sin(t + fy * 9); P(() => ctx.arc(x, y, s, 0, 7)); solid('#fff'); }
+  ctx.globalAlpha = 1;
+}
+function overlay() {
+  if (!VIG) {
+    VIG = document.createElement('canvas'); VIG.width = W; VIG.height = H; const s = VIG.getContext('2d');
+    const g = s.createRadialGradient(540, 860, 520, 540, 860, 1250); g.addColorStop(0, 'rgba(8,1,18,0)'); g.addColorStop(1, 'rgba(8,1,18,.6)');
+    s.fillStyle = g; s.fillRect(0, 0, W, H);
+  }
+  ctx.drawImage(VIG, 0, 0);
+}
+
+// ------------------------------------------------------------------ the pot: a caquelon on its stand, the flame under it
+const PX = 540, PY = 700, PRX = 270, PRY = 64;                     // the rim's centre and radii
+function flame(x, y, s, t, hot = 0) {
+  if (s <= 0.02) return;
+  const fl = 1 + 0.12 * Math.sin(t * 23) + 0.08 * Math.sin(t * 37 + 1);
+  for (const [w, h, c] of [[56, 120, ORANGE], [40, 92, QUESO], [22, 52, '#7fd4ff']]) {
+    const ww = w * s * (1 + hot * 0.6), hh = h * s * fl * (1 + hot * 1.4);
+    P(() => { ctx.moveTo(x - ww / 2, y); ctx.quadraticCurveTo(x - ww / 2, y - hh * 0.55, x + 6 * Math.sin(t * 9), y - hh); ctx.quadraticCurveTo(x + ww / 2, y - hh * 0.55, x + ww / 2, y); ctx.closePath(); });
+    solid(c);
+  }
+}
+function pot(t, o = {}) {
+  const state = o.state || 'ok', k = env('kick', t);
+  ctx.save();
+  if (o.tilt) { ctx.translate(PX, PY + 80); ctx.rotate(o.tilt); ctx.translate(-PX, -PY - 80); }
+  // the stand and the burner
+  P(() => ctx.roundRect(PX - 60, 900, 120, 60, 12)); solid('#3b2a33'); ink(7);
+  for (const s of [-1, 1]) { P(() => { ctx.moveTo(PX + s * 190, 830); ctx.lineTo(PX + s * 230, 962); }); ink(16); P(() => { ctx.moveTo(PX + s * 190, 830); ctx.lineTo(PX + s * 230, 962); }); ink(9, COPPER); }
+  flame(PX, 902, (o.flame ?? 0.8) * (1 + 0.15 * k), t, state === 'hot' ? 1 : 0);
+  P(() => ell(PX, 832, 205, 26)); ink(16); P(() => ell(PX, 832, 205, 26)); ink(9, COPPER);
+  // the handle, the body
+  P(() => { ctx.moveTo(PX + 220, PY + 40); ctx.lineTo(PX + 400, PY - 10); }); ink(44); P(() => { ctx.moveTo(PX + 220, PY + 40); ctx.lineTo(PX + 400, PY - 10); }); ink(30, ENAMEL);
+  shade(true, 26, 14);
+  P(() => { ctx.moveTo(PX - PRX, PY); ctx.bezierCurveTo(PX - PRX + 10, PY + 150, PX - 150, PY + 175, PX, PY + 178); ctx.bezierCurveTo(PX + 150, PY + 175, PX + PRX - 10, PY + 150, PX + PRX, PY); ctx.closePath(); });
+  const bg = ctx.createLinearGradient(PX - PRX, 0, PX + PRX, 0); bg.addColorStop(0, '#a3201d'); bg.addColorStop(0.35, ENAMEL); bg.addColorStop(1, '#8e1b18');
+  ctx.fillStyle = state === 'cold' ? '#7f8fb0' : bg; ctx.fill(); shade(false); ink(9);
+  ctx.save(); ctx.clip();
+  for (let i = 0; i < 14; i++) { const x = PX - 210 + (i % 7) * 70 + (Math.floor(i / 7) % 2) * 35, y = PY + 50 + Math.floor(i / 7) * 60; P(() => ell(x, y, 13, 11)); solid(state === 'cold' ? '#dfe8ff' : '#ffe9cf'); }
+  P(() => ell(PX - 150, PY + 70, 40, 90, 0.3)); solid('rgba(255,255,255,.16)');
+  ctx.restore();
+  // the rim and the cheese
+  P(() => ell(PX, PY, PRX, PRY)); solid(state === 'cold' ? '#9aa9c8' : '#b52522'); ink(9);
+  const cheese = state === 'cold' ? '#e7dcb8' : state === 'hot' ? '#d98a2b' : CHEESE;
+  P(() => ell(PX, PY + 6, PRX - 22, PRY - 14)); ctx.fillStyle = radial(PX, PY + 6, PRX - 22, state === 'cold' ? '#f5efd8' : '#ffe48a', cheese, -0.3, -0.6); ctx.fill(); ink(5, 'rgba(27,13,42,.5)');
+  if (state !== 'cold') {                                               // bubbles, popping on their own time
+    const n = state === 'hot' ? 14 : Math.round(8 * (o.bubbles ?? 1));
+    for (let i = 0; i < n; i++) {
+      const per = 0.7 + hash(i) * 0.9, p = ((t + hash(i + 20) * per) % per) / per;
+      const bx = PX + (hash(i + 40) - 0.5) * (PRX - 60) * 1.7, by = PY + 6 + (hash(i + 60) - 0.5) * (PRY - 26) * 1.6;
+      const r = (state === 'hot' ? 18 : 10) * Math.sin(p * Math.PI) * (0.6 + hash(i + 80));
+      if (r > 1) { P(() => ell(bx, by, r, r * 0.6)); solid('#fff0b0'); ink(3, 'rgba(27,13,42,.45)'); }
+    }
+    if (state === 'hot') { steam(PX - 60, PY - 20, t, 3, 200, 0.75, '#5b5160'); }
+    else steam(PX, PY - 30, t, 3, 140, 0.35);
+  } else {                                                              // frost and cracks
+    for (let i = 0; i < 6; i++) { P(() => { ctx.moveTo(PX - 150 + i * 60, PY - 5); ctx.lineTo(PX - 130 + i * 60, PY + 14); ctx.lineTo(PX - 150 + i * 60, PY + 26); }); ink(3, 'rgba(27,13,42,.5)'); }
+    for (let i = 0; i < 7; i++) { const x = PX - 200 + i * 66; P(() => { ctx.moveTo(x, PY + 40); ctx.lineTo(x + 9, PY + 40); ctx.lineTo(x + 4, PY + 70 + 20 * hash(i)); ctx.closePath(); }); solid('#dff4ff'); ink(3); }
+  }
+  if (o.xray) {                                                         // the cut-away: the crust waiting at the bottom
+    ctx.save(); ctx.globalAlpha = o.xray;
+    P(() => { ctx.moveTo(PX - PRX + 26, PY + 20); ctx.bezierCurveTo(PX - PRX + 36, PY + 140, PX - 140, PY + 158, PX, PY + 160); ctx.bezierCurveTo(PX + 140, PY + 158, PX + PRX - 36, PY + 140, PX + PRX - 26, PY + 20); ctx.closePath(); });
+    ctx.fillStyle = radial(PX, PY + 60, 220, '#ffe48a', CHEESE2, 0, -0.3); ctx.fill(); ink(6);
+    P(() => { ctx.moveTo(PX - 150, PY + 142); ctx.bezierCurveTo(PX - 90, PY + 160, PX + 90, PY + 160, PX + 150, PY + 142); ctx.lineTo(PX + 130, PY + 122); ctx.bezierCurveTo(PX + 60, PY + 136, PX - 60, PY + 136, PX - 130, PY + 122); ctx.closePath(); });
+    solid('#b9661f'); ink(5);
+    for (let i = 0; i < 4; i++) sparkle(PX - 120 + i * 80, PY + 128 + 6 * Math.sin(t * 5 + i), 10 + 6 * Math.sin(t * 7 + i), '#fff6c8');
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
+// ------------------------------------------------------------------ the friends: bread on forks around the pot
+const FORKS = [
+  { who: 'her', col: GLOW, acc: 'bow', anchor: [20, 650], tip: [300, 700] },
+  { who: 'a', col: QUESO, acc: 'band', anchor: [100, 360], tip: [375, 610] },
+  { who: 'marco', col: CYAN, acc: 'mous', anchor: [370, 290], tip: [478, 578] },
+  { who: 'baron', col: VIOLET, acc: 'shades', anchor: [710, 290], tip: [602, 578] },
+  { who: 'b', col: GREEN, acc: 'none', anchor: [980, 360], tip: [705, 610] },
+  { who: 'nonno', col: ORANGE, acc: 'cap', anchor: [1060, 650], tip: [780, 700] },
+];
+function bread(x, y, s, o = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(o.rot || 0);
+  const k = 1 + 0.06 * (o.bounce || 0); ctx.scale(k, 1 / k);
+  shade(true, 14, 8);
+  P(() => ctx.roundRect(-s / 2, -s / 2, s, s, s * 0.22)); solid(CRUST); shade(false); ink(s * 0.07);
+  P(() => ctx.roundRect(-s * 0.38, -s * 0.38, s * 0.76, s * 0.76, s * 0.16)); solid(CRUMB);
+  for (let i = 0; i < 5; i++) { P(() => ell(-s * 0.22 + hash(i + (o.seed || 0)) * s * 0.44, -s * 0.2 + hash(i + 9 + (o.seed || 0)) * s * 0.4, s * 0.03, s * 0.022)); solid('rgba(160,100,40,.5)'); }
+  if (o.cheesy) {                                                        // dipped: cheese running off the bottom
+    const c = o.cheesy;
+    P(() => { ctx.moveTo(-s * 0.5, s * (0.5 - 0.55 * c)); for (let i = 0; i <= 6; i++) { const xx = -s * 0.5 + i * s / 6; ctx.lineTo(xx, s * (0.5 - 0.55 * c) + (i % 2 ? s * 0.12 * c : 0)); }
+      ctx.lineTo(s * 0.5, s * 0.5); ctx.quadraticCurveTo(0, s * (0.5 + 0.3 * c), -s * 0.5, s * 0.5); ctx.closePath(); });
+    solid(CHEESE); ink(s * 0.04);
+  }
+  // the face
+  const m = o.mouth || 0, ey = -s * 0.08;
+  for (const sx of [-1, 1]) {
+    if (o.laugh) { P(() => { ctx.moveTo(sx * s * 0.2 - s * 0.08, ey); ctx.quadraticCurveTo(sx * s * 0.2, ey - s * 0.08, sx * s * 0.2 + s * 0.08, ey); }); ink(s * 0.04); }
+    else if (o.acc !== 'shades') {
+      P(() => ell(sx * s * 0.17, ey, s * 0.06, s * 0.085)); solid(INK);
+      P(() => ell(sx * s * 0.17 + s * 0.02, ey - s * 0.03, s * 0.022, s * 0.026)); solid('#fff');
+    }
+    ctx.globalAlpha = 0.5; P(() => ell(sx * s * 0.3, s * 0.1, s * 0.08, s * 0.05)); solid(GLOW); ctx.globalAlpha = 1;
+    if (o.lashes) for (let i = 0; i < 3; i++) { const a = -0.3 - i * 0.4; P(() => { ctx.moveTo(sx * (s * 0.17 + Math.cos(a) * s * 0.06), ey - s * 0.08 + Math.sin(a) * s * 0.01); ctx.lineTo(sx * (s * 0.17 + Math.cos(a) * s * 0.12), ey - s * 0.12 + Math.sin(a) * s * 0.04); }); ink(s * 0.025); }
+  }
+  if (o.acc === 'shades') { P(() => { ctx.roundRect(-s * 0.3, ey - s * 0.07, s * 0.26, s * 0.13, s * 0.04); ctx.roundRect(s * 0.04, ey - s * 0.07, s * 0.26, s * 0.13, s * 0.04); }); solid(INK); P(() => { ctx.moveTo(-s * 0.04, ey - s * 0.02); ctx.lineTo(s * 0.04, ey - s * 0.02); }); ink(s * 0.03); }
+  const my = s * 0.14;
+  if (m > 0.05 || o.laugh) {
+    const mm = o.laugh ? 0.6 + 0.3 * Math.abs(Math.sin((o.t || 0) * 18)) : m;
+    P(() => ell(0, my + s * 0.02 * mm, s * 0.09 + s * 0.02 * mm, s * 0.02 + s * 0.09 * mm)); solid('#5b1030'); ink(s * 0.025);
+  } else { P(() => { ctx.moveTo(-s * 0.08, my); ctx.quadraticCurveTo(0, my + s * 0.08, s * 0.08, my); }); ink(s * 0.03); }
+  if (o.acc === 'mous') for (const sx of [-1, 1]) { P(() => { ctx.moveTo(0, my - s * 0.03); ctx.bezierCurveTo(sx * s * 0.08, my - s * 0.09, sx * s * 0.2, my - s * 0.05, sx * s * 0.22, my + s * 0.01); ctx.bezierCurveTo(sx * s * 0.2, my - s * 0.02, sx * s * 0.1, my, 0, my); ctx.closePath(); }); solid('#3a2218'); }
+  if (o.acc === 'bow') { for (const sx of [-1, 1]) { P(() => { ctx.moveTo(s * 0.1, -s * 0.5); ctx.lineTo(s * 0.1 + sx * s * 0.2, -s * 0.62); ctx.lineTo(s * 0.1 + sx * s * 0.2, -s * 0.38); ctx.closePath(); }); solid(GLOW); ink(s * 0.03); } P(() => ctx.arc(s * 0.1, -s * 0.5, s * 0.06, 0, 7)); solid(GLOW); ink(s * 0.03); }
+  if (o.acc === 'cap') { P(() => { ctx.moveTo(-s * 0.46, -s * 0.36); ctx.quadraticCurveTo(-s * 0.4, -s * 0.66, s * 0.1, -s * 0.62); ctx.quadraticCurveTo(s * 0.5, -s * 0.58, s * 0.56, -s * 0.4); ctx.closePath(); }); solid('#6b6f7a'); ink(s * 0.04); }
+  if (o.acc === 'band') { P(() => ctx.rect(-s * 0.5, -s * 0.36, s, s * 0.1)); solid(RED); ink(s * 0.025); }
+  if (o.tears) for (const sx of [-1, 1]) { const p = ((o.t || 0) * 1.6 + (sx > 0 ? 0.5 : 0)) % 1; P(() => ell(sx * s * 0.26, ey + s * 0.05 + p * s * 0.3, s * 0.035, s * 0.05)); solid(CYAN); }
+  if (o.sweat) { P(() => ell(s * 0.36, -s * 0.3, s * 0.05, s * 0.08)); solid(CYAN); ink(s * 0.02); }
+  ctx.restore();
+}
+// one fork: dip 0..1 pushes it toward the pot; o.bread false for an empty fork
+function fork(f, t, o = {}) {
+  const [ax, ay] = f.anchor, [tx, ty] = f.tip, d = o.dip || 0, off = o.off || 0;
+  const dx = tx - ax, dy = ty - ay, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
+  const push = d * 70 - off;
+  const x1 = tx + ux * push, y1 = ty + uy * push, x0 = ax + ux * push, y0 = ay + uy * push;
+  P(() => { ctx.moveTo(x0 - ux * 300, y0 - uy * 300); ctx.lineTo(x1, y1); }); ink(13); P(() => { ctx.moveTo(x0 - ux * 300, y0 - uy * 300); ctx.lineTo(x1, y1); }); ink(6, '#e4e6ee');
+  P(() => { ctx.moveTo(x0 - ux * 300, y0 - uy * 300); ctx.lineTo(x0 + ux * 40, y0 + uy * 40); }); ink(26); P(() => { ctx.moveTo(x0 - ux * 300, y0 - uy * 300); ctx.lineTo(x0 + ux * 40, y0 + uy * 40); }); ink(17, f.col);
+  if (o.bread !== false) bread(x1 - ux * 40, y1 - uy * 40, o.size || 116, { acc: f.acc, mouth: o.mouth, cheesy: o.cheesy, bounce: o.bounce, lashes: f.who === 'her',
+    laugh: o.laugh, tears: o.tears, sweat: o.sweat, t, seed: f.anchor[0], rot: Math.atan2(uy, ux) * 0.08 });
+}
+
+// ------------------------------------------------------------------ props
+function bottle(x, y, s, col, label_, tilt = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(tilt);
+  P(() => { ctx.moveTo(-s * 0.3, s); ctx.lineTo(-s * 0.3, -s * 0.2); ctx.quadraticCurveTo(-s * 0.3, -s * 0.5, -s * 0.1, -s * 0.62); ctx.lineTo(-s * 0.1, -s); ctx.lineTo(s * 0.1, -s);
+    ctx.lineTo(s * 0.1, -s * 0.62); ctx.quadraticCurveTo(s * 0.3, -s * 0.5, s * 0.3, -s * 0.2); ctx.lineTo(s * 0.3, s); ctx.closePath(); });
+  solid(col); ink(7);
+  P(() => ctx.roundRect(-s * 0.24, -s * 0.05, s * 0.48, s * 0.5, 8)); solid('#fff8e8'); ink(4);
+  label(label_, 0, s * 0.2, s * 0.16, INK, 0, 'Unbounded', 900);
+  ctx.restore();
+}
+function pour(x0, y0, x1, y1, col, u) {
+  if (u <= 0) return;
+  P(() => { ctx.moveTo(x0, y0); ctx.quadraticCurveTo(x0 + 10, lerp(y0, y1, 0.5), x1, lerp(y0, y1, u)); }); ink(18); P(() => { ctx.moveTo(x0, y0); ctx.quadraticCurveTo(x0 + 10, lerp(y0, y1, 0.5), x1, lerp(y0, y1, u)); }); ink(10, col);
+}
+function wedge(x, y, s, col, holes = false) {
+  P(() => { ctx.moveTo(x - s, y + s * 0.5); ctx.lineTo(x + s, y + s * 0.5); ctx.lineTo(x + s * 0.7, y - s * 0.5); ctx.closePath(); }); solid(col); ink(7);
+  P(() => { ctx.moveTo(x - s, y + s * 0.5); ctx.lineTo(x + s * 0.7, y - s * 0.5); }); ink(9, 'rgba(160,90,20,.6)');
+  if (holes) for (let i = 0; i < 3; i++) { P(() => ell(x - s * 0.2 + i * s * 0.35, y + s * 0.15 - (i % 2) * s * 0.18, s * 0.1, s * 0.08)); solid('rgba(150,90,20,.55)'); }
+}
+function glass(x, y, s, tilt, fill = 0.55) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(tilt);
+  P(() => { ctx.moveTo(-s * 0.45, -s); ctx.quadraticCurveTo(-s * 0.5, -s * 0.2, 0, -s * 0.05); ctx.quadraticCurveTo(s * 0.5, -s * 0.2, s * 0.45, -s); ctx.closePath(); }); solid('rgba(220,240,255,.35)'); ink(6);
+  P(() => { ctx.moveTo(-s * 0.4, -s * fill * 1.1); ctx.quadraticCurveTo(-s * 0.42, -s * 0.22, 0, -s * 0.1); ctx.quadraticCurveTo(s * 0.42, -s * 0.22, s * 0.4, -s * fill * 1.1); ctx.closePath(); }); solid('rgba(255,236,160,.85)');
+  P(() => { ctx.moveTo(0, -s * 0.05); ctx.lineTo(0, s * 0.6); ctx.moveTo(-s * 0.3, s * 0.62); ctx.lineTo(s * 0.3, s * 0.62); }); ink(8);
+  ctx.restore();
+}
+function starburst(x, y, s, col = QL) {
+  P(() => { for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8, r = i % 2 ? s * 0.45 : s; ctx.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); } ctx.closePath(); }); solid(col); ink(6);
+}
+function confetti(t, t0, n = 60) {
+  const u = t - t0; if (u < 0 || u > 3.5) return;
+  for (let i = 0; i < n; i++) {
+    const x = W * hash(i + 1) + 60 * Math.sin(u * 3 + i), y = -40 + u * (300 + 250 * hash(i + 2)) + 80 * hash(i + 3);
+    ctx.save(); ctx.translate(x, y); ctx.rotate(u * 6 * (hash(i + 4) - 0.5) * 3); ctx.globalAlpha = clamp(3.5 - u);
+    ctx.fillStyle = [QUESO, GLOW, CYAN, '#fff', GREEN][i % 5]; ctx.fillRect(-9, -5, 18, 10); ctx.restore();
+  }
+  ctx.globalAlpha = 1;
+}
+
+// ------------------------------------------------------------------ the scenes
+function dipOf(i, t, mode) {
+  // how far fork i is pushed in right now. 'beat': the forks take turns on the beat; 'all': together on the kick
+  if (mode === 'all') return clamp(env('kick', t) * 1.1);
+  if (mode === 'beat') { const b = Math.floor(t / BEAT), ph = beatPhase(t); return (b % 6) === i ? Math.sin(Math.PI * clamp(ph * 1.6)) : 0; }
+  return 0;
+}
+function friends(t, o = {}) {
+  const mood = o.mode || 'beat', sh = shout(t), k = env('kick', t);
+  FORKS.forEach((f, i) => {
+    if (o.only && !o.only.includes(f.who)) return;
+    const her = f.who === 'her';
+    const d = o.dips ? o.dips(i) : dipOf(i, t, mood);
+    fork(f, t, { dip: d, off: o.off ? o.off(i) : 0, mouth: her ? mouth(t) : sh * (0.7 + 0.3 * Math.sin(t * 30 + i)),
+      cheesy: o.cheesy ?? (mood === 'beat' || mood === 'all' ? 0.7 : 0.2), bounce: k * (i % 2 ? 1 : -1) * 0.6,
+      laugh: o.laugh && !her, tears: o.tears, sweat: o.sweat === f.who, bread: o.empty === f.who ? false : true });
+  });
+}
+const STAGE = 700;
+function scenes(t, sc) {
+  const s = t - sc.t, n = sc.name;
+  // ---- the intro: the recipe over the pot
+  if (n === 'cover') { pot(t, { flame: clamp((t - MATCH[0]) / 0.5) * 0.9, bubbles: clamp((t - 1.0) / 1.5) }); match(t, MATCH[0]); return; }
+  if (['garlic', 'cheeses', 'wine', 'stir', 'yodel'].includes(n)) {
+    pot(t, { flame: n === 'wine' && s > 2.2 ? 0.55 : 0.9 });
+    if (n === 'garlic') { const a = s * 5; ctx.save(); ctx.translate(PX + 150 * Math.cos(a), PY + 25 * Math.sin(a)); ctx.rotate(0.4); emoji('🧄', 0, -10, 110); ctx.restore(); }
+    if (n === 'cheeses') { const u = ease(s / 0.8); wedge(lerp(200, 430, u), lerp(420, PY - 10, u), 80, '#ffd36b', true); wedge(lerp(880, 650, u), lerp(420, PY - 10, u), 80, '#fff1c2'); }
+    if (n === 'wine') { const u = clamp(s / 0.5); bottle(250, 470, 120, '#3f7a3a', 'VIN', -0.9 * u); pour(320, 420, PX - 80, PY, '#f3e7a0', clamp((s - 0.4) / 0.4)); if (s > 1.2) { bottle(830, 470, 90, '#d9eef7', 'KIRSCH', 0.9); pour(780, 440, PX + 60, PY, '#ffffff', clamp((s - 1.4) / 0.3)); } if (s > 2.2) knob(840, 900, clamp((s - 2.2) / 0.4)); }
+    if (n === 'stir') { const a = s * 7; ctx.save(); ctx.translate(PX + 120 * Math.sin(a), PY + 18 * Math.sin(2 * a)); ctx.rotate(-0.4); P(() => { ctx.moveTo(0, 0); ctx.lineTo(160, -320); }); ink(14); P(() => { ctx.moveTo(0, 0); ctx.lineTo(160, -320); }); ink(8, '#e4e6ee'); ctx.restore(); }
+    if (n === 'yodel') yodel(t, sc);
+    friends(t, { mode: 'none', cheesy: 0, off: i => 40 + 600 * (1 - ease((t - SEC['Intro'] - i * 0.08) / 0.6)) });
+    return;
+  }
+  // ---- the hooks
+  if (HOOKS.has(n)) {
+    const up = sc.hook === 2;
+    let flameS = up ? 1.0 : 0.85, mode = 'beat';
+    if (n === 'low') flameS = lerp(1.4, 0.55, ease(s / 1.2));
+    if (n === 'samepot' || n === 'stay') mode = 'all';
+    pot(t, { flame: flameS, xray: n === 'crust' ? ease(s / 0.5) : 0 });
+    const o = { mode };
+    if (n === 'alone') o.off = i => i === 5 ? lerp(260, 0, ease((s - 0.3) / 1.4)) : 0;
+    if (n === 'pay') o.empty = s > 0.9 ? 'b' : null;
+    friends(t, o);
+    if (n === 'alone' && s > 1.4) heart(PX, 470, 46 + 6 * env('kick', t));
+    if (n === 'pay' && s > 0.9) { const u = clamp((s - 0.9) / 0.35); bread(lerp(660, 610, u), lerp(560, PY, u), 104 * (1 - 0.5 * u), { seed: 3, mouth: 0.8, sweat: true, rot: u * 2 }); }
+    if (n === 'stay') { const k = Math.min(2, Math.floor(s / (BEAT * 1.0))); for (let i = 0; i <= k; i++) sparkle(300 + i * 240, 470, 30 + 10 * env('kick', t), QL); }
+    if (n === 'title' && sc.hook === 0) confetti(t, sc.t);
+    if (up && n === 'title') confetti(t, sc.t, 90);
+    return;
+  }
+  // ---- the verse: too hot, too cold, just right
+  if (['hot', 'burned'].includes(n)) { pot(t, { state: 'hot', flame: 1.5 }); friends(t, { mode: 'none', off: () => 70, cheesy: 0, sweat: 'marco' }); if (n === 'burned') { ctx.globalAlpha = 0.7; steam(PX, PY - 60, t, 4, 320, 0.9, '#3a3340'); ctx.globalAlpha = 1; emoji('💀', 850, 470, 90, 0.2); } else emoji('🔥', 850, 470, 100, 0.15); return; }
+  if (['cold', 'seized'].includes(n)) {
+    pot(t, { state: 'cold', flame: 0 });
+    friends(t, { mode: 'none', off: () => 70, cheesy: 0 });
+    if (n === 'seized') { ctx.save(); ctx.translate(PX + 30, PY - 10); ctx.rotate(0.15 + 0.03 * Math.sin(t * 40)); P(() => { ctx.moveTo(0, 0); ctx.lineTo(0, -330); }); ink(14); P(() => { ctx.moveTo(0, 0); ctx.lineTo(0, -330); }); ink(8, '#e4e6ee'); ctx.restore(); emoji('🥶', 850, 470, 90); }
+    else emoji('🧊', 850, 470, 100);
+    return;
+  }
+  if (['lowslow', 'wine2', 'sour', 'chem'].includes(n)) {
+    pot(t, { flame: 0.55 });
+    friends(t, { mode: n === 'chem' ? 'beat' : 'none', off: i => i % 2 ? 30 : 0 });
+    if (n === 'lowslow') { check(850, 470, 46, ease(s / 0.3)); thermo(200, 470, t); }
+    if (n === 'wine2') { bottle(250, 470, 120, '#3f7a3a', 'VIN', -0.9 * clamp(s / 0.4)); pour(320, 420, PX - 80, PY, '#f3e7a0', clamp((s - 0.3) / 0.4)); }
+    if (n === 'sour') { emoji('🍋', 220, 470, 100, Math.sin(t * 3) * 0.2); check(850, 470, 46, ease(s / 0.3)); }
+    if (n === 'chem') { emoji('🧪', 220, 470, 110, Math.sin(t * 4) * 0.2); for (let i = 0; i < 5; i++) sparkle(760 + 50 * Math.cos(t * 3 + i * 1.3), 460 + 50 * Math.sin(t * 3 + i * 1.3), 14, QL); }
+    return;
+  }
+  // ---- build 2: plop, who dropped the bread, the rules, run
+  if (['plop', 'who', 'rules', 'forfeits'].includes(n)) {
+    pot(t, { flame: 0.55 });
+    const fallU = clamp((t - PLOP + 0.4) / 0.4);
+    friends(t, { mode: 'none', empty: 'b', cheesy: 0.5, sweat: t > PLOP + 0.9 ? 'b' : null });
+    if (fallU < 1) bread(lerp(660, 600, fallU), lerp(560, PY, fallU), 104 * (1 - 0.4 * fallU), { seed: 3, mouth: 0.9, rot: fallU * 2.4 });
+    const sp = clamp((t - PLOP) / 0.5);                                  // the splash
+    if (sp > 0 && sp < 1) for (let i = 0; i < 8; i++) { const a = -Math.PI * (0.1 + 0.8 * i / 7); P(() => ell(600 + Math.cos(a) * 90 * sp, PY + Math.sin(a) * 120 * sp, 12 * (1 - sp), 12 * (1 - sp))); solid(CHEESE); ink(3); }
+    if (n === 'forfeits') forfeits(t, sc);
+    return;
+  }
+  if (n === 'run') { snowRun(t, sc); return; }
+  // ---- the bridge: one pot, five forks
+  if (['nothing', 'dropped', 'laughed', 'crustx', 'scrape', 'best', 'ifyoustay', 'relight'].includes(n)) {
+    pot(t, { flame: n === 'relight' ? clamp((t - MATCH[1]) / 0.4) * 1.1 : 0.5, xray: n === 'crustx' ? ease(s / 0.6) : n === 'scrape' ? 1 - ease(s / 0.6) : 0, bubbles: 0.6 });
+    const five = ['her', 'a', 'marco', 'baron', 'b'];
+    const shown = n === 'nothing' ? five.slice(0, clamp(Math.floor(s / 0.7) + 1, 1, 5)) : five;
+    friends(t, { mode: n === 'laughed' ? 'none' : 'none', only: shown, laugh: n === 'laughed' || (n === 'dropped' && s > 1.2), tears: n === 'laughed',
+      off: i => (n === 'ifyoustay' ? 0 : 25), empty: n === 'dropped' && s > 0.5 ? 'b' : null, cheesy: 0.3 });
+    if (n === 'dropped' && s > 0.5 && s < 1.2) { const u = clamp((s - 0.5) / 0.4); bread(lerp(660, 600, u), lerp(560, PY, u), 104 * (1 - 0.4 * u), { seed: 3, rot: u * 2 }); }
+    if (n === 'scrape' || n === 'best' || n === 'ifyoustay') crustUp(t, n === 'scrape' ? s : 9);
+    if (n === 'ifyoustay') heart(PX, 440, 50 + 8 * Math.sin(t * 4));
+    if (n === 'relight') match(t, MATCH[1]);
+    return;
+  }
+  // ---- at the table
+  if (n === 'table') {
+    pot(t, { flame: 0.5, bubbles: 0.5 });
+    friends(t, { mode: 'none', laugh: t < CLINK - 0.4, off: () => 60, cheesy: 0.3 });
+    const u = clamp((t - (CLINK - 0.5)) / 0.5);
+    glass(lerp(260, 480, u), 500, 90, lerp(-0.5, 0.25, u)); glass(lerp(820, 600, u), 500, 90, lerp(0.5, -0.25, u));
+    if (t > CLINK && t < CLINK + 0.6) starburst(540, 430, 70 * ease((t - CLINK) / 0.15), QL);
+    return;
+  }
+  if (n === 'end') { pot(t, { flame: 0.8 }); friends(t, { mode: 'none', cheesy: 0, off: () => 40 }); }
+}
+function match(t, t0) {                                       // the match: struck, flaring, then lowered to the burner
+  const u = t - t0 + 0.38;
+  if (u < 0 || u > 1.6) return;
+  const x = lerp(760, 600, clamp((u - 0.5) / 0.6)), y = lerp(860, 900, clamp((u - 0.5) / 0.6));
+  ctx.save(); ctx.translate(x, y); ctx.rotate(-0.7);
+  P(() => { ctx.moveTo(0, 0); ctx.lineTo(150, 0); }); ink(16); P(() => { ctx.moveTo(0, 0); ctx.lineTo(150, 0); }); ink(9, '#f0d29a');
+  P(() => ell(-4, 0, 14, 11)); solid('#c0392b'); ink(4);
+  if (u > 0.36) { flame(-8, 4, 0.45 + 0.9 * Math.exp(-(u - 0.38) / 0.12), t); }
+  ctx.restore();
+  if (u > 0.36 && u < 0.6) { ctx.globalAlpha = 1 - (u - 0.36) / 0.24; starburst(x - 10, y - 10, 90, '#fff4c2'); ctx.globalAlpha = 1; }
+}
+function knob(x, y, u) {
+  P(() => ctx.arc(x, y, 54, 0, 7)); solid('#2b2230'); ink(7);
+  const a = lerp(-0.3, -2.4, u);
+  P(() => { ctx.moveTo(x, y); ctx.lineTo(x + Math.cos(a) * 42, y + Math.sin(a) * 42); }); ink(10, QUESO);
+  label('LOW', x, y + 86, 26, QL, 6);
+}
+function thermo(x, y, t) {
+  P(() => ctx.roundRect(x - 20, y - 110, 40, 190, 20)); solid('#fff'); ink(7);
+  P(() => ctx.arc(x, y + 96, 34, 0, 7)); solid(RED); ink(7);
+  P(() => ctx.roundRect(x - 9, y - 30 + 4 * Math.sin(t * 2), 18, 130, 9)); solid(RED);
+  label('150°F', x + 6, y - 150, 30, QL, 7);
+}
+function yodel(t, sc) {                                        // the yodel, syllable by syllable, echoing off the peaks
+  const c = YO[0], syl = ['YO', 'DE', 'LAY', 'HEE', 'HOO!'];
+  const pos = [[180, 430], [380, 360], [560, 420], [740, 350], [900, 430]];
+  c.syl.forEach(([a, b], i) => {
+    if (t < a) return;
+    const u = t - a, [x, y] = pos[i];
+    for (let e = 2; e >= 0; e--) { ctx.globalAlpha = (e === 0 ? 1 : 0.3 / e) * clamp(2.5 - u); label(syl[i], x + e * 30, y - e * 24, 70 * (i === 4 ? 1.2 : 1) * (0.7 + 0.3 * back(u / 0.2)), e ? '#fff' : QUESO, 10); }
+    ctx.globalAlpha = 1;
+  });
+}
+function forfeits(t, sc) {                                     // buy a round, sing a song, run through the snow
+  const items = [['🍻', 'BUY A ROUND'], ['🎤', 'SING A SONG'], ['❄️', 'RUN THROUGH THE SNOW']];
+  const w = said('f1.b2.1').words, at = [w[0].t, w[3].t, w[6].t];
+  items.forEach(([e, txt], i) => {
+    if (t < at[i]) return;
+    const u = back((t - at[i]) / 0.25), y = 380 + i * 120;
+    ctx.save(); ctx.translate(540, y); ctx.scale(u, u); shade(true, 14, 8);
+    P(() => ctx.roundRect(-400, -50, 800, 100, 30)); solid(i === 2 ? CYAN : '#fff'); shade(false); ink(7);
+    emoji(e, -330, 2, 62); label(txt, 40, 3, txt.length > 14 ? 34 : 40, INK, 0, 'Unbounded', 900);
+    ctx.restore();
+  });
+}
+function snowRun(t, sc) {                                      // the one who dropped it, running through the snow
+  const s = t - sc.t;
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#0c1f3d'); g.addColorStop(1, '#4a6c9a'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  P(() => { ctx.moveTo(0, 900); ctx.quadraticCurveTo(540, 820, W, 900); ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath(); }); solid(SNOW); ink(8);
+  snowfall(t, 1);
+  const x = lerp(-140, 1220, s / 3.2), y = 800 + 22 * Math.abs(Math.sin(s * 12));
+  for (const sx of [-1, 1]) { const a = Math.sin(s * 24 + (sx > 0 ? Math.PI : 0)) * 0.6; P(() => { ctx.moveTo(x + sx * 26, y + 60); ctx.lineTo(x + sx * 26 + Math.sin(a) * 50, y + 130); }); ink(15); }
+  bread(x, y, 170, { seed: 3, mouth: 0.9, sweat: true, rot: 0.15 * Math.sin(s * 12) });
+  for (let i = 1; i < 6; i++) { P(() => ell(x - i * 70, 905, 22, 8)); solid('rgba(120,150,200,.45)'); }
+  // the cheese pull, stretching across the screen into the drop
+  const st = STRETCH[1];
+  if (t > st) { const u = clamp((t - st) / 1.4); P(() => { ctx.moveTo(PX, 1000); ctx.bezierCurveTo(PX - 200, 700, PX + 200, 500 - 200 * u, PX, 420 - 260 * u); }); ink(30); P(() => { ctx.moveTo(PX, 1000); ctx.bezierCurveTo(PX - 200, 700, PX + 200, 500 - 200 * u, PX, 420 - 260 * u); }); ink(20, CHEESE); }
+}
+function crustUp(t, s) {                                       // the crust, lifted out of the pot on a fork, glowing
+  const u = ease(s / 0.8), x = PX, y = lerp(PY + 40, 470, u);
+  P(() => { ctx.moveTo(x + 40, y - 10); ctx.lineTo(x + 250, y - 280); }); ink(13); P(() => { ctx.moveTo(x + 40, y - 10); ctx.lineTo(x + 250, y - 280); }); ink(6, '#e4e6ee');
+  const g = ctx.createRadialGradient(x, y, 10, x, y, 200); g.addColorStop(0, 'rgba(255,220,120,.55)'); g.addColorStop(1, 'rgba(255,220,120,0)'); ctx.fillStyle = g; ctx.fillRect(x - 220, y - 220, 440, 440);
+  P(() => { ctx.moveTo(x - 110, y); ctx.bezierCurveTo(x - 90, y - 40, x + 80, y - 50, x + 110, y - 6); ctx.bezierCurveTo(x + 90, y + 30, x - 80, y + 40, x - 110, y); ctx.closePath(); });
+  ctx.fillStyle = radial(x, y, 110, '#f2b35a', '#a9561a'); ctx.fill(); ink(7);
+  for (let i = 0; i < 6; i++) { P(() => ell(x - 70 + i * 28, y - 4 + 8 * hash(i), 9, 6)); solid('rgba(110,50,10,.55)'); }
+  for (let i = 0; i < 5; i++) sparkle(x + 140 * Math.cos(t * 2 + i * 1.25), y + 70 * Math.sin(t * 2 + i * 1.25), 14 + 6 * Math.sin(t * 6 + i), '#fff6c8');
+}
+
+// ------------------------------------------------------------------ the DOM
+$('steps').innerHTML = RULES.map(() => '<i></i>').join('');
+let shownLine = null, shownFact = null, shownHead = null, shownPop = null;
+function setFact(big, sub) {
+  const key = big + '|' + sub;
+  if (shownFact === key) return; shownFact = key;
+  if (!big && !sub) { $('fact').innerHTML = ''; return; }
+  $('fact').innerHTML = `${big ? `<span class="big">${big}</span>` : ''}${sub ? `<span class="sub">${sub}</span>` : ''}`;
+  const el = $('fact').querySelector('.big'), was = $('fact').style.display;
+  $('fact').style.display = '';                   // measure it visible: a hidden element has no width to fit
+  if (el) { let size = 80; el.style.fontSize = size + 'px'; while (el.scrollWidth > 860 && size > 40) { size -= 4; el.style.fontSize = size + 'px'; } el.style.webkitTextStrokeWidth = Math.round(size / 8) + 'px'; }
+  $('fact').style.display = was;
+}
+function setLine(line) {
+  if (shownLine === line) return; shownLine = line;
+  if (!line) { $('lyric').innerHTML = ''; return; }
+  const n = line.text.length, size = Math.round(clamp(2200 / n, 36, 52));
+  $('lyric').innerHTML = `<div class="band" style="font:700 ${size}px/1.14 Unbounded"><span class="who" style="color:${GLOW}">♪ QUESO SHOWER</span>` +
+    line.words.map(w => `<span class="w">${w.w}</span>`).join(' ') + '</div>';
+}
+const MOOD = { hot: 'fire', burned: 'fire', cold: 'cold', seized: 'cold', plop: 'stop', who: 'stop', rules: 'stop', forfeits: 'stop',
+  nothing: 'cozy', dropped: 'cozy', laughed: 'cozy', crustx: 'cozy', scrape: 'cozy', best: 'cozy', ifyoustay: 'cozy', relight: 'cozy', table: 'night', end: 'night' };
+
+// ------------------------------------------------------------------ one frame
+window.frame = t => {
+  const sc = sceneAt(t), k = env('kick', t), n = sc.name, hookScene = HOOKS.has(n);
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; shade(false);
+  sky(t, hookScene ? 'fire' : MOOD[n] || 'night');
+  ctx.save();
+  const z = 1 + (hookScene ? 0.016 : 0.006) * k;                      // the camera breathes on the kick
+  ctx.translate(540, STAGE); ctx.scale(z, z); ctx.translate(-540, -STAGE);
+  if (['plop', 'who', 'rules', 'forfeits'].includes(n)) { ctx.filter = t < PLOP + 0.15 ? 'none' : 'saturate(0.35)'; }
+  scenes(t, sc);
+  ctx.filter = 'none';
+  ctx.restore();
+  overlay();
+
+  // the wipe at every section: three colour bars sweeping across
+  const sec = last(C.filter(c => c.kind === 'section'), t), ws = sec ? t - sec.t : 9;
+  if (ws >= 0 && ws < 0.22 && sec.name !== 'Tag' && n !== 'plop') {
+    const u = ws / 0.22;
+    ctx.save(); ctx.rotate(-0.12);
+    [[GLOW, 0], [QUESO, 0.08], [ORANGE, 0.16]].forEach(([c, d]) => { const x = -400 + (W + 800) * clamp((u - d) / 0.7); ctx.fillStyle = c; ctx.fillRect(x - 160, -200, 120, H + 600); });
+    ctx.restore();
+  }
+
+  // the head and the rule counter
+  const hookN = hookScene ? sc.hook : -1;
+  const ruleNow = hookScene ? RULES.findIndex(r => r.scene === n) : -1;
+  let ruleIdx = -1;
+  if (hookScene) { const firstHook = HOOK.slice(sc.hook * 8, sc.hook * 8 + 8); ruleIdx = RULES.reduce((m, r, i) => (firstHook[HOOKSC.indexOf(r.scene)].t <= t ? i : m), -1); }
+  let head = '';
+  if (hookScene && ruleIdx >= 0) head = `RULE ${ruleIdx + 1} OF 5 · ${RULES[ruleIdx].title}`;
+  else if (hookScene) head = hookN === 2 ? '♪ LIFE IS A FONDUE · UP A TONE ⬆' : '♪ LIFE IS A FONDUE · 5 RULES';
+  else if (['garlic', 'cheeses', 'wine', 'stir', 'yodel'].includes(n)) head = '♪ FIRST, THE FONDUE';
+  else if (VERSESC.includes(n)) head = 'RULE 1, THE HARD WAY';
+  else if (['plop', 'who', 'rules', 'forfeits', 'run'].includes(n)) head = 'RULE 4 IN ACTION';
+  else if (['nothing', 'dropped', 'laughed', 'crustx', 'scrape', 'best', 'ifyoustay'].includes(n)) head = 'RULE 5 · THE CRUST';
+  if (shownHead !== head) { shownHead = head; $('head').textContent = head; }
+  $('head').style.display = head ? '' : 'none';
+  const showSteps = hookScene && ruleIdx >= 0;
+  $('steps').style.display = showSteps ? '' : 'none';
+  if (showSteps) [...$('steps').children].forEach((el, i) => { el.className = i < ruleIdx ? 'done' : i === ruleIdx ? 'now' : ''; });
+
+  // the big fact
+  let big = '', sub = '';
+  if (hookScene) {
+    if (n === 'title' || n === 'title2') { big = 'LIFE IS A FONDUE'; sub = n === 'title2' ? '' : sc.hook === 0 ? 'here are the rules ↓' : sc.hook === 1 ? 'one more time' : 'up a tone ⬆'; }
+    else if (ruleNow >= 0) { big = RULES[ruleNow].title; sub = `rule ${ruleNow + 1} of 5`; }
+    else if (n === 'stay') { big = 'STAY'; sub = 'the best part is at the bottom'; }
+  } else if (FACTS[n]) [big, sub] = FACTS[n];
+  setFact(big, sub);
+  $('fact').style.display = ['cover', 'end'].includes(n) ? 'none' : '';
+  $('fact').style.transform = `scale(${0.8 + 0.2 * back((t - sc.t) / 0.3)})`;
+
+  // the words: karaoke
+  const line = last(LINES, t);
+  const on = line && !['cover', 'end'].includes(n) && t < line.words[line.words.length - 1].e + 0.7;
+  setLine(on ? line : null);
+  if (on) [...$('lyric').querySelectorAll('span.w')].forEach((el, i) => {
+    const w = line.words[i], sungYet = t >= w.t - 0.02, now = sungYet && t < w.e + 0.04;
+    el.style.color = sungYet ? GLOW : 'rgba(255,255,255,.5)'; el.style.transform = now ? 'scale(1.1)' : 'scale(1)';
+  });
+
+  // the pops: the friends' answers, and PLOP
+  const pops = GANG.map(g => [g.t, g.text, g.text.startsWith('WHO') ? '#fff' : QUESO, g.text.startsWith('WHO') ? 1080 : 400]).concat([[PLOP, 'PLOP.', '#fff', 400]]);
+  let pp = null; for (const p of pops) if (t >= p[0] && t < p[0] + 1.1) pp = p;
+  if (pp) {
+    const s = t - pp[0];
+    if (shownPop !== pp[1]) { shownPop = pp[1]; $('pop').textContent = pp[1]; }
+    $('pop').style.display = ''; $('pop').style.top = pp[3] + 'px'; $('pop').style.color = pp[2];
+    let size = 110; $('pop').style.fontSize = size + 'px';
+    while ($('pop').scrollWidth > 940 && size > 40) { size -= 6; $('pop').style.fontSize = size + 'px'; }
+    $('pop').style.webkitTextStrokeWidth = Math.round(size / 8.5) + 'px';
+    $('pop').style.transform = `scale(${back(s / 0.18)}) rotate(${-4 + 8 * hash(pp[0])}deg)`; $('pop').style.opacity = 1 - clamp((s - 0.8) / 0.3);
+  } else $('pop').style.display = 'none';
+
+  // the cover (the first frame: the hook) and the end card
+  $('cover').style.display = n === 'cover' ? '' : 'none';
+  if (n === 'cover') $('cover').querySelector('.n').style.transform = `scale(${1 + 0.03 * k})`;
+  $('end').style.display = n === 'end' ? '' : 'none';
+  if (n === 'end') { const e = ease((t - sc.t) / 0.5); $('end').style.opacity = e; $('end').style.transform = `translateY(${(1 - e) * 40}px)`; }
+
+  // the short cut (the yodel and the first hook): its own title, and a pointer to the rest
+  if (CUT === 'hook') {
+    const h0 = YO[0].t - 0.35, hs = t - h0, end = SEC['Verse'];       // the cut starts 0.21 s before the yodel
+    const hookOn = hs >= 0 && hs < 2.2;
+    $('hook').style.display = hookOn ? '' : 'none';
+    if (hookOn) $('fact').style.display = 'none';
+    if (hookOn) { $('hook').style.opacity = 1 - clamp((hs - 1.7) / 0.4); $('hook').querySelector('.n').style.transform = `scale(${0.85 + 0.15 * back(hs / 0.3)})`; }
+    if (t > end - 1.6 && t < end + 0.5) { $('head').style.display = ''; $('head').textContent = 'THE FULL SONG + THE STORY ON MY PAGE ↗'; shownHead = null; }
+  } else $('hook').style.display = 'none';
+
+  // a flash on every drop, and when the match strikes
+  let fl = 0;
+  for (const c of [HOOK[0], HOOK[8], HOOK[16]]) if (t >= c.t) fl = Math.max(fl, 0.75 * (1 - clamp((t - c.t) / 0.25)));
+  for (const m of MATCH) if (t >= m) fl = Math.max(fl, 0.35 * (1 - clamp((t - m) / 0.2)));
+  $('flash').style.opacity = fl;
+};
+
+// ------------------------------------------------------------------ load, then say ready
+$('cover').innerHTML = `<div class="a">LIFE IS A</div><div class="n">FONDUE</div><div class="c">5 RULES 🫕</div>` +
+  `<div class="s">the best one is at the bottom 👀</div><div class="q">♪ QUESO SHOWER · LIFE IS A FONDUE</div>`;
+$('hook').innerHTML = `<div class="a">LIFE IS A FONDUE 🫕</div><div class="n">5 RULES</div><div class="s">rule 5 is the best one ↓</div>`;
+$('end').innerHTML = `<div class="a">LIFE IS A</div><div class="n">FONDUE 🫕</div>` +
+  `<div class="list">${RULES.map(r => `<div><b>${r.n}</b>${r.short}</div>`).join('')}</div>` +
+  `<div class="ask">who always drops their bread? 👇</div><div class="tag">QUESO SHOWER · LIFE IS A FONDUE</div>`;
+(async () => {
+  await Promise.all(['900 80px Unbounded', '700 30px Unbounded', '800 30px Inter', '700 30px Inter', '900 30px Inter', '40px "Noto Color Emoji"'].map(f => document.fonts.load(f)));
+  await document.fonts.ready;
+  window.frame(0);
+  document.body.dataset.ready = 1;
+})();
+</script>
+</body>
+</html>

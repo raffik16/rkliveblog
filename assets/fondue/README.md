@@ -38,6 +38,13 @@ dropped their bread. We laughed till we cried.* Then the crust at the bottom of 
 is struck again, and the last hook goes up a tone. It ends at the table: friends laughing, glasses clinking,
 *Santé*, and a yodel echoing far away.
 
+## The video
+
+A 2:12 TikTok music video and a 21-second cut, in `video/`. Six bread friends on forks around the pot act out
+the song as five rules, and the fondue sounds become things you see: the match lights the flame, the plop
+freezes everything, the crust is lifted out of the pot, the glasses clink. How it's made:
+[video/README.md](video/README.md); how to post it: [video/POSTING.md](video/POSTING.md).
+
 ## The fondue sounds
 
 All seven are new sound effects from ElevenLabs, each with a set length, so they cost 10 credits a second.

@@ -86,6 +86,8 @@ fire at 98 BPM with an Alpine twist (cows' bells, an alphorn, a Swiss accordion,
 sound effects from ElevenLabs inside the beat. 2:12, -8.0 LUFS.
 
 - **Code** is in `assets/fondue/src`. Lyrics are in `LYRICS.md`, and the sounds and credits are in the README.
+- **Video:** a 2:12 TikTok video and a 21-second cut are in `assets/fondue/video`. The song is told as five
+  rules, with bread friends on forks and the fondue sounds as moments on screen.
 - **Credits:** 723: sound effects 185, takes 294, alignment 33, singing 211.
 
 ## Credits so far
