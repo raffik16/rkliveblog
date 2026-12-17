@@ -12,7 +12,7 @@ words, cards, pins and flashes land on the music exactly.
 | Time | Section | On screen |
 |---|---|---|
 | 0:00 | Tag | *This song names 34 cheeses, from 20 countries. How many have you tried?* (the cover) |
-| 0:02 | Build | The cabin window over the Rockies, the captain's announcement, the cheese cart rolling in, *KAY-* stuttering |
+| 0:02 | Build | The cabin window over the Rockies, the captain's announcement, the cheese cart rolling in, *QUE-* stuttering |
 | 0:12 | Drop | The hook, word by word, over colour bursts on every dembow snare: aging wheels in a cave, Brie in a heart, blue veins and crystals, a cheese moon |
 | 0:32 | Groove | Cheese school: Parmigiano, Roquefort, Manchego, Oaxaca, Époisses |
 | 0:51 | Break | Bonus: Brazil's Romeu e Julieta (Minas cheese and guava) |

@@ -454,7 +454,7 @@ window.frame = t => {
   const st = last(STUT, t);
   if (st && t - st.t < 0.24) {
     const s = t - st.t;
-    $('stut').style.display = ''; $('stut').textContent = 'KAY-';
+    $('stut').style.display = ''; $('stut').textContent = st.text;
     $('stut').style.top = (560 + 120 * hash(st.t * 10)) + 'px';
     $('stut').style.transform = `scale(${(0.7 + 0.12 * st.n) * back(s / 0.12)}) rotate(${(hash(st.t) - 0.5) * 16}deg)`;
   } else $('stut').style.display = 'none';

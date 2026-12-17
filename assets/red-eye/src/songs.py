@@ -462,7 +462,7 @@ def queso(clean=False):
     sliding 808, the choir, the horn stabs). Then the world tour: she names a cheese, the crowd shouts where it's
     from, a pair every three beats, so the pairs roll across the bar lines against the dembow (three against
     four); the beat builds back to the fire under it. The escalation is the roll call, three cheeses a bar and the
-    crowd's KAY-SO!. clean: the TikTok and radio edit (the Époisses line and the sign-off)."""
+    crowd's QUESO!. clean: the TikTok and radio edit (the Époisses line and the sign-off)."""
     s = song(0.06, 56, QMAP)
     f = Fire(s, [('D2', ['D4', 'F4', 'A4']), ('Bb1', ['D4', 'F4', 'Bb4']), ('F2', ['C4', 'F4', 'A4']), ('C2', ['C4', 'E4', 'G4'])])
     d1, gr, br, b2, d2, wt, esc, out, end = 20, 52, 84, 100, 116, 148, 196, 212, 220
@@ -492,7 +492,7 @@ def queso(clean=False):
     def stutters(beat):
         stutter(s, beat, 'kay_so')
         for j, b in enumerate((0, 0.5, 1, 1.25, 1.5, 1.75)):
-            cue(s, beat + b, 'stutter', text='KAY-', n=j)
+            cue(s, beat + b, 'stutter', text='QUE-', n=j)          # spelled for the screen; the voice says Kay-
 
     def hook(at, big=False):
         for i, b in enumerate((0, 8, 16, 24)):
@@ -500,7 +500,7 @@ def queso(clean=False):
             her(s, at + b, y, 1.0, verb=0.2, dly=0.12, dbl=0.45, octave=0.2)
             said(s, at + b, y, 'her_x11_queso.0', sentence=i, pre=0.04, kind='hook', n=i)
         fans(s, at + 6, kay, 0.5, 'kayso', 0)
-        shout(s, at + 6, 'KAY-SO!', 0.5)
+        shout(s, at + 6, '¡QUESO!', 0.5)
         line(at + 13, '¡Qué rico', kind='adlib', gain=0.9, verb=0.15)
         if big:
             crew(s, at + 21, 'dale', ('crew_a',), 1.05)
@@ -512,9 +512,9 @@ def queso(clean=False):
             crew(s, at + 21, 'extra_cheese', ('crew_b',))
             shout(s, at + 21, 'EXTRA CHEESE!', 0.8)
             fans(s, at + 30, kay, 1.0, 'kayso', 1)
-            shout(s, at + 30, 'KAY-SO!', 1.0)
+            shout(s, at + 30, '¡QUESO!', 1.0)
 
-    # build 1: the pluck opening up, the captain, the timpani, KAY-SO stuttering, the gap, the crowd
+    # build 1: the pluck opening up, the captain, the timpani, the crowd's Queso! stuttering, the gap, the crowd
     tag(s, 0.0)
     said(s, 0.0, T.clip('her_00_tag.0', 0.02, 0.4), 'her_00_tag.0', pre=0.02, kind='tag')
     s.sweeps += [('music', 0, 18, 350, 9000, 'lp')]
@@ -527,7 +527,7 @@ def queso(clean=False):
     stutters(16)
     f.build(3, lambda b: fans(s, b, kay, 1.0, 'kayso', 2, cheer=False))
     gap(3)
-    shout(s, 19, 'KAY-SO!', 1.0)
+    shout(s, 19, '¡QUESO!', 1.0)
     # drop 1: reggaeton
     dembow(s, f, 5, 8)
     latin(s, 5, 8)
@@ -567,7 +567,7 @@ def queso(clean=False):
     stutters(b2 + 12)
     f.build(27, lambda b: fans(s, b, kay, 1.0, 'kayso', 3, cheer=False))
     gap(27)
-    shout(s, 115, 'KAY-SO!', 1.0)
+    shout(s, 115, '¡QUESO!', 1.0)
     # drop 2: the fire on top of the reggaeton
     dembow(s, f, 29, 8, 1.0, backbeat=0.5)
     latin(s, 29, 8)
@@ -615,7 +615,7 @@ def queso(clean=False):
         cue(s, esc + bar * 4 + j, 'cheese', key=key, slot='roll')
     for bar, loud in enumerate((0.5, 1.0, 0.5, 1.0)):
         fans(s, esc + bar * 4 + 3, kay, loud, 'kayso', 4 + bar, cheer=bar == 3)
-        shout(s, esc + bar * 4 + 3, 'KAY-SO!', loud)
+        shout(s, esc + bar * 4 + 3, '¡QUESO!', loud)
     f.claps(esc + 8, out)
     timbales(s, 52)
     # outro: no kick; the pluck and the dembow snare; the last thing she says
@@ -627,7 +627,7 @@ def queso(clean=False):
     f.finish(bar=55, signoff=signoff)
     cue(s, end, 'hit')
     shout(s, end + 0.5, 'SAY CHEESE, EVERYBODY!' if clean else 'SAY CHEESE, MOTHERF*CKERS!', 1.0, signoff=True)
-    shout(s, end + 3.5, 'KAY-SO!', 1.0, final=True)
+    shout(s, end + 3.5, '¡QUESO!', 1.0, final=True)
     return s, dict(FIRE, levels=dict(FIRE['levels'], music=-20.0, tops=-25.0))
 
 
