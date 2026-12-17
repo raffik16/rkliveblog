@@ -14,6 +14,12 @@ units, and hides one true story in the middle. Lyrics: [LYRICS.md](LYRICS.md).
 Loudness: the acoustic two sit at -11 and -12 LUFS, the dance three at -9 to -10, every master at -1 dBTP or
 lower (decoded MP3s too). The voice sits 1.4 to 2.2 dB over the band in every song, so every fact is heard.
 
+## Videos
+
+- **Burrata (Pull Me Apart)** for TikTok: a 2:23 animated music video that teaches the eight steps as they're
+  sung, and a 24-second loop of its hook. Italo disco on screen, karaoke lyrics, a step counter, both
+  characters singing. How it's made: [video/README.md](video/README.md); how to post it: [video/POSTING.md](video/POSTING.md).
+
 ## What changed from the draft
 
 Your draft's processes, four of its five choruses and many of its best lines are all here. What's new is funnier,

@@ -48,6 +48,20 @@ class Takes:
         base = max(0, e['t0'] - pre)
         return [dict(w=w['w'], t=w['t0'] - base) for w in e['words']]
 
+    def aligned_words(self, id_):
+        """The line's words as forced alignment found them in its take: [(word, t0, t1)] in take seconds"""
+        e = self.ix[id_]
+        chars = singer.aligned_chars(os.path.join(self.dir, e['file'].replace('.mp3', '.align.json')), e['para'])
+        out, cur = [], []
+        for c, a, b in chars + [(' ', 0, 0)]:
+            if c.isspace():
+                if cur:
+                    out.append((''.join(x[0] for x in cur), cur[0][1], cur[-1][2]))
+                cur = []
+            else:
+                cur.append((c, a, b))
+        return out
+
     def shouts(self, k, who=('crew_a', 'crew_b', 'nonno', 'marco', 'baron')):
         """Every voice's take of gang shout k"""
         return [self.clip(f'gang.{w}.{k}', 0.02, 0.1) for w in who]

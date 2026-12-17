@@ -14,6 +14,7 @@ their notes the way a vocal producer would (fix). Mixing and mastering is Never 
 """
 import json
 import os
+import re
 import sys
 import time
 
@@ -66,8 +67,31 @@ def natural(y, air=1.5, presence=1.5, comp=3, hp=90):
 def say(s, beat, id_, gain=1.0, verb=0.15, dly=0.0, most=None, pan=0.0, chain=natural, bus='vox'):
     """A spoken line with its first sound on the beat, squeezed to `most` seconds if it runs longer"""
     y = s._memo(('say', id_, most), lambda: _said(id_, most))
-    s.vocal(beat, (chain(y), onset(y)), gain, pan, verb, dly, bus=bus, processed=True)
-    cue(s, beat, 'line', id=id_, text=T.ix[id_]['text'], dur=round(len(y) / SR - onset(y) - 0.1, 2))
+    lead = onset(y)
+    s.vocal(beat, (chain(y), lead), gain, pan, verb, dly, bus=bus, processed=True)
+    # every word's time in the song, for the captions: where forced alignment found it in the take, moved by
+    # where the clip was cut and placed (and squeezed, if it was)
+    e = T.ix[id_]
+    raw = T.clip(id_)
+    ratio = len(y) / len(raw)
+    start = float(s.time(beat)) - lead
+    cut0 = max(0.0, e['t0'] - 0.03)
+    aligned = T.aligned_words(id_)
+    shown = display_words(T, id_, len(aligned))
+    words = [dict(w=w, t=round(start + (a - cut0) * ratio, 3), e=round(start + (b - cut0) * ratio, 3))
+             for w, (_, a, b) in zip(shown, aligned)]
+    cue(s, beat, 'line', id=id_, who=e['voice'], text=' '.join(shown), dur=round(len(y) / SR - lead - 0.1, 2), words=words)
+
+
+def display_words(T_, id_, n):
+    """A said line's words as the lyric sheet spells them ("Puglia", not the voice's "Pool-ya")"""
+    base, k = id_.rsplit('.', 1)
+    line = T_.lines[base]
+    shown = line['lyric'][int(k)].split()
+    if len(shown) == n:
+        return shown
+    said = T_.ix[id_]['text'].split()
+    return said if len(said) == n else (shown + [''] * n)[:n]
 
 
 def _said(id_, most):
@@ -111,7 +135,36 @@ def sung_line(s, beat, id_, k, gain=1.0, verb=0.2, dly=0.0, strength=0.7, shift=
     if dbl:
         d = s._memo(('dbl', id_, k, shift), lambda: vox.double(y))
         s.vocal(beat, (d, lead), dbl, bus=bus, processed=True)
-    cue(s, beat, 'sung', id=id_, k=k, text=T.lines[id_]['lyric'][k], dur=round(melodies.length(id_, k) * s.beat, 2))
+    cue(s, beat, 'sung', id=id_, k=k, who=T.lines[id_]['voice'], text=T.lines[id_]['lyric'][k],
+        dur=round(melodies.length(id_, k) * s.beat, 2), **sung_timing(s, beat, id_, k))
+
+
+def sung_timing(s, beat, id_, k):
+    """A sung line's syllables and words in song seconds, from its melody (the singing follows it exactly)"""
+    t0 = float(s.time(beat))
+    notes = melodies.lines(id_)[k]
+    syl = []
+    for n in notes:
+        nn = n if isinstance(n[0], tuple) else (n,)
+        syl.append((t0 + nn[0][0] * s.beat, t0 + (nn[-1][0] + nn[-1][1]) * s.beat))
+    sing = T.lines[id_]['sing'][k].split()
+    counts = [len([p for p in re.split(r'[/\-]', w) if any(c.isalpha() for c in p)]) for w in sing]
+    shown = T.lines[id_]['lyric'][k].split()
+    if len(shown) != len(sing):                               # "P H" is sung as two words and shown as "pH"
+        merged, mc = [], []
+        for w, c in zip(sing, counts):
+            if merged and len(re.sub(r'\W', '', w)) == 1 and len(re.sub(r'\W', '', merged[-1])) <= 2:
+                merged[-1] += w
+                mc[-1] += c
+            else:
+                merged.append(w)
+                mc.append(c)
+        counts = mc if len(merged) == len(shown) else counts
+    words, i = [], 0
+    for w, c in zip(shown if len(counts) == len(shown) else sing, counts):
+        words.append(dict(w=w, t=round(syl[i][0], 3), e=round(syl[i + c - 1][1], 3)))
+        i += c
+    return dict(words=words, syl=[[round(a, 3), round(b, 3)] for a, b in syl])
 
 
 def gang(s, beat, k, loud=1.0, seed=0, n=18, verb=0.08):
@@ -163,8 +216,8 @@ def render(fn, out):
     r = int(2.5 * SR)
     y[:, -r:] *= np.linspace(1, 0, r) ** 2
     gb.write(path, y)
-    json.dump(dict(title=name, cues=sorted(s.cues, key=lambda c: c['t'])), open(os.path.join(out, name + '.cues.json'), 'w'),
-              indent=1, ensure_ascii=False)
+    json.dump(dict(title=name, bpm=round(60 / s.beat, 3), beat=s.beat, bpb=s.bpb, cues=sorted(s.cues, key=lambda c: c['t'])),
+              open(os.path.join(out, name + '.cues.json'), 'w'), indent=1, ensure_ascii=False)
     I, tp = studio.loudness(y)
     print(f'{name}: {y.shape[1] / SR:.1f} s, {I:.1f} LUFS, {tp:.1f} dBTP, rendered in {time.time() - t:.0f} s', flush=True)
 
@@ -753,6 +806,7 @@ def burrata():
             return studio.eq(y, ('hp', 200), ('peak', 1500, 1.0, 3.0)), onset(x)
         y, lead = s._memo('vocoder', make)
         s.vocal(B(bar, beat), (gb.widen(y, 12, 0.6), lead), 0.8 * g, 0.0, 0.2, 0.25, processed=True)
+        cue(s, B(bar, beat), 'vocoder', text='BURRATA', dur=round(len(y) / SR - lead, 2))
 
     duet = lambda y: vox.chain(y, 3.5, 2.5, 4, 1.3, 120)       # noqa: E731  the Italo vocal: bright, pressed, doubled
 
