@@ -8,12 +8,15 @@ Words split at spaces, syllables inside a word at "/" or "-" ("eigh/ty-six" is t
 (beat, beats, pitch): the beat it starts on (from the start of the line), how long it lasts, and a note
 name or MIDI number. A syllable can hold several notes (a melisma): give a tuple of notes for it.
 
-Where each syllable is in the take comes from ElevenLabs' character timestamps. Every syllable is split
+Where each word is in the take comes from ElevenLabs' forced alignment (aligned_chars); where each
+syllable's vowel is inside its word comes from the sound itself (syllable_times). Every syllable is split
 into its onset consonants, its vowel and its coda. On the melody, the vowel starts on the note (singers put
 the vowel on the beat), the onset comes just before it, the vowel is stretched (WSOLA) to fill the note and
-the coda closes it; rests are silent. Then PSOLA tunes every syllable to its note, gliding between notes
-that touch and adding a delayed vibrato to the long ones. Formants stay where they are, so it is still the
-same voice. It sounds like a robot singing, which is all a guide has to be: the Voice Changer re-sings it.
+the coda closes it; rests are silent. Then every vowel is rebuilt at its note (resynth: the voice's own
+spectral envelope played by a harmonic series at the new pitch), gliding between notes that touch and adding
+a delayed vibrato to the long ones. PSOLA (how='psola') is the other way: fine on clean voices, lost on
+gravelly ones. Formants stay where they are, so it is still the same voice. It sounds like a robot singing,
+which is all a guide has to be: the Voice Changer re-sings it.
 """
 import json
 import os

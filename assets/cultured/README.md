@@ -70,10 +70,10 @@ is the guide itself, on purpose.
 |---|---|
 | Every line, one take each, Turbo (13 requests) | 1,340 |
 | Voice Changer v2: 220 seconds of singing, every sung part once (choruses reuse it) | 2,199 |
-| Forced alignment of the takes | 125 |
+| Forced alignment of the takes (the gang's shouts added later, 15) | 140 |
 | A singing test, and a pilot sent with a broken guide (my mistake, re-done) | 187 |
 | Three voice designs (the API doesn't report their cost) | ? |
-| **Total** | **about 3,850**, roughly a tenth of the 38,000 |
+| **Total** | **about 3,870**, roughly a tenth of the 38,000 |
 
 ## Rebuild
 
@@ -81,6 +81,7 @@ is the guide itself, on purpose.
 cd src
 python3 -I burn.py ../vocals design          # designs (already done; saved voices are in vocals.json)
 python3 -I burn.py ../vocals takes           # every line (skips what exists)
+python3 -I burn.py ../vocals align           # forced alignment of every take (skips what exists)
 python3 -I cut.py ../vocals                  # index the takes
 python3 -I guides.py                         # the sung guides (vocals/guides; WAVs not kept in git)
 python3 -I burn.py ../vocals sing            # Voice Changer v2 (skips what exists)

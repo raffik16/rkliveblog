@@ -3,6 +3,7 @@
 usage: python3 -I burn.py <vocals dir> design          three designed voices, three previews each
        python3 -I burn.py <vocals dir> save NAME K     keep preview K of a design as a voice in the account
        python3 -I burn.py <vocals dir> takes [--dry]   every line of ../vocals.json, one request per voice and song
+       python3 -I burn.py <vocals dir> align           forced alignment of every take (word and letter times)
        python3 -I burn.py <vocals dir> sing [--dry]    the sung guides (guides/*.wav) through Voice Changer v2
 
 Credits are kept down the way Red Eye's later rounds did it: eleven_v4_turbo (half the credits of v4) for
@@ -93,8 +94,23 @@ def takes(vdir, dry):
         print(f'{name:14} HTTP {code}  cost {cost}', flush=True)
 
 
+def align(vdir):
+    """Forced alignment of every take that has none yet: where each word really is (ElevenLabs' own character
+    times can be a quarter of a second off). Billed like speech to text, about 0.3 credits a second."""
+    import re
+    for f in sorted(os.listdir(vdir)):
+        if not f.endswith('.timing.json'):
+            continue
+        base = os.path.join(vdir, f[:-len('.timing.json')])
+        if os.path.exists(base + '.align.json'):
+            continue
+        text = re.sub(r'\[[^\]]*\]\s*', '', json.load(open(base + '.timing.json'))['text'])
+        code, cost = api.align(base + '.mp3', text, base + '.align.json')
+        print(f'{os.path.basename(base):14} HTTP {code}  cost {cost}', flush=True)
+
+
 def sing(vdir, dry):
-    """Every guide in <vdir>/guides (made by songs.py guides) re-sung in its own voice"""
+    """Every guide in <vdir>/guides (made by guides.py) re-sung in its own voice"""
     d = load()
     gdir = os.path.join(vdir, 'guides')
     todo = sorted(f for f in os.listdir(gdir) if f.endswith('.wav'))
@@ -124,5 +140,7 @@ if __name__ == '__main__':
         save(vdir, sys.argv[3], sys.argv[4])
     elif cmd == 'takes':
         takes(vdir, '--dry' in sys.argv)
+    elif cmd == 'align':
+        align(vdir)
     elif cmd == 'sing':
         sing(vdir, '--dry' in sys.argv)

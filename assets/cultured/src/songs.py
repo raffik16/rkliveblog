@@ -167,11 +167,22 @@ def sung_timing(s, beat, id_, k):
     return dict(words=words, syl=[[round(a, 3), round(b, 3)] for a, b in syl])
 
 
+def heard(y, lead, drop_db=20.0):
+    """How long a clip is heard: from its first sound until it falls drop_db under its loudest moment (the
+    room's tail left out), in seconds"""
+    m = y.mean(0) if y.ndim > 1 else y
+    w = int(0.01 * SR)
+    k = len(m) // w
+    e = np.sqrt(np.mean(m[:k * w].reshape(k, w) ** 2, 1))
+    on = np.where(e > e.max() * 10 ** (-drop_db / 20))[0]
+    return round(max(0.1, (on[-1] + 1) * w / SR - lead), 2)
+
+
 def gang(s, beat, k, loud=1.0, seed=0, n=18, verb=0.08):
     """Every voice shouting gang line k (vocals.json 'gang'), spread into a crowd"""
     y, lead = s._memo(('gang', k, seed, n), lambda: h.crowd(T.shouts(k), n=n, seed=seed, men=0.15, far=0.5, room=0.35))
     s.vocal(beat, (y, lead), 1.2 * loud, 0.0, verb, 0.0, processed=True)
-    cue(s, beat, 'gang', text=T.d['gang'][0]['lyric'][k], dur=1.0)
+    cue(s, beat, 'gang', text=T.d['gang'][0]['lyric'][k], dur=heard(y, lead))
 
 
 def tag(s, beat):
