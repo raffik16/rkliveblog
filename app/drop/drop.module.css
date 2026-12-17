@@ -1,0 +1,1237 @@
+/* /drop: the Pocket Synth's body (app/synth/synth.module.css), rearranged for playing a song
+   rather than notes, on the Edition tokens (css/edition.css).
+
+   As on the synth, the page is exactly one window tall, the instrument is drawn to a fixed
+   design in one of four arrangements, and every size inside it is a multiple of --u, one
+   design pixel, set from the size of the space it has (.fit):
+
+     wide    everything on show                    (desktops, tablets on their side)
+     tall    everything on show, stacked           (tablets upright)
+     phone   screen, pads, one page of controls    (phones upright)
+     flat    the same, side by side                (phones on their side) */
+
+@property --body {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #c0306a;
+}
+
+@property --u {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 1px;
+}
+
+/* ------------------------------------------------------------------ the page */
+.stage {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-sizing: border-box;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 330px;
+  padding: calc(var(--ed-nav-h) + 8px) max(12px, env(safe-area-inset-right, 0px)) 12px
+    max(12px, env(safe-area-inset-left, 0px));
+  color: var(--ed-fg);
+  font-family: var(--ed-font-body);
+}
+
+@media (min-width: 720px) {
+  .stage {
+    gap: 12px;
+    padding-right: max(24px, env(safe-area-inset-right, 0px));
+    padding-bottom: 20px;
+    padding-left: max(24px, env(safe-area-inset-left, 0px));
+  }
+}
+
+.head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 16px;
+  min-height: 36px;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--ed-font-display);
+  font-size: clamp(22px, 2.5vw, 32px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.title em {
+  font-family: var(--ed-font-serif);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.hint {
+  display: none;
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  color: var(--ed-fg-3);
+  font-family: var(--ed-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (min-width: 1100px) {
+  .hint {
+    display: block;
+  }
+}
+
+.hint kbd {
+  padding: 1px 5px;
+  border: 1px solid var(--ed-line);
+  border-radius: 3px;
+  color: var(--ed-fg-2);
+  font: inherit;
+}
+
+/* Keys mean nothing on a touch screen */
+@media (hover: none) {
+  .desk,
+  .hotkey {
+    display: none;
+  }
+}
+
+.headSide {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.colours {
+  display: none;
+  gap: 8px;
+}
+
+.colour {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 2px solid var(--ed-ink);
+  border-radius: 50%;
+  background: var(--body);
+  box-shadow: 0 0 0 1px var(--ed-line-strong);
+  cursor: pointer;
+  transition:
+    transform 0.2s var(--ed-ease),
+    box-shadow 0.2s,
+    --body 0.6s var(--ed-ease);
+}
+
+.colour:hover {
+  transform: scale(1.15);
+}
+
+.colour[aria-pressed='true'],
+.cycle {
+  box-shadow: 0 0 0 2px var(--ed-fg);
+}
+
+@media (min-width: 520px) {
+  .colours {
+    display: flex;
+  }
+
+  .cycle {
+    display: none;
+  }
+}
+
+@media (max-height: 480px) and (orientation: landscape) {
+  .stage {
+    gap: 0;
+    padding-top: calc(var(--ed-nav-h) + 4px);
+    padding-bottom: 6px;
+  }
+
+  .head {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    min-height: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .headSide {
+    display: none;
+  }
+}
+
+.fit {
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  place-items: center;
+  container-type: size;
+}
+
+/* ------------------------------------------------------------------ colourways */
+/* The synth's six, each deep enough that white legends and lime lights read on it */
+.device[data-colour='violet'],
+.colour[data-colour='violet'] {
+  --body: color-mix(in oklab, var(--ed-violet) 86%, white);
+}
+
+.device[data-colour='cobalt'],
+.colour[data-colour='cobalt'] {
+  --body: color-mix(in oklab, var(--ed-cobalt) 82%, white);
+}
+
+.device[data-colour='raspberry'],
+.colour[data-colour='raspberry'] {
+  --body: color-mix(in oklab, var(--ed-raspberry) 94%, white);
+}
+
+.device[data-colour='ember'],
+.colour[data-colour='ember'] {
+  --body: var(--ed-ember);
+}
+
+.device[data-colour='forest'],
+.colour[data-colour='forest'] {
+  --body: color-mix(in oklab, var(--ed-forest) 86%, white);
+}
+
+.device[data-colour='ink'],
+.colour[data-colour='ink'] {
+  --body: #23262f;
+}
+
+/* ------------------------------------------------------------------ the body */
+.device {
+  --u: 1px;
+  --raised:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.03) 46%, transparent),
+    var(--body);
+  --print: rgba(255, 255, 255, 0.96);
+  --depth: max(2px, calc(3 * var(--u)));
+  --label: max(8px, calc(9 * var(--u)));
+  --legend: max(8.5px, calc(10 * var(--u)));
+
+  position: relative;
+  display: grid;
+  box-sizing: border-box;
+  border-radius: calc(30 * var(--u));
+  background:
+    radial-gradient(120% 70% at 15% 0%, rgba(255, 255, 255, 0.13), transparent 60%),
+    linear-gradient(180deg, transparent 40%, rgba(0, 0, 0, 0.26)), var(--body);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 calc(-1 * var(--depth)) 0 rgba(0, 0, 0, 0.28),
+    0 40px 80px -40px rgba(0, 0, 0, 0.9),
+    0 0 140px -50px var(--body);
+  transition: --body 0.6s var(--ed-ease);
+  animation: arrive 0.9s var(--ed-ease) both;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.975);
+  }
+}
+
+.well {
+  border-radius: calc(20 * var(--u));
+  background: rgba(0, 0, 0, 0.17);
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.4),
+    0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+/* ------------------------------------------------------------------ screen */
+.bezel {
+  position: relative;
+  grid-area: screen;
+  min-width: 0;
+  min-height: 0;
+  border-radius: calc(24 * var(--u));
+  background: #05060a;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 1px 0 rgba(255, 255, 255, 0.25),
+    0 -1px 0 rgba(0, 0, 0, 0.4);
+}
+
+.bezel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.09), transparent 38%);
+  pointer-events: none;
+}
+
+.screen {
+  --screen-display: var(--ed-font-display);
+
+  position: absolute;
+  top: calc(10 * var(--u));
+  left: calc(10 * var(--u));
+  width: calc(100% - 20 * var(--u));
+  height: calc(100% - 20 * var(--u));
+  border-radius: calc(12 * var(--u));
+  font-family: var(--ed-font-mono);
+}
+
+/* ------------------------------------------------------------------ knobs and dials */
+.knobs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-content: space-evenly;
+  justify-items: center;
+  min-width: 0;
+  min-height: 0;
+}
+
+.knobsLeft {
+  grid-area: knobsL;
+}
+
+/* Printed on the body over each set of dials, between two rules */
+.legend {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: calc(8 * var(--u));
+  width: 100%;
+  color: rgba(255, 255, 255, 0.78);
+  font-family: var(--ed-font-mono);
+  font-size: max(7.5px, calc(8 * var(--u)));
+  letter-spacing: 0.14em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.legend::before,
+.legend::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.knobsRight {
+  grid-area: knobsR;
+}
+
+.knob {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(3 * var(--u));
+  min-width: 0;
+}
+
+.knobLabel,
+.button,
+.tab,
+.stepNote,
+.padLabel,
+.padKey {
+  font-family: var(--ed-font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.knobLabel {
+  color: var(--print);
+  font-size: var(--label);
+  line-height: 1.25;
+}
+
+.dial {
+  position: relative;
+  width: calc(56 * var(--u));
+  height: calc(56 * var(--u));
+  border-radius: 50%;
+  cursor: ns-resize;
+  touch-action: none;
+}
+
+.dial:focus {
+  outline: none;
+}
+
+.dial svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ringTrack,
+.ringValue,
+.ringMid {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.ringTrack {
+  stroke: rgba(0, 0, 0, 0.32);
+}
+
+/* The middle of a knob that works both ways */
+.ringMid {
+  stroke: rgba(255, 255, 255, 0.55);
+  stroke-width: 2;
+}
+
+.ringValue {
+  stroke: #fff;
+  transition:
+    stroke-dashoffset 0.5s var(--ed-ease),
+    stroke-dasharray 0.5s var(--ed-ease),
+    stroke 0.2s;
+}
+
+.cap {
+  position: absolute;
+  inset: 18%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.22), transparent 55%), #14161d;
+  box-shadow:
+    0 calc(4 * var(--u)) calc(8 * var(--u)) rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.6);
+  transform: rotate(var(--turn));
+  transition: transform 0.5s var(--ed-ease);
+}
+
+.cap::after {
+  content: '';
+  position: absolute;
+  top: 10%;
+  left: 46.5%;
+  width: 7%;
+  height: 26%;
+  border-radius: 2px;
+  background: #fff;
+}
+
+.dial[data-dragging] .cap,
+.dial[data-dragging] .ringValue {
+  transition: none;
+}
+
+.dial[data-dragging] .ringValue,
+.dial:focus-visible .ringValue {
+  stroke: var(--ed-signal);
+  filter: drop-shadow(0 0 4px var(--ed-signal));
+}
+
+.dial[data-dragging] .cap::after,
+.dial:focus-visible .cap::after {
+  background: var(--ed-signal);
+  box-shadow: 0 0 6px var(--ed-signal);
+}
+
+@media (hover: hover) {
+  .dial:not(.gauge):hover .cap {
+    box-shadow:
+      0 calc(6 * var(--u)) calc(12 * var(--u)) rgba(0, 0, 0, 0.55),
+      inset 0 1px 0 rgba(255, 255, 255, 0.32),
+      inset 0 -2px 3px rgba(0, 0, 0, 0.6);
+  }
+}
+
+/* The BASS dials turn themselves, a frame at a time (Drop.tsx), so they never ease. Their
+   ring and pointer go lime while the bass voice is playing. */
+.gauge {
+  cursor: default;
+}
+
+.gauge .cap {
+  transform: rotate(-135deg);
+}
+
+.gauge .cap,
+.gauge .ringValue {
+  transition: stroke 0.3s;
+}
+
+.knobs[data-live] .gauge .ringValue {
+  stroke: var(--ed-signal);
+  transition-duration: 0s;
+}
+
+.knobs[data-live] .gauge .cap::after {
+  background: var(--ed-signal);
+}
+
+/* ------------------------------------------------------------------ buttons */
+.transport,
+.listen {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: calc(8 * var(--u));
+  min-width: 0;
+  min-height: 0;
+  padding: calc(10 * var(--u));
+}
+
+.transport {
+  grid-area: transport;
+}
+
+.listen {
+  grid-area: listen;
+}
+
+.button,
+.step,
+.tab,
+.pad {
+  min-width: 0;
+  min-height: 0;
+  margin: 0 0 var(--depth);
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+}
+
+.button,
+.step {
+  background: var(--raised);
+  box-shadow:
+    0 var(--depth) 0 rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  transition:
+    transform 0.08s,
+    box-shadow 0.08s,
+    color 0.2s,
+    filter 0.2s;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: calc(11 * var(--u));
+  color: var(--print);
+  font-size: var(--legend);
+  font-weight: 600;
+}
+
+@media (hover: hover) {
+  .button:hover:not(:disabled),
+  .step:hover {
+    filter: brightness(1.1);
+  }
+}
+
+.button:active:not(:disabled),
+.step:active {
+  transform: translateY(var(--depth));
+  box-shadow:
+    0 0 0 rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.button[aria-pressed] {
+  position: relative;
+  padding-top: calc(8 * var(--u));
+}
+
+.button[aria-pressed]::before {
+  content: '';
+  position: absolute;
+  top: 17%;
+  left: 50%;
+  width: calc(14 * var(--u));
+  height: max(3px, calc(3.5 * var(--u)));
+  margin-left: calc(-7 * var(--u));
+  border-radius: 2px;
+  background: rgba(0, 0, 0, 0.42);
+  transition:
+    background 0.25s,
+    box-shadow 0.25s;
+}
+
+.button[aria-pressed='true']::before {
+  background: var(--ed-signal);
+  box-shadow: 0 0 10px 1px var(--ed-signal);
+  transition-duration: 0s;
+}
+
+/* PLAY flashes on each beat (set by the lights loop in Drop.tsx) */
+.button[data-tone='play'][data-beat] {
+  filter: brightness(1.25);
+  transition-duration: 0s;
+}
+
+.button[data-tone='play'][data-beat]::before {
+  box-shadow: 0 0 14px 4px var(--ed-signal);
+}
+
+/* Waiting for the first press to start the song (engine.autoplay): PLAY's light breathes */
+.device[data-waiting] .button[data-tone='play']::before {
+  animation: invite 1.4s ease-in-out infinite;
+}
+
+@keyframes invite {
+  50% {
+    background: var(--ed-signal);
+    box-shadow: 0 0 12px 2px var(--ed-signal);
+  }
+}
+
+.button:focus-visible,
+.tab:focus-visible,
+.step:focus-visible,
+.pad:focus-visible,
+.colour:focus-visible {
+  outline: 2px solid var(--ed-signal);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------ tabs (phone layouts) */
+.tabs {
+  display: none;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(4 * var(--u));
+  min-width: 0;
+  min-height: 0;
+  padding: calc(4 * var(--u));
+  border-radius: calc(13 * var(--u));
+  background: rgba(0, 0, 0, 0.22);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.4);
+}
+
+.tab {
+  margin: 0;
+  border-radius: calc(9 * var(--u));
+  background: transparent;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: var(--legend);
+  font-weight: 600;
+  transition:
+    background 0.25s var(--ed-ease),
+    color 0.25s;
+}
+
+.tab[aria-pressed='true'] {
+  background: var(--raised);
+  box-shadow:
+    0 2px 0 rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  color: #fff;
+}
+
+/* ------------------------------------------------------------------ the song's blocks */
+.steps {
+  display: grid;
+  grid-area: steps;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  gap: calc(6 * var(--u));
+  min-width: 0;
+  min-height: 0;
+}
+
+/* A wider gap where a new section starts */
+.step[data-start] {
+  margin-left: calc(5 * var(--u));
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(4 * var(--u));
+  border-radius: calc(9 * var(--u));
+  color: var(--print);
+}
+
+.stepLed {
+  width: calc(14 * var(--u));
+  height: max(3px, calc(4 * var(--u)));
+  border-radius: 2px;
+  background: rgba(0, 0, 0, 0.42);
+  transition:
+    background 0.25s,
+    box-shadow 0.25s;
+  animation: sweep 0.5s calc(0.5s + var(--i) * 45ms) both;
+}
+
+@keyframes sweep {
+  40% {
+    background: var(--ed-signal);
+    box-shadow: 0 0 10px var(--ed-signal);
+  }
+}
+
+.stepNote {
+  font-size: max(7px, calc(8 * var(--u)));
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+/* The drops are the loud blocks, printed heavier */
+.step[data-energy] .stepNote {
+  font-weight: 700;
+}
+
+.step[data-now] {
+  filter: brightness(1.22);
+}
+
+.step[data-now] .stepLed {
+  background: var(--ed-signal);
+  box-shadow: 0 0 12px 2px var(--ed-signal);
+  transition-duration: 0s;
+}
+
+/* Waiting for the next bar line to jump here */
+.step[data-queued] .stepLed {
+  animation: queued 0.36s steps(2, jump-none) infinite;
+}
+
+@keyframes queued {
+  from {
+    background: rgba(0, 0, 0, 0.42);
+  }
+
+  to {
+    background: #fff;
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+  }
+}
+
+/* ------------------------------------------------------------------ the parts */
+.pads {
+  display: grid;
+  grid-area: pads;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  gap: calc(10 * var(--u));
+  min-width: 0;
+  min-height: 0;
+  padding: calc(12 * var(--u));
+  border-radius: calc(24 * var(--u));
+}
+
+/* The element is the touch target; the key drawn inside it is raised off the body */
+.pad {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(10 * var(--u));
+  margin: 0;
+  background: none;
+  color: var(--print);
+  animation: pop 0.5s calc(0.25s + var(--i) * 30ms) var(--ed-ease) both;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+
+.pad::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 var(--depth);
+  border-radius: calc(16 * var(--u));
+  background: var(--raised);
+  box-shadow:
+    0 var(--depth) 0 rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transition:
+    translate 0.07s,
+    box-shadow 0.07s,
+    filter 0.2s;
+}
+
+@media (hover: hover) {
+  .pad:hover::before {
+    filter: brightness(1.08);
+  }
+}
+
+.pad:active::before,
+.pad[data-muted]::before {
+  translate: 0 var(--depth);
+  box-shadow:
+    0 0 0 rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.pad[data-muted]::before {
+  filter: brightness(0.72) saturate(0.7);
+}
+
+.padLight,
+.padLabel,
+.padKey {
+  position: relative;
+  pointer-events: none;
+}
+
+.pad[data-muted] .padLight,
+.pad[data-muted] .padLabel,
+.pad[data-muted] .padKey {
+  translate: 0 var(--depth);
+}
+
+.padLight {
+  width: 44%;
+  height: max(4px, calc(6 * var(--u)));
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.42);
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.4);
+  transition:
+    background 0.3s,
+    box-shadow 0.3s;
+}
+
+.pad[data-lit]:not([data-muted]) .padLight {
+  background: var(--ed-signal);
+  box-shadow:
+    0 0 16px 3px var(--ed-signal),
+    0 0 2px #fff;
+  transition-duration: 0s;
+}
+
+.padLabel {
+  font-size: var(--legend);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.pad[data-muted] .padLabel {
+  color: rgba(255, 255, 255, 0.5);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+.padKey {
+  position: absolute;
+  top: calc(8 * var(--u));
+  left: calc(10 * var(--u));
+  color: rgba(255, 255, 255, 0.6);
+  font-size: var(--label);
+  line-height: 1;
+}
+
+/* ================================================================== the four arrangements */
+
+/* wide: dials either side of the screen, buttons under them, the blocks, the parts */
+@container (min-aspect-ratio: 5/4) and (min-height: 400px) {
+  .device {
+    --u: min(calc(100cqw / 1120), calc(100cqh / 592), 1.3px);
+    --layout: wide;
+
+    grid-template-columns: minmax(0, 1fr) calc(300 * var(--u)) minmax(0, 1fr);
+    grid-template-rows: calc(160 * var(--u)) calc(62 * var(--u)) calc(52 * var(--u)) calc(
+        202 * var(--u)
+      );
+    grid-template-areas:
+      'knobsL screen knobsR'
+      'transport screen listen'
+      'steps steps steps'
+      'pads pads pads';
+    gap: calc(20 * var(--u)) calc(26 * var(--u));
+    width: calc(1120 * var(--u));
+    height: calc(592 * var(--u));
+    padding: calc(28 * var(--u));
+    border-radius: calc(36 * var(--u));
+  }
+
+  .transport,
+  .listen {
+    padding: calc(8 * var(--u));
+  }
+}
+
+/* tall: the screen across the top, buttons, blocks, parts (which take any spare height), dials */
+@container (not (min-aspect-ratio: 5/4)) and (min-width: 620px) {
+  .device {
+    --u: min(calc(100cqw / 760), calc(100cqh / 800), 1.35px);
+    --layout: tall;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows:
+      calc(230 * var(--u)) calc(62 * var(--u)) calc(52 * var(--u)) minmax(0, 1fr)
+      calc(160 * var(--u));
+    grid-template-areas:
+      'screen screen'
+      'transport listen'
+      'steps steps'
+      'pads pads'
+      'knobsL knobsR';
+    gap: calc(18 * var(--u));
+    width: calc(760 * var(--u));
+    height: min(100cqh, calc(960 * var(--u)));
+    padding: calc(24 * var(--u));
+    border-radius: calc(36 * var(--u));
+  }
+
+  .transport,
+  .listen {
+    padding: calc(8 * var(--u));
+  }
+
+  .pads {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* phone: screen, the parts (which take any spare height), PLAY and the tabs, one page of
+   controls. Eight columns; the page is the last three rows. */
+@container (not (min-aspect-ratio: 5/4)) and (not (min-width: 620px)) {
+  .device {
+    --u: min(calc(100cqw / 370), calc(100cqh / 600), 1.6px);
+    --layout: phone;
+
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-template-rows:
+      calc(160 * var(--u)) minmax(0, 1fr) calc(38 * var(--u))
+      repeat(3, calc(46 * var(--u)));
+    gap: calc(8 * var(--u));
+    width: calc(370 * var(--u));
+    height: min(100cqh, calc(760 * var(--u)));
+    padding: calc(10 * var(--u));
+  }
+
+  .bezel {
+    grid-area: 1 / 1 / 2 / -1;
+  }
+
+  .pads {
+    grid-area: 2 / 1 / 3 / -1;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: calc(8 * var(--u));
+    padding: calc(10 * var(--u));
+  }
+
+  .pad {
+    gap: calc(7 * var(--u));
+  }
+
+  .device [data-b='play'] {
+    grid-area: 3 / 1 / 4 / 3;
+  }
+
+  .tabs {
+    display: grid;
+    grid-area: 3 / 3 / 4 / -1;
+  }
+
+  /* Song: LOOP and the four LISTEN keys, then the sixteen blocks in two rows of eight */
+  .device [data-b='loop'] {
+    grid-area: 4 / 1 / 5 / 3;
+  }
+
+  .device [data-b='prev'],
+  .device [data-b='next'] {
+    display: none;
+  }
+
+  .listen {
+    grid-area: 4 / 3 / 5 / -1;
+  }
+
+  .steps {
+    grid-area: 5 / 1 / 7 / -1;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-auto-rows: minmax(0, 1fr);
+    row-gap: calc(8 * var(--u));
+  }
+
+  .step[data-start] {
+    margin-left: 0;
+  }
+
+  /* Bass and Mix: eight dials each */
+  .knobs {
+    grid-area: 4 / 1 / 7 / -1;
+  }
+}
+
+/* flat: screen top left with PLAY, the tabs and LOOP in a square under it; the page of
+   controls top right with the parts under it */
+@container (min-aspect-ratio: 5/4) and (not (min-height: 400px)) {
+  .device {
+    --u: min(calc(100cqw / 840), calc(100cqh / 264), 1.5px);
+    --layout: flat;
+
+    grid-template-columns: repeat(3, calc(66 * var(--u))) repeat(8, minmax(0, 1fr));
+    grid-template-rows: calc(52 * var(--u)) calc(52 * var(--u)) minmax(0, 1fr) minmax(0, 1fr);
+    gap: calc(8 * var(--u));
+    width: calc(840 * var(--u));
+    height: min(100cqh, calc(320 * var(--u)));
+    padding: calc(10 * var(--u));
+    border-radius: calc(26 * var(--u));
+  }
+
+  .bezel {
+    grid-area: 1 / 1 / 3 / 4;
+    border-radius: calc(18 * var(--u));
+  }
+
+  .screen {
+    top: calc(7 * var(--u));
+    left: calc(7 * var(--u));
+    width: calc(100% - 14 * var(--u));
+    height: calc(100% - 14 * var(--u));
+    border-radius: calc(10 * var(--u));
+  }
+
+  .device [data-b='play'] {
+    grid-area: 3 / 1 / 5 / 2;
+  }
+
+  .tabs {
+    display: contents;
+  }
+
+  .tab {
+    margin-bottom: var(--depth);
+    border-radius: calc(11 * var(--u));
+    background: var(--raised);
+    box-shadow:
+      0 var(--depth) 0 rgba(0, 0, 0, 0.38),
+      inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    color: var(--print);
+  }
+
+  .tab[aria-pressed='true'] {
+    box-shadow:
+      0 var(--depth) 0 rgba(0, 0, 0, 0.38),
+      inset 0 0 0 max(1.5px, calc(2 * var(--u))) rgba(255, 255, 255, 0.8);
+    color: #fff;
+  }
+
+  .device [data-t='song'] {
+    grid-area: 3 / 2 / 4 / 3;
+  }
+
+  .device [data-t='bass'] {
+    grid-area: 3 / 3 / 4 / 4;
+  }
+
+  .device [data-t='mix'] {
+    grid-area: 4 / 2 / 5 / 3;
+  }
+
+  .device [data-b='loop'] {
+    grid-area: 4 / 3 / 5 / 4;
+  }
+
+  .pads {
+    grid-area: 3 / 4 / 5 / -1;
+    gap: calc(8 * var(--u));
+    padding: calc(8 * var(--u));
+    border-radius: calc(20 * var(--u));
+  }
+
+  .pad {
+    gap: calc(8 * var(--u));
+  }
+
+  /* Song: the section keys and LISTEN over the sixteen blocks in one row */
+  .device [data-b='prev'] {
+    grid-area: 1 / 4 / 2 / 6;
+  }
+
+  .device [data-b='next'] {
+    grid-area: 1 / 6 / 2 / 8;
+  }
+
+  .listen {
+    grid-area: 1 / 8 / 2 / 12;
+  }
+
+  .steps {
+    grid-area: 2 / 4 / 3 / -1;
+    gap: calc(4 * var(--u));
+  }
+
+  .step[data-start] {
+    margin-left: calc(3 * var(--u));
+  }
+
+  /* Bass and Mix: eight dials in one row */
+  .knobs {
+    grid-area: 1 / 4 / 3 / -1;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+
+  .dial {
+    width: calc(50 * var(--u));
+    height: calc(50 * var(--u));
+  }
+}
+
+/* The two phone arrangements share this: the transport well dissolves so each key can be
+   placed on the body's own grid, LISTEN loses its well, and only the chosen page is drawn */
+@container (not (min-aspect-ratio: 5/4)) and (not (min-width: 620px)) {
+  .transport {
+    display: contents;
+  }
+
+  .listen {
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .device:not([data-tab='song']) [data-page='song'],
+  .device:not([data-tab='bass']) [data-page='bass'],
+  .device:not([data-tab='mix']) [data-page='mix'] {
+    display: none;
+  }
+
+  .device [data-page] {
+    animation: page 0.3s var(--ed-ease) both;
+  }
+}
+
+@container (min-aspect-ratio: 5/4) and (not (min-height: 400px)) {
+  .transport {
+    display: contents;
+  }
+
+  .listen {
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .device:not([data-tab='song']) [data-page='song'],
+  .device:not([data-tab='bass']) [data-page='bass'],
+  .device:not([data-tab='mix']) [data-page='mix'] {
+    display: none;
+  }
+
+  .device [data-page] {
+    animation: page 0.3s var(--ed-ease) both;
+  }
+}
+
+/* On its side, LOOP sits with PLAY and the tabs, on every page */
+@container (min-aspect-ratio: 5/4) and (not (min-height: 400px)) {
+  .device:not([data-tab='song']) [data-b='loop'] {
+    display: flex;
+  }
+
+  .device [data-b='loop'] {
+    animation: none;
+  }
+}
+
+@keyframes page {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+
+/* Browsers from before 2023 cannot size things against a container. They get the instrument
+   at a fixed size in one column, on a page that scrolls. */
+@supports not (container-type: size) {
+  .stage {
+    height: auto;
+  }
+
+  .fit {
+    display: block;
+  }
+
+  .device {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: min(100%, 440px);
+    margin-inline: auto;
+    padding: 12px;
+  }
+
+  .bezel {
+    order: -2;
+    height: 180px;
+  }
+
+  .pads {
+    order: -1;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: 80px;
+  }
+
+  .transport,
+  .listen {
+    grid-auto-rows: 44px;
+  }
+
+  .steps {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-auto-rows: 42px;
+  }
+
+  .step[data-start] {
+    margin-left: 0;
+  }
+
+  .knobs {
+    row-gap: 12px;
+    padding-block: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .device,
+  .device [data-page],
+  .pad,
+  .stepLed {
+    animation: none;
+  }
+
+  .step[data-queued] .stepLed {
+    animation: none;
+    background: #fff;
+  }
+
+  .device[data-waiting] .button[data-tone='play']::before {
+    animation: none;
+    background: var(--ed-signal);
+  }
+
+  .cap,
+  .ringValue {
+    transition: none;
+  }
+}

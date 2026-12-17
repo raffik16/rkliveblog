@@ -1,0 +1,40 @@
+{
+ "id": "p1.v1",
+ "voice": "nonno",
+ "seconds": 12.435,
+ "lines": [
+  {
+   "k": 0,
+   "start": 0.0,
+   "lead": 0.18,
+   "seconds": 2.9587,
+   "cents": 0.3,
+   "cents90": 66.7
+  },
+  {
+   "k": 1,
+   "start": 3.1087,
+   "lead": 0.18,
+   "seconds": 2.9587,
+   "cents": 0.4,
+   "cents90": 9.6
+  },
+  {
+   "k": 2,
+   "start": 6.2174,
+   "lead": 0.18,
+   "seconds": 2.9587,
+   "cents": 0.3,
+   "cents90": 5.0
+  },
+  {
+   "k": 3,
+   "start": 9.3261,
+   "lead": 0.18,
+   "seconds": 2.9587,
+   "cents": 0.3,
+   "cents90": 5.1
+  }
+ ],
+ "offset": 0
+}

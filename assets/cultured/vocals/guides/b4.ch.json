@@ -1,0 +1,40 @@
+{
+ "id": "b4.ch",
+ "voice": "her",
+ "seconds": 18.0,
+ "lines": [
+  {
+   "k": 0,
+   "start": 0.0,
+   "lead": 0.18,
+   "seconds": 4.35,
+   "cents": 0.5,
+   "cents90": 2.9
+  },
+  {
+   "k": 1,
+   "start": 4.5,
+   "lead": 0.18,
+   "seconds": 4.35,
+   "cents": 0.9,
+   "cents90": 7.7
+  },
+  {
+   "k": 2,
+   "start": 9.0,
+   "lead": 0.18,
+   "seconds": 4.35,
+   "cents": 1.1,
+   "cents90": 10.0
+  },
+  {
+   "k": 3,
+   "start": 13.5,
+   "lead": 0.18,
+   "seconds": 4.35,
+   "cents": 0.6,
+   "cents90": 6.4
+  }
+ ],
+ "offset": 0
+}

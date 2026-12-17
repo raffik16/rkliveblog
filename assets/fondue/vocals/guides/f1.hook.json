@@ -1,0 +1,63 @@
+{
+ "id": "f1.hook",
+ "voice": "her",
+ "seconds": 18.806,
+ "lines": [
+  {
+   "k": 0,
+   "start": 0.0,
+   "lead": 0.18,
+   "seconds": 2.1867,
+   "cents": 0.7,
+   "cents90": 15.8
+  },
+  {
+   "k": 1,
+   "start": 2.3367,
+   "lead": 0.18,
+   "seconds": 2.1867,
+   "cents": 0.6,
+   "cents90": 10.2
+  },
+  {
+   "k": 2,
+   "start": 4.6735,
+   "lead": 0.18,
+   "seconds": 2.799,
+   "cents": 0.5,
+   "cents90": 131.2
+  },
+  {
+   "k": 3,
+   "start": 7.6224,
+   "lead": 0.18,
+   "seconds": 2.799,
+   "cents": 0.9,
+   "cents90": 149.2
+  },
+  {
+   "k": 4,
+   "start": 10.5714,
+   "lead": 0.18,
+   "seconds": 2.1867,
+   "cents": 0.4,
+   "cents90": 5.3
+  },
+  {
+   "k": 5,
+   "start": 12.9082,
+   "lead": 0.18,
+   "seconds": 2.799,
+   "cents": 0.6,
+   "cents90": 6.8
+  },
+  {
+   "k": 6,
+   "start": 15.8571,
+   "lead": 0.18,
+   "seconds": 2.799,
+   "cents": 1.2,
+   "cents90": 8.4
+  }
+ ]
+}

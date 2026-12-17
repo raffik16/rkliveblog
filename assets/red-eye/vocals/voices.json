@@ -1,0 +1,20 @@
+{
+ "crew_a": {
+  "voice_id": "YJDcHRxECpzDeBML3S0l",
+  "name": "Red Eye crew A (LA)",
+  "from_preview": 0,
+  "generated_voice_id": "YJDcHRxECpzDeBML3S0l"
+ },
+ "crew_b": {
+  "voice_id": "ovs4ZBmFJbTZcEeRvRHn",
+  "name": "Red Eye crew B (NY)",
+  "from_preview": 0,
+  "generated_voice_id": "ovs4ZBmFJbTZcEeRvRHn"
+ },
+ "captain": {
+  "voice_id": "y7hOUkSyAdC4Gsz5Qkj5",
+  "name": "Red Eye captain",
+  "from_preview": 0,
+  "generated_voice_id": "y7hOUkSyAdC4Gsz5Qkj5"
+ }
+}

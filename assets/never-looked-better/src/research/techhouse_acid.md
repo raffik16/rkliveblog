@@ -1,0 +1,32 @@
+# Research: tech house (126, A minor) and acid techno (130, G minor) (condensed notes)
+## Tech house
+- 124-128 (126 sweet). swing 50-58% on 16th hats/perc only; kick+clap straight.
+- kick x...x...x...x... (opt. ghost kick on step 11 quiet); clap ....x.......x... (ghost snare 7 or 15 @ 30-40%); c.hat 16ths 60-100% accent 3/7/11/15, every 4th 20-30% quieter; o.hat ..............x. every 2/4 bars, all offbeats in drops; ride ..x...x...x...x. panned opposite hat; shaker 16ths very low; perc vel 40-100%. snare fill end of every 2nd bar common; change every 8 bars, fill every 16-32.
+- kick body 41-55 Hz (A1 55); pitch env 150-250 Hz falling in 30-100 ms; amp decay 200-500 ms; click 2-5 kHz.
+- clap: BP 1 kHz (0.8-1.5k), three 10 ms bursts + 20 ms burst + ~100 ms tail; snare body ~160 Hz 250-350 ms; second clap 5-15 ms late; HP <150; 10-15% room verb 20 ms pre-delay.
+- hats: 6 squares 205-800 Hz -> 7.1 kHz BP; closed ~50 ms; open 90-600 ms; HP 300-500 in mix; Haas 5-15 ms.
+- bass: sub sine 5/300/60%/100 ms LP 120 mono + mid saw/square 24 dB LP 400-600 res 20-30%, env decay 200-400 ms sustain 20-30%, HP 100-150; distort only 200-2k (tube 30-50% or parallel sat 30-40% wet). pluck: 0 / 150 ms / 0%.
+- bass patterns: offbeat ..x...x...x...x. ; rolling .xxx.xxx.xxx.xxx ; 16ths low vel w/ sidechain. velocity->cutoff.
+- sidechain 4:1-8:1, attack 0.01-0.5 ms, release 80-150 ms, 3-8 dB, low band.
+- vocal: HP 80-150; -2..-4 @ 250-400; +1..+3 @ 3-5k; +1..+2 shelf >10k; 2 comps 3:1-4:1 10-30/50-100 ms 4-8 dB total; de-ess 5-8k 3-6 dB; plate 1.5-2.5 s 20-40 ms pre, return 200-10k; 1/4 delay 20-30% fb + dotted-1/8 throws. chops often -2/-3 st.
+- arrangement club 16-32/8-16/32/16/8-16/32/16-32; radio 96 bars: 8 intro, 16 groove, 8 build, 16 drop, 16 breakdown, 8 build, 16 drop, 8 outro. builds: risers, snare rolls, filter sweeps, open hat decay over 4-8 bars, widen into drop.
+- levels premaster: kick -8, bass -10..-12, drums -12..-16, music -14..-18, vocal -10..-14 dB; master peaks ~-6.
+- territories: bass 200-500, vocal 1-3k, perc 5-10k; HP non kick/bass 80-120; mono <100 (kick+bass mono <200).
+- sidechain pads 2-4 dB, leads 1-3, returns 2-4. drum room 0.5-1.2 s, returns HP 200-300. drum bus 2:1-4:1 10-30 ms 2-4 dB + 10:1 parallel low + saturation.
+- master: chart avg -8.3; Focus -7.0 (-0.28 TP), Dreamin -7.7, Move -9.1; guides -8..-6, -1 dBTP.
+- fixes: bass fighting kick; too many layers; static loops (change every 8); flat velocities; sibilance + solo vocal sections ~2 dB louder than drops after limiting.
+## Acid techno
+- 130-145 (138 typical); peak-time 132-140; swing 50-54%.
+- kick x...x...x...x... dry centred; ghost kick ...x.......x.... (before beats 2, 4); clap ....x.......x... sparse + quiet ghosts; c.hat ..x...x...x...x. <=70% + 16th layer; o.hat offbeat; ride 8ths (every 2nd shorter, quieter), HP 1k, sidechained; shaker offbeats; toms 16ths LP quiet. one marker per 32 bars; fill every 8 = nervous.
+- kick: 150-250 -> 40-55 Hz in 30-100 ms, decay 200-500 ms, click, saturation; G1 49 Hz. top kick cut <50, -3 dB @ 500.
+- rumble: kick -> 100% wet reverb, input HP 100-150, 1.5-3 s, 0 pre-delay, no mod; then LP 24 dB ~180-250; sidechain 4:1 fastest attack ~150 ms release; mono <120. (MusicRadar: distorted reverb LP ~97 Hz, notch 135.)
+- 303: saw or square; 18 dB/oct diode ladder, no key tracking, max cutoff no env ~2.5k; amp: long decay, gate ~58% of a 16th, attack 3 ms after 4 ms delay, release ~16 ms. filter env decay 200 ms-2 s (accent forces 200 ms). accent: louder + cutoff up via ~147 ms smoothing; consecutive accents climb. slide: 60 ms glide, no retrigger, gate held. Res >= 2/3 for squelch.
+- pattern: centred on root, 3-4 scale notes; octave jumps on slides; 1-2 flourishes; accents just before kicks; 12-step pattern over 4/4 is classic.
+- example: G1 G1 G2 . G1 Bb1 . G1 C2 G1 F2 . G1 G1 D2 G2 ; acc ..A....A..A....A ; slide .S.......S....S.
+- after: overdrive (TS style) or clean+dist blend; low cut ~85 + low shelf, emphasis 500-1k, tube sat; dotted-1/8 delay HP; reverb HP 400.
+- automation: cutoff sweeps over long passages; creep over 16-32 bars and snap back (e.g. 400 -> 2k over 64 bars).
+- leave 50-60 Hz to kick, mono <100, HP synths/perc 200-300. few elements; one stab max with slow filter.
+- arrangement radio (derived) 96 bars: 16 intro, 16 filtered 303, 16 groove, 16 reduction, 8 build, 16 peak, 8 outro. reduction < 32 bars; add one element every 8-16 bars; outro: kick + 1 perc, kill sub last 8, choke sends.
+- drum bus: drive 17%, boom 45% @ 55 Hz. clap ~10% verb+delay. mono <120.
+- master techno -8..-6; peak-time -5.5..-8, LRA 2-5, crest 6-8.5.
+- fixes: peaking from bar 1 (hold back elements); static 303 (ride cutoff/env/decay/res); over-busy acid; muddy rumble (no sub in verb, no mod, mono lows); undjable intro/outro.

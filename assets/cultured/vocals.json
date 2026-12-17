@@ -1,0 +1,1157 @@
+{
+  "ep": "Cultured",
+  "artist": "Queso Shower",
+  "note": "Five cheeses, five genres, every step of the real process in US units. Every line ElevenLabs voices, in order. Sung lines carry their syllables (split at / and -): they are voiced plainly, moved onto the melody in code (singer.py), then re-sung in the same voice by Voice Changer v2 in singing mode. Spoken lines are used as they come.",
+  "model_note": "eleven_v4_turbo for every line (half the credits of v4); Voice Changer v2 (singing) only for the sung lines, once each: repeated choruses reuse the same performance.",
+  "voices": {
+    "her": {
+      "voice_id": "P5ZLj1i7V9rAqWyeTKpj",
+      "who": "Her: the act's singer, the same voice as Bite Size and Red Eye. Chanson, the duet, the deadpan."
+    },
+    "crew_a": {
+      "voice_id": "YJDcHRxECpzDeBML3S0l",
+      "who": "Crew A from Red Eye: raspy, loud. The gang."
+    },
+    "crew_b": {
+      "voice_id": "ovs4ZBmFJbTZcEeRvRHn",
+      "who": "Crew B from Red Eye: bright, sharp. The gang."
+    },
+    "nonno": {
+      "voice_id": "Y1oE2cmQTqOOmbh6aoUz",
+      "who": "Nonno: a warm old cheesemaker from Emilia (designed for this EP)",
+      "preview": 2
+    },
+    "marco": {
+      "voice_id": "ygwlkc4xb1zDS4eyZLY2",
+      "who": "Marco: a young charmer from Puglia, the Italo disco duet partner (designed)",
+      "preview": 0
+    },
+    "baron": {
+      "voice_id": "bjvsBkrEecVdY5G3zfH7",
+      "who": "The Baron: a deep, smooth funk frontman (designed)",
+      "preview": 1
+    }
+  },
+  "designs": {
+    "nonno": {
+      "description": "Perfect audio quality. A warm, kind Italian grandfather in his seventies from Emilia, a cheesemaker all his life, telling a story to his grandchildren with a thick Italian accent. Rich, gentle, slightly gravelly low voice, unhurried, smiling, full of pride.",
+      "text": "Sit, sit! Nonno tells you how we make the king of cheese. Evening milk sleeps in the tray tonight, cream floats up in the cold moonlight. Twelve months minimum, thirty-six if you dare. Tap it with the hammer, and listen to it sing!"
+    },
+    "marco": {
+      "description": "Perfect audio quality. A charming young Italian man in his twenties from Puglia, a playful flirt, singing and talking in English with a strong Italian accent. Bright, warm, smiling tenor voice, theatrical and full of fun.",
+      "text": "Burrata! From Andria, in Pool-ya. Ninety-five degrees, culture in the pot, rennet makes it set, now we watch the clock. Stretch it, stretch it, one eighty-five. Hot water brings the curd alive. Made with love!"
+    },
+    "baron": {
+      "description": "Perfect audio quality. A smooth, soulful American funk frontman in his forties, deep, rich and gritty, preaching to a packed club, playful and full of swagger, with big charisma and a laugh in his voice.",
+      "text": "Ladies and gentlemen! From Burgundy, France, the stinkiest cheese in the building! Barely any rennet, let the acid do the work. Sixteen hours sitting, no shortcuts, don't you shirk. Somebody open a window!"
+    }
+  },
+  "pronunciation": [
+    [
+      "Époisses",
+      "Ay-pwahss"
+    ],
+    [
+      "Lacaune",
+      "La-cone"
+    ],
+    [
+      "Puglia",
+      "Pool-ya"
+    ],
+    [
+      "stracciatella",
+      "stra-cha-tella"
+    ],
+    [
+      "Marc (the brandy)",
+      "Mar"
+    ],
+    [
+      "pH",
+      "P H"
+    ],
+    [
+      "FDA",
+      "F D A"
+    ]
+  ],
+  "songs": [
+    {
+      "n": 1,
+      "title": "Parmigiano (Nonno's Waltz)",
+      "cheese": "Parmigiano Reggiano",
+      "place": "Emilia-Romagna, Italy",
+      "style": "Slow Italian folk waltz in 3/4: accordion (musette), mandolin tremolo, oom-pah-pah, tambourine; Nonno sings, the whole village sings the chorus",
+      "bpm": 138,
+      "key": "C major, the last chorus up to D",
+      "meter": "3/4",
+      "lines": [
+        {
+          "id": "p1.intro",
+          "voice": "nonno",
+          "model": "eleven_v4_turbo",
+          "part": "spoken",
+          "lines": [
+            "[warmly] Sit, sit! Nonno tells you how we make the king of cheese."
+          ],
+          "text": "[warmly] Sit, sit! Nonno tells you how we make the king of cheese.",
+          "lyric": [
+            "Sit, sit! Nonno tells you how we make the king of cheese."
+          ],
+          "use": "Intro, over the accordion"
+        },
+        {
+          "id": "p1.v1",
+          "voice": "nonno",
+          "model": "eleven_v4_turbo",
+          "part": "sung",
+          "sing": [
+            "Eve/ning milk sleeps in the tray to/night,",
+            "cream floats up in the cold moon/light,",
+            "skim it off when the roos/ter calls,",
+            "mor/ning milk joins in the cop/per walls."
+          ],
+          "text": "Evening milk sleeps in the tray tonight, / cream floats up in the cold moonlight, / skim it off when the rooster calls, / morning milk joins in the copper walls.",
+          "lyric": [
+            "Evening milk sleeps in the tray tonight,",
+            "cream floats up in the cold moonlight,",
+            "skim it off when the rooster calls,",
+            "morning milk joins in the copper walls."
+          ],
+          "use": "Verse 1, sung"
+        },
+        {
+          "id": "p1.ch",
+          "voice": "nonno",
+          "model": "eleven_v4_turbo",
+          "part": "sung",
+          "sing": [
+            "Tap, tap, tap it with the ham/mer,",
+            "lis/ten to it sing,",
+            "a hun/dred for/ty-five gal/lons",
+            "for a sin/gle king!",
+            "Twelve months mi/ni/mum,",
+            "thir/ty-six if you dare,",
+            "tap it with the ham/mer,",
+            "hear the an/swer in there!"
+          ],
+          "text": "Tap, tap, tap it with the hammer, / listen to it sing, / a hundred forty-five gallons / for a single king! / Twelve months minimum, / thirty-six if you dare, / tap it with the hammer, / hear the answer in there!",
+          "lyric": [
+            "Tap, tap, tap it with the hammer,",
+            "listen to it sing,",
+            "a hundred forty-five gallons",
+            "for a single king!",
+            "Twelve months minimum,",
+            "thirty-six if you dare,",
+            "tap it with the hammer,",
+            "hear the answer in there!"
+          ],
+          "use": "Chorus, Nonno"
+        },
+        {
+          "id": "p1.chv",
+          "voice": "her",
+          "model": "eleven_v4_turbo",
+          "part": "sung",
+          "sing": [
+            "Tap, tap, tap it with the ham/mer,",
+            "lis/ten to it sing,",
+            "a hun/dred for/ty-five gal/lons",
+            "for a sin/gle king!",
+            "Twelve months mi/ni/mum,",
+            "thir/ty-six if you dare,",
+            "tap it with the ham/mer,",
+            "hear the an/swer in there!"
+          ],
+          "text": "Tap, tap, tap it with the hammer, / listen to it sing, / a hundred forty-five gallons / for a single king! / Twelve months minimum, / thirty-six if you dare, / tap it with the hammer, / hear the answer in there!",
+          "lyric": [
+            "Tap, tap, tap it with the hammer,",
+            "listen to it sing,",
+            "a hundred forty-five gallons",
+            "for a single king!",
+            "Twelve months minimum,",
+            "thirty-six if you dare,",
+            "tap it with the hammer,",
+            "hear the answer in there!"
+          ],
+          "use": "Chorus, the village (re-sung in two voices, spread into a crowd)"
+        },
+        {
+          "id": "p1.v2",
+          "voice": "nonno",
+          "model": "eleven_v4_turbo",
+          "part": "sung",
+          "sing": [
+            "Yes/ter/day's whey wakes the batch to/day,",
+            "ren/net goes in, ten mi/nutes, o/kay,",
+            "cut it down small as a grain of rice,",
+            "a hun/dred thir/ty-one de/grees, so nice,",
+            "rest for an hour on the bot/tom, and then",
+            "lift it in li/nen like a ba/by, my friend,",
+            "two hun/dred twen/ty pounds, cut it in two,",
+            "twins! Ge/mel/li! One for me, one for you!"
+          ],
+          "text": "Yesterday's whey wakes the batch today, / rennet goes in, ten minutes, okay, / cut it down small as a grain of rice, / a hundred thirty-one degrees, so nice, / rest for an hour on the bottom, and then / lift it in linen like a baby, my friend, / two hundred twenty pounds, cut it in two, / twins! Gemelli! One for me, one for you!",
+          "lyric": [
+            "Yesterday's whey wakes the batch today,",
+            "rennet goes in, ten minutes, okay,",
+            "cut it down small as a grain of rice,",
+            "a hundred thirty-one degrees, so nice,",
+            "rest for an hour on the bottom, and then",
+            "lift it in linen like a baby, my friend,",
+            "two hundred twenty pounds, cut it in two,",
+            "twins! Gemelli! One for me, one for you!"
+          ],
+          "use": "Verse 2, sung"
+        },
+        {
+          "id": "p1.v3",
+          "voice": "nonno",
+          "model": "eleven_v4_turbo",
+          "part": "sung",
+          "sing": [
+            "In/to the mold, a band stamps the name,",
+            "dots all a/round, so the world knows his fame,",
+            "three weeks swim/ming in a sal/ty sea,",
+            "then up on the shelf with the fa/mi/ly.",
+            "Twelve months la/ter comes the ham/mer man,",
+            "tap, tap, tap, as on/ly he can,",
+            "if it rings true, he burns in the brand,",
+            "if it sounds hol/low..."
+          ],
+          "text": "Into the mold, a band stamps the name, / dots all around, so the world knows his fame, / three weeks swimming in a salty sea, / then up on the shelf with the family. / Twelve months later comes the hammer man, / tap, tap, tap, as only he can, / if it rings true, he burns in the brand, / if it sounds hollow...",
+          "lyric": [
+            "Into the mold, a band stamps the name,",
+            "dots all around, so the world knows his fame,",
+            "three weeks swimming in a salty sea,",
+            "then up on the shelf with the family.",
+            "Twelve months later comes the hammer man,",
+            "tap, tap, tap, as only he can,",
+            "if it rings true, he burns in the brand,",
+            "if it sounds hollow..."
+          ],
+          "use": "Verse 3, sung"
+        },
+        {
+          "id": "p1.v3s",
+          "voice": "nonno",
+          "model": "eleven_v4_turbo",
+          "part": "spoken",
+          "lines": [
+            "[whispers] ...they scratch off the name.",
+            "[sighs] We don't talk about it."
+          ],
+          "text": "[whispers] ...they scratch off the name. / [sighs] We don't talk about it.",
+          "lyric": [
+            "...they scratch off the name.",
+            "We don't talk about it."
+          ],
+          "use": "Verse 3, the music stops"
+        },
+        {
+          "id": "p1.br",
+          "voice": "nonno",
+          "model": "eleven_v4_turbo",
+          "part": "spoken",
+          "lines": [
+            "[proudly] Eighty-eight pounds. Like gold. In Emilia, the bank keeps your cheese for a loan. Is true!",
+            "[warmly] And the rind? Don't you throw it away. Put it in the soup!"
+          ],
+          "text": "[proudly] Eighty-eight pounds. Like gold. In Emilia, the bank keeps your cheese for a loan. Is true! / [warmly] And the rind? Don't you throw it away. Put it in the soup!",
+          "lyric": [
+            "Eighty-eight pounds. Like gold. In Emilia, the bank keeps your cheese for a loan. Is true!",
+            "And the rind? Don't you throw it away. Put it in the soup!"
+          ],
+          "use": "Bridge, over the quiet waltz"
+        },
+        {
+          "id": "p1.out",
+          "voice": "nonno",
+          "model": "eleven_v4_turbo",
+          "part": "spoken",
+          "lines": [
+            "[laughs] Salute!"
+          ],
+          "text": "[laughs] Salute!",
+          "lyric": [
+            "Salute!"
+          ],
+          "use": "The last bar"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "title": "Roquefort (Down Into the Stone)",
+      "cheese": "Roquefort",
+      "place": "Roquefort-sur-Soulzon, France",
+      "style": "Dark French chanson: upright bass, brushed drums, piano, a muted trumpet, cave drips and a cave reverb; she half-speaks the verses and sings the chorus",
+      "bpm": 84,
+      "key": "D minor",
+      "meter": "4/4, swung",
+      "lines": [
+        {
+          "id": "r2.legend",
+          "voice": "her",
+          "model": "eleven_v4_turbo",
+          "part": "spoken",
+          "lines": [
+            "[softly, smoky] Once upon a time, in the south of France, a shepherd sat in a cave with his lunch. Bread. Sheep's cheese.",
+            "Then he saw a girl.",
+            "He left his lunch... and he ran."
+          ],
+          "text": "[softly, smoky] Once upon a time, in the south of France, a shepherd sat in a cave with his lunch. Bread. Sheep's cheese. / Then he saw a girl. / He left his lunch... and he ran.",
+          "lyric": [
+            "Once upon a time, in the south of France, a shepherd sat in a cave with his lunch. Bread. Sheep's cheese.",
+            "Then he saw a girl.",
+            "He left his lunch... and he ran."
+          ],
+          "use": "Intro: the legend, spoken"
+        },
+        {
+          "id": "r2.v1",
+          "voice": "her",
+          "model": "eleven_v4_turbo",
+          "part": "spoken in time",
+          "lines": [
+            "[smoky] Raw milk from the La-cone ewe,",
+            "warm, not hot, eighty-six will do,",
+            "rennet in, and a ghost of blue,",
+            "mold that grows on rye bread. True."
+          ],
+          "text": "[smoky] Raw milk from the La-cone ewe, / warm, not hot, eighty-six will do, / rennet in, and a ghost of blue, / mold that grows on rye bread. True.",
+          "lyric": [
+            "Raw milk from the Lacaune ewe,",
+            "warm, not hot, eighty-six will do,",
+            "rennet in, and a ghost of blue,",
+            "mold that grows on rye bread. True."
+          ],
+          "use": "Verse 1, spoken in time"
+        },
+        {
+          "id": "r2.ch",
+          "voice": "her",
+          "model": "eleven_v4_turbo",
+          "part": "sung",
+          "sing": [
+            "Down, down, in/to the stone,",
+            "where the moun/tain breathes a/lone,",
+            "for/ty-eight de/grees and wet,",
+            "nine/ty days, I'm not done yet."
+          ],
+          "text": "Down, down, into the stone, / where the mountain breathes alone, / forty-eight degrees and wet, / ninety days, I'm not done yet.",
+          "lyric": [
+            "Down, down, into the stone,",
+            "where the mountain breathes alone,",
+            "forty-eight degrees and wet,",
+            "ninety days, I'm not done yet."
+          ],
+          "use": "Chorus, sung"
+        },
+        {
+          "id": "r2.v2",
+          "voice": "her",
+          "model": "eleven_v4_turbo",
+          "part": "spoken in time",
+          "lines": [
+            "[smoky] Cut the curd and let it weep,",
+            "ladle soft and ladle deep,",
+            "never press it, keep it light,",
+            "leave some room for blue to bite."
+          ],
+          "text": "[smoky] Cut the curd and let it weep, / ladle soft and ladle deep, / never press it, keep it light, / leave some room for blue to bite.",
+          "lyric": [
+            "Cut the curd and let it weep,",
+            "ladle soft and ladle deep,",
+            "never press it, keep it light,",
+            "leave some room for blue to bite."
+          ],
+          "use": "Verse 2, spoken in time"
+        },
+        {
+          "id": "r2.v3",
+          "voice": "her",
+          "model": "eleven_v4_turbo",
+          "part": "spoken in time",
+          "lines": [
+            "[smoky] Salt it dry, by hand, a six-pound wheel,",
+            "then the needles, cold as steel,",
+            "every hole a door for air,",
+            "every vein begins right there."
+          ],
+          "text": "[smoky] Salt it dry, by hand, a six-pound wheel, / then the needles, cold as steel, / every hole a door for air, / every vein begins right there.",
+          "lyric": [
+            "Salt it dry, by hand, a six-pound wheel,",
+            "then the needles, cold as steel,",
+            "every hole a door for air,",
+            "every vein begins right there."
+          ],
+          "use": "Verse 3, spoken in time"
+        },
+        {
+          "id": "r2.br",
+          "voice": "her",
+          "model": "eleven_v4_turbo",
+          "part": "sung",
+          "sing": [
+            "Wrap me up in sil/ver foil,",
+            "slow the bloom be/fore I spoil,",
+            "cracks in the rock let the cold wind through,",
+            "the moun/tain does what no ma/chine can do."
+          ],
+          "text": "Wrap me up in silver foil, / slow the bloom before I spoil, / cracks in the rock let the cold wind through, / the mountain does what no machine can do.",
+          "lyric": [
+            "Wrap me up in silver foil,",
+            "slow the bloom before I spoil,",
+            "cracks in the rock let the cold wind through,",
+            "the mountain does what no machine can do."
+          ],
+          "use": "Bridge, sung"
+        },
+        {
+          "id": "r2.hist",
+          "voice": "her",
+          "model": "eleven_v4_turbo",
+          "part": "spoken",
+          "lines": [
+            "[low] Fourteen eleven. A king of France gives this village the caves. Only here.",
+            "Nineteen twenty-five. The first cheese in France with its own appellation."
+          ],
+          "text": "[low] Fourteen eleven. A king of France gives this village the caves. Only here. / Nineteen twenty-five. The first cheese in France with its own appellation.",
+          "lyric": [
+            "Fourteen eleven. A king of France gives this village the caves. Only here.",
+            "Nineteen twenty-five. The first cheese in France with its own appellation."
+          ],
+          "use": "History, spoken"
+        },
+        {
+          "id": "r2.end",
+          "voice": "her",
+          "model": "eleven_v4_turbo",
+          "part": "spoken",
+          "lines": [
+            "And the shepherd? He never got the girl.",
+            "[laughs softly] But we got Roquefort."
+          ],
+          "text": "And the shepherd? He never got the girl. / [laughs softly] But we got Roquefort.",
+          "lyric": [
+            "And the shepherd? He never got the girl.",
+            "But we got Roquefort."
+          ],
+          "use": "The punchline, before the last chorus"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "title": "Époisses (Wash It)",
+      "cheese": "Époisses",
+      "place": "Burgundy, France",
+      "style": "Slow-burn funk: wah guitar, slap bass, horn stabs, a tight funk kit; the Baron raps the steps, she sings the falsetto hook with him an octave under",
+      "bpm": 96,
+      "key": "E minor (dorian vamp)",
+      "meter": "4/4",
+      "lines": [
+        {
+          "id": "e3.intro",
+          "voice": "baron",
+          "model": "eleven_v4_turbo",
+          "part": "spoken",
+          "lines": [
+            "[hyped] Ladies and gentlemen! From Burgundy, France... the stinkiest cheese in the building...",
+            "[shouts] Ay-pwahss!"
+          ],
+          "text": "[hyped] Ladies and gentlemen! From Burgundy, France... the stinkiest cheese in the building... / [shouts] Ay-pwahss!",
+          "lyric": [
+            "Ladies and gentlemen! From Burgundy, France... the stinkiest cheese in the building...",
+            "Époisses!"
+          ],
+          "use": "Intro"
+        },
+        {
+          "id": "e3.v1",
+          "voice": "baron",
+          "model": "eleven_v4_turbo",
+          "part": "rapped",
+          "lines": [
+            "[funky, rhythmic] Barely any rennet, let the acid do the work,",
+            "sixteen hours sitting, no shortcuts, don't you shirk,",
+            "eighty-six degrees, keep it low, keep it slow,",
+            "curd so soft it trembles when you go."
+          ],
+          "text": "[funky, rhythmic] Barely any rennet, let the acid do the work, / sixteen hours sitting, no shortcuts, don't you shirk, / eighty-six degrees, keep it low, keep it slow, / curd so soft it trembles when you go.",
+          "lyric": [
+            "Barely any rennet, let the acid do the work,",
+            "sixteen hours sitting, no shortcuts, don't you shirk,",
+            "eighty-six degrees, keep it low, keep it slow,",
+            "curd so soft it trembles when you go."
+          ],
+          "use": "Verse 1, rapped"
+        },
+        {
+          "id": "e3.hook",
+          "voice": "her",
+          "model": "eleven_v4_turbo",
+          "part": "sung",
+          "sing": [
+            "Wash it, wash it, three times a week,",
+            "brine and bran/dy, that's the tech/nique,",
+            "four in/ches wide and it fills the room,",
+            "get down with the funk of the o/range bloom!"
+          ],
+          "text": "Wash it, wash it, three times a week, / brine and brandy, that's the technique, / four inches wide and it fills the room, / get down with the funk of the orange bloom!",
+          "lyric": [
+            "Wash it, wash it, three times a week,",
+            "brine and brandy, that's the technique,",
+            "four inches wide and it fills the room,",
+            "get down with the funk of the orange bloom!"
+          ],
+          "use": "Hook, her high (the falsetto part)"
+        },
+        {
+          "id": "e3.hookb",
+          "voice": "baron",
+          "model": "eleven_v4_turbo",
+          "part": "sung",
+          "sing": [
+            "Wash it, wash it, three times a week,",
+            "brine and bran/dy, that's the tech/nique,",
+            "four in/ches wide and it fills the room,",
+            "get down with the funk of the o/range bloom!"
+          ],
+          "text": "Wash it, wash it, three times a week, / brine and brandy, that's the technique, / four inches wide and it fills the room, / get down with the funk of the orange bloom!",
+          "lyric": [
+            "Wash it, wash it, three times a week,",
+            "brine and brandy, that's the technique,",
+            "four inches wide and it fills the room,",
+            "get down with the funk of the orange bloom!"
+          ],
+          "use": "Hook, the Baron an octave under her"
+        },
+        {
+          "id": "e3.v2",
+          "voice": "baron",
+          "model": "eleven_v4_turbo",
+          "part": "rapped",
+          "lines": [
+            "[funky, rhythmic] Ladle it in gentle, do not break it, do not rush,",
+            "two days draining on its own, no press, no push,",
+            "salt it, dry it, nine ounces in your hand,",
+            "half a gallon of milk is what the wheel demands."
+          ],
+          "text": "[funky, rhythmic] Ladle it in gentle, do not break it, do not rush, / two days draining on its own, no press, no push, / salt it, dry it, nine ounces in your hand, / half a gallon of milk is what the wheel demands.",
+          "lyric": [
+            "Ladle it in gentle, do not break it, do not rush,",
+            "two days draining on its own, no press, no push,",
+            "salt it, dry it, nine ounces in your hand,",
+            "half a gallon of milk is what the wheel demands."
+          ],
+          "use": "Verse 2, rapped"
+        },
+        {
+          "id": "e3.v3",
+          "voice": "baron",
+          "model": "eleven_v4_turbo",
+          "part": "rapped",
+          "lines": [
+            "[funky, rhythmic] First wash is brine, the next one gets a splash,",
+            "every round more Mar, till the rind turns brash,",
+            "nobody dyed it, the bacteria came,",
+            "four weeks minimum to earn the name."
+          ],
+          "text": "[funky, rhythmic] First wash is brine, the next one gets a splash, / every round more Mar, till the rind turns brash, / nobody dyed it, the bacteria came, / four weeks minimum to earn the name.",
+          "lyric": [
+            "First wash is brine, the next one gets a splash,",
+            "every round more Marc, till the rind turns brash,",
+            "nobody dyed it, the bacteria came,",
+            "four weeks minimum to earn the name."
+          ],
+          "use": "Verse 3, rapped"
+        },
+        {
+          "id": "e3.break",
+          "voice": "baron",
+          "model": "eleven_v4_turbo",
+          "part": "spoken",
+          "lines": [
+            "[smooth] A famous French food writer called it the king of all cheeses.",
+            "After the war, it almost disappeared. A farm family brought it back in nineteen fifty-six.",
+            "They say it's banned on the Paris metro.",
+            "That's a rumor.",
+            "[whispers] But it should be.",
+            "When it's ripe? You eat it with a spoon."
+          ],
+          "text": "[smooth] A famous French food writer called it the king of all cheeses. / After the war, it almost disappeared. A farm family brought it back in nineteen fifty-six. / They say it's banned on the Paris metro. / That's a rumor. / [whispers] But it should be. / When it's ripe? You eat it with a spoon.",
+          "lyric": [
+            "A famous French food writer called it the king of all cheeses.",
+            "After the war, it almost disappeared. A farm family brought it back in nineteen fifty-six.",
+            "They say it's banned on the Paris metro.",
+            "That's a rumor.",
+            "But it should be.",
+            "When it's ripe? You eat it with a spoon."
+          ],
+          "use": "The breakdown, spoken"
+        },
+        {
+          "id": "e3.adlib",
+          "voice": "baron",
+          "model": "eleven_v4_turbo",
+          "part": "ad-lib",
+          "lines": [
+            "[shouts] Ow!",
+            "Smell that!",
+            "Somebody open a window!"
+          ],
+          "text": "[shouts] Ow! / Smell that! / Somebody open a window!",
+          "lyric": [
+            "Ow!",
+            "Smell that!",
+            "Somebody open a window!"
+          ],
+          "use": "Ad-libs and the last line"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "title": "Burrata (Pull Me Apart)",
+      "cheese": "Burrata",
+      "place": "Andria, Puglia, Italy",
+      "style": "Upbeat Italo disco at 120: octave bass, Linn-style drums and handclaps, bright poly synths, an arpeggio, Simmons toms, a vocoder; a playful duet, Marco and her",
+      "bpm": 120,
+      "key": "A minor",
+      "meter": "4/4",
+      "lines": [
+        {
+          "id": "b4.intro",
+          "voice": "marco",
+          "model": "eleven_v4_turbo",
+          "part": "spoken",
+          "lines": [
+            "[proudly] Burrata. From Andria, in Pool-ya."
+          ],
+          "text": "[proudly] Burrata. From Andria, in Pool-ya.",
+          "lyric": [
+            "Burrata. From Andria, in Puglia."
+          ],
+          "use": "Intro"
+        },
+        {
+          "id": "b4.introh",
+          "voice": "her",
+          "model": "eleven_v4_turbo",
+          "part": "spoken",
+          "lines": [
+            "[teasing] Made from leftovers."
+          ],
+          "text": "[teasing] Made from leftovers.",
+          "lyric": [
+            "Made from leftovers."
+          ],
+          "use": "Intro, her answer"
+        },
+        {
+          "id": "b4.intro2",
+          "voice": "marco",
+          "model": "eleven_v4_turbo",
+          "part": "spoken",
+          "lines": [
+            "[gasps] Made with love!"
+          ],
+          "text": "[gasps] Made with love!",
+          "lyric": [
+            "Made with love!"
+          ],
+          "use": "Intro, his answer"
+        },
+        {
+          "id": "b4.v1",
+          "voice": "marco",
+          "model": "eleven_v4_turbo",
+          "part": "sung",
+          "sing": [
+            "Nine/ty-five de/grees, cul/ture in the pot,",
+            "ren/net makes it set, now we watch the clock,",
+            "one gal/lon in, one pound of curd,",
+            "P H five point two is the ma/gic word."
+          ],
+          "text": "Ninety-five degrees, culture in the pot, / rennet makes it set, now we watch the clock, / one gallon in, one pound of curd, / P H five point two is the magic word.",
+          "lyric": [
+            "Ninety-five degrees, culture in the pot,",
+            "rennet makes it set, now we watch the clock,",
+            "one gallon in, one pound of curd,",
+            "pH five point two is the magic word."
+          ],
+          "use": "Verse 1, Marco sings"
+        },
+        {
+          "id": "b4.five",
+          "voice": "her",
+          "model": "eleven_v4_turbo",
+          "part": "ad-lib",
+          "lines": [
+            "[playful] Five point two!"
+          ],
+          "text": "[playful] Five point two!",
+          "lyric": [
+            "Five point two!"
+          ],
+          "use": "Her answer after verse 1"
+        },
+        {
+          "id": "b4.pre",
+          "voice": "her",
+          "model": "eleven_v4_turbo",
+          "part": "sung",
+          "sing": [
+            "Too ear/ly, it tears,",
+            "too late, it breaks,",
+            "hit the win/dow,",
+            "that's all it takes!"
+          ],
+          "text": "Too early, it tears, / too late, it breaks, / hit the window, / that's all it takes!",
+          "lyric": [
+            "Too early, it tears,",
+            "too late, it breaks,",
+            "hit the window,",
+            "that's all it takes!"
+          ],
+          "use": "Pre-chorus, she sings"
+        },
+        {
+          "id": "b4.ch",
+          "voice": "her",
+          "model": "eleven_v4_turbo",
+          "part": "sung",
+          "sing": [
+            "Stretch it, stretch it, one eigh/ty-five,",
+            "hot wa/ter brings the curd a/live,",
+            "glos/sy sheet, pull it wide,",
+            "lit/tle rags and cream in/side!"
+          ],
+          "text": "Stretch it, stretch it, one eighty-five, / hot water brings the curd alive, / glossy sheet, pull it wide, / little rags and cream inside!",
+          "lyric": [
+            "Stretch it, stretch it, one eighty-five,",
+            "hot water brings the curd alive,",
+            "glossy sheet, pull it wide,",
+            "little rags and cream inside!"
+          ],
+          "use": "Chorus, her"
+        },
+        {
+          "id": "b4.chm",
+          "voice": "marco",
+          "model": "eleven_v4_turbo",
+          "part": "sung",
+          "sing": [
+            "Stretch it, stretch it, one eigh/ty-five,",
+            "hot wa/ter brings the curd a/live,",
+            "glos/sy sheet, pull it wide,",
+            "lit/tle rags and cream in/side!"
+          ],
+          "text": "Stretch it, stretch it, one eighty-five, / hot water brings the curd alive, / glossy sheet, pull it wide, / little rags and cream inside!",
+          "lyric": [
+            "Stretch it, stretch it, one eighty-five,",
+            "hot water brings the curd alive,",
+            "glossy sheet, pull it wide,",
+            "little rags and cream inside!"
+          ],
+          "use": "Chorus, Marco an octave under her"
+        },
+        {
+          "id": "b4.v2",
+          "voice": "her",
+          "model": "eleven_v4_turbo",
+          "part": "sung",
+          "sing": [
+            "Tear the ex/tra strands by hand,",
+            "soak them in cream, that's the plan,",
+            "stra-cha-tel/la, spoon it deep,",
+            "pinch the top so it will keep."
+          ],
+          "text": "Tear the extra strands by hand, / soak them in cream, that's the plan, / stra-cha-tella, spoon it deep, / pinch the top so it will keep.",
+          "lyric": [
+            "Tear the extra strands by hand,",
+            "soak them in cream, that's the plan,",
+            "stracciatella, spoon it deep,",
+            "pinch the top so it will keep."
+          ],
+          "use": "Verse 2, she sings"
+        },
+        {
+          "id": "b4.rags",
+          "voice": "marco",
+          "model": "eleven_v4_turbo",
+          "part": "ad-lib",
+          "lines": [
+            "[excited] Stra-cha-tella means little rags!"
+          ],
+          "text": "[excited] Stra-cha-tella means little rags!",
+          "lyric": [
+            "Stracciatella means little rags!"
+          ],
+          "use": "His answer after verse 2"
+        },
+        {
+          "id": "b4.brm",
+          "voice": "marco",
+          "model": "eleven_v4_turbo",
+          "part": "spoken",
+          "lines": [
+            "[smooth] Cold water bath. No cave, no shelf.",
+            "We wrap it in asphodel leaves.",
+            "And when they turn brown?",
+            "[shouts] Mangia!",
+            "Ciao!"
+          ],
+          "text": "[smooth] Cold water bath. No cave, no shelf. / We wrap it in asphodel leaves. / And when they turn brown? / [shouts] Mangia! / Ciao!",
+          "lyric": [
+            "Cold water bath. No cave, no shelf.",
+            "We wrap it in asphodel leaves.",
+            "And when they turn brown?",
+            "Mangia!",
+            "Ciao!"
+          ],
+          "use": "Bridge and outro, Marco"
+        },
+        {
+          "id": "b4.brh",
+          "voice": "her",
+          "model": "eleven_v4_turbo",
+          "part": "spoken",
+          "lines": [
+            "[smooth] No twelve-month wait. Just treat yourself.",
+            "While they're green, it's fresh.",
+            "[laughs] Too late, amore.",
+            "Six ounces. Eat it tonight!",
+            "Burrata."
+          ],
+          "text": "[smooth] No twelve-month wait. Just treat yourself. / While they're green, it's fresh. / [laughs] Too late, amore. / Six ounces. Eat it tonight! / Burrata.",
+          "lyric": [
+            "No twelve-month wait. Just treat yourself.",
+            "While they're green, it's fresh.",
+            "Too late, amore.",
+            "Six ounces. Eat it tonight!",
+            "Burrata."
+          ],
+          "use": "Bridge and outro, her (the last word goes through the vocoder)"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "title": "Mimolette (Let the Mites In)",
+      "cheese": "Mimolette",
+      "place": "Lille, France",
+      "style": "Bouncy new wave at 152: jittery staccato guitar, combo organ, a picked bass, tight drums; her deadpan, tuned flat like a robot, and gang shouts on the chorus",
+      "bpm": 152,
+      "key": "A major",
+      "meter": "4/4",
+      "lines": [
+        {
+          "id": "m5.intro",
+          "voice": "her",
+          "model": "eleven_v4_turbo",
+          "part": "spoken",
+          "lines": [
+            "[deadpan] This is Mimolette.",
+            "It looks like a cantaloupe.",
+            "It is not a cantaloupe."
+          ],
+          "text": "[deadpan] This is Mimolette. / It looks like a cantaloupe. / It is not a cantaloupe.",
+          "lyric": [
+            "This is Mimolette.",
+            "It looks like a cantaloupe.",
+            "It is not a cantaloupe."
+          ],
+          "use": "Intro"
+        },
+        {
+          "id": "m5.v1",
+          "voice": "her",
+          "model": "eleven_v4_turbo",
+          "part": "sung",
+          "sing": [
+            "An/nat/to in the milk, turn it sun/set bright,",
+            "press it, ne/ver cook it, roll it up tight,",
+            "eight-inch ball, and it's o/range,",
+            "no/thing rhymes with o/range."
+          ],
+          "text": "Annatto in the milk, turn it sunset bright, / press it, never cook it, roll it up tight, / eight-inch ball, and it's orange, / nothing rhymes with orange.",
+          "lyric": [
+            "Annatto in the milk, turn it sunset bright,",
+            "press it, never cook it, roll it up tight,",
+            "eight-inch ball, and it's orange,",
+            "nothing rhymes with orange."
+          ],
+          "use": "Verse 1, deadpan, tuned flat"
+        },
+        {
+          "id": "m5.ch",
+          "voice": "her",
+          "model": "eleven_v4_turbo",
+          "part": "sung",
+          "sing": [
+            "Let the mites in.",
+            "Ti/ny lit/tle tun/nels in an o/range skin.",
+            "Let it breathe.",
+            "Twen/ty-four months, if you be/lieve."
+          ],
+          "text": "Let the mites in. / Tiny little tunnels in an orange skin. / Let it breathe. / Twenty-four months, if you believe.",
+          "lyric": [
+            "Let the mites in.",
+            "Tiny little tunnels in an orange skin.",
+            "Let it breathe.",
+            "Twenty-four months, if you believe."
+          ],
+          "use": "Chorus, her answers to the gang"
+        },
+        {
+          "id": "m5.v2",
+          "voice": "her",
+          "model": "eleven_v4_turbo",
+          "part": "sung",
+          "sing": [
+            "In/to the brine, then down the stairs,",
+            "mid-fif/ties, damp, and no/bo/dy cares,",
+            "they dig the holes so the air gets through,",
+            "the crust goes gray like a cra/ter moon."
+          ],
+          "text": "Into the brine, then down the stairs, / mid-fifties, damp, and nobody cares, / they dig the holes so the air gets through, / the crust goes gray like a crater moon.",
+          "lyric": [
+            "Into the brine, then down the stairs,",
+            "mid-fifties, damp, and nobody cares,",
+            "they dig the holes so the air gets through,",
+            "the crust goes gray like a crater moon."
+          ],
+          "use": "Verse 2, deadpan, tuned flat"
+        },
+        {
+          "id": "m5.v2s",
+          "voice": "her",
+          "model": "eleven_v4_turbo",
+          "part": "spoken",
+          "lines": [
+            "[deadpan] Bugs on the rind. Yes. On purpose."
+          ],
+          "text": "[deadpan] Bugs on the rind. Yes. On purpose.",
+          "lyric": [
+            "Bugs on the rind. Yes. On purpose."
+          ],
+          "use": "Verse 2, the aside"
+        },
+        {
+          "id": "m5.br",
+          "voice": "her",
+          "model": "eleven_v4_turbo",
+          "part": "spoken",
+          "lines": [
+            "[deadpan] The sixteen hundreds. The king of France wants his own Edam.",
+            "So they made it orange. First with carrot juice.",
+            "Charles de Gaulle loved it.",
+            "Twenty thirteen. The F D A. More than six mites per square inch?",
+            "A ton of cheese, stuck at the border.",
+            "Twenty fourteen. They let it back in."
+          ],
+          "text": "[deadpan] The sixteen hundreds. The king of France wants his own Edam. / So they made it orange. First with carrot juice. / Charles de Gaulle loved it. / Twenty thirteen. The F D A. More than six mites per square inch? / A ton of cheese, stuck at the border. / Twenty fourteen. They let it back in.",
+          "lyric": [
+            "The sixteen hundreds. The king of France wants his own Edam.",
+            "So they made it orange. First with carrot juice.",
+            "Charles de Gaulle loved it.",
+            "Twenty thirteen. The FDA. More than six mites per square inch?",
+            "A ton of cheese, stuck at the border.",
+            "Twenty fourteen. They let it back in."
+          ],
+          "use": "Bridge: the facts, deadpan"
+        },
+        {
+          "id": "m5.v3",
+          "voice": "her",
+          "model": "eleven_v4_turbo",
+          "part": "sung",
+          "sing": [
+            "Brush it down, give the ball a spin,",
+            "keep them work/ing, don't let them win,",
+            "three months young, it's soft and mild,",
+            "two years old, it's ca/ra/mel and wild."
+          ],
+          "text": "Brush it down, give the ball a spin, / keep them working, don't let them win, / three months young, it's soft and mild, / two years old, it's caramel and wild.",
+          "lyric": [
+            "Brush it down, give the ball a spin,",
+            "keep them working, don't let them win,",
+            "three months young, it's soft and mild,",
+            "two years old, it's caramel and wild."
+          ],
+          "use": "Verse 3, deadpan, tuned flat"
+        },
+        {
+          "id": "m5.out",
+          "voice": "her",
+          "model": "eleven_v4_turbo",
+          "part": "spoken",
+          "lines": [
+            "[deadpan] Thank you. Goodnight."
+          ],
+          "text": "[deadpan] Thank you. Goodnight.",
+          "lyric": [
+            "Thank you. Goodnight."
+          ],
+          "use": "The last bar"
+        }
+      ]
+    }
+  ],
+  "gang": [
+    {
+      "id": "gang.crew_a",
+      "voice": "crew_a",
+      "model": "eleven_v4_turbo",
+      "part": "shouts",
+      "lines": [
+        "[shouting] LET THE MITES IN!",
+        "MAKE IT ORANGE!",
+        "MERCI!",
+        "NO!",
+        "SALUTE!",
+        "TWINS!",
+        "EW!",
+        "WASH IT!",
+        "MANGIA!"
+      ],
+      "text": "LET THE MITES IN! / MAKE IT ORANGE! / MERCI! / NO! / SALUTE! / TWINS! / EW! / WASH IT! / MANGIA!",
+      "lyric": [
+        "LET THE MITES IN!",
+        "MAKE IT ORANGE!",
+        "MERCI!",
+        "NO!",
+        "SALUTE!",
+        "TWINS!",
+        "EW!",
+        "WASH IT!",
+        "MANGIA!"
+      ],
+      "use": "Gang shouts and the village: every voice shouts every line once"
+    },
+    {
+      "id": "gang.crew_b",
+      "voice": "crew_b",
+      "model": "eleven_v4_turbo",
+      "part": "shouts",
+      "lines": [
+        "[shouting] LET THE MITES IN!",
+        "MAKE IT ORANGE!",
+        "MERCI!",
+        "NO!",
+        "SALUTE!",
+        "TWINS!",
+        "EW!",
+        "WASH IT!",
+        "MANGIA!"
+      ],
+      "text": "LET THE MITES IN! / MAKE IT ORANGE! / MERCI! / NO! / SALUTE! / TWINS! / EW! / WASH IT! / MANGIA!",
+      "lyric": [
+        "LET THE MITES IN!",
+        "MAKE IT ORANGE!",
+        "MERCI!",
+        "NO!",
+        "SALUTE!",
+        "TWINS!",
+        "EW!",
+        "WASH IT!",
+        "MANGIA!"
+      ],
+      "use": "Gang shouts and the village: every voice shouts every line once"
+    },
+    {
+      "id": "gang.nonno",
+      "voice": "nonno",
+      "model": "eleven_v4_turbo",
+      "part": "shouts",
+      "lines": [
+        "[shouting] LET THE MITES IN!",
+        "MAKE IT ORANGE!",
+        "MERCI!",
+        "NO!",
+        "SALUTE!",
+        "TWINS!",
+        "EW!",
+        "WASH IT!",
+        "MANGIA!"
+      ],
+      "text": "LET THE MITES IN! / MAKE IT ORANGE! / MERCI! / NO! / SALUTE! / TWINS! / EW! / WASH IT! / MANGIA!",
+      "lyric": [
+        "LET THE MITES IN!",
+        "MAKE IT ORANGE!",
+        "MERCI!",
+        "NO!",
+        "SALUTE!",
+        "TWINS!",
+        "EW!",
+        "WASH IT!",
+        "MANGIA!"
+      ],
+      "use": "Gang shouts and the village: every voice shouts every line once"
+    },
+    {
+      "id": "gang.marco",
+      "voice": "marco",
+      "model": "eleven_v4_turbo",
+      "part": "shouts",
+      "lines": [
+        "[shouting] LET THE MITES IN!",
+        "MAKE IT ORANGE!",
+        "MERCI!",
+        "NO!",
+        "SALUTE!",
+        "TWINS!",
+        "EW!",
+        "WASH IT!",
+        "MANGIA!"
+      ],
+      "text": "LET THE MITES IN! / MAKE IT ORANGE! / MERCI! / NO! / SALUTE! / TWINS! / EW! / WASH IT! / MANGIA!",
+      "lyric": [
+        "LET THE MITES IN!",
+        "MAKE IT ORANGE!",
+        "MERCI!",
+        "NO!",
+        "SALUTE!",
+        "TWINS!",
+        "EW!",
+        "WASH IT!",
+        "MANGIA!"
+      ],
+      "use": "Gang shouts and the village: every voice shouts every line once"
+    },
+    {
+      "id": "gang.baron",
+      "voice": "baron",
+      "model": "eleven_v4_turbo",
+      "part": "shouts",
+      "lines": [
+        "[shouting] LET THE MITES IN!",
+        "MAKE IT ORANGE!",
+        "MERCI!",
+        "NO!",
+        "SALUTE!",
+        "TWINS!",
+        "EW!",
+        "WASH IT!",
+        "MANGIA!"
+      ],
+      "text": "LET THE MITES IN! / MAKE IT ORANGE! / MERCI! / NO! / SALUTE! / TWINS! / EW! / WASH IT! / MANGIA!",
+      "lyric": [
+        "LET THE MITES IN!",
+        "MAKE IT ORANGE!",
+        "MERCI!",
+        "NO!",
+        "SALUTE!",
+        "TWINS!",
+        "EW!",
+        "WASH IT!",
+        "MANGIA!"
+      ],
+      "use": "Gang shouts and the village: every voice shouts every line once"
+    }
+  ]
+}

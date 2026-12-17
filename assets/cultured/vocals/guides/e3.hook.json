@@ -1,0 +1,40 @@
+{
+ "id": "e3.hook",
+ "voice": "her",
+ "seconds": 12.0,
+ "lines": [
+  {
+   "k": 0,
+   "start": 0.0,
+   "lead": 0.18,
+   "seconds": 2.85,
+   "cents": 0.5,
+   "cents90": 6.7
+  },
+  {
+   "k": 1,
+   "start": 3.0,
+   "lead": 0.18,
+   "seconds": 2.85,
+   "cents": 0.7,
+   "cents90": 3.2
+  },
+  {
+   "k": 2,
+   "start": 6.0,
+   "lead": 0.18,
+   "seconds": 2.85,
+   "cents": 0.5,
+   "cents90": 12.9
+  },
+  {
+   "k": 3,
+   "start": 9.0,
+   "lead": 0.18,
+   "seconds": 2.85,
+   "cents": 0.9,
+   "cents90": 15.8
+  }
+ ],
+ "offset": 0
+}

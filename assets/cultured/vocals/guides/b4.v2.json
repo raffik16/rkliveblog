@@ -1,0 +1,40 @@
+{
+ "id": "b4.v2",
+ "voice": "her",
+ "seconds": 18.0,
+ "lines": [
+  {
+   "k": 0,
+   "start": 0.0,
+   "lead": 0.18,
+   "seconds": 4.35,
+   "cents": 1.6,
+   "cents90": 10.6
+  },
+  {
+   "k": 1,
+   "start": 4.5,
+   "lead": 0.18,
+   "seconds": 4.35,
+   "cents": 1.6,
+   "cents90": 9.8
+  },
+  {
+   "k": 2,
+   "start": 9.0,
+   "lead": 0.18,
+   "seconds": 4.35,
+   "cents": 2.5,
+   "cents90": 118.5
+  },
+  {
+   "k": 3,
+   "start": 13.5,
+   "lead": 0.18,
+   "seconds": 4.35,
+   "cents": 1.0,
+   "cents90": 113.3
+  }
+ ],
+ "offset": 0
+}

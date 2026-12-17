@@ -9,7 +9,7 @@ import SetLauncher from '@/components/SetLauncher'
 export const metadata = genPageMetadata({
   title: 'Lab',
   description:
-    'Demos from the blog: a dream, a harmony machine, a synth, two full-screen three.js pieces, WebMCP, a one-button game, twelve clocks and a spacecraft sim.',
+    'Demos from the blog: a dubstep track, a dream, a harmony machine, a synth, two full-screen three.js pieces, WebMCP, a one-button game and twelve clocks.',
   path: '/lab',
 })
 

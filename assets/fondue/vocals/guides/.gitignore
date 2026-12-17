@@ -1,0 +1,2 @@
+# The guide WAVs are rebuilt by src/guides.py from the takes (deterministic); their JSON is kept
+*.wav
